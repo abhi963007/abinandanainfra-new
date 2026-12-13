@@ -1,5 +1,6 @@
 import { useParams } from "react-router-dom";
 import { blogPosts } from "../data/pages";
+import { ARTICLE_IMAGES } from "../data/blogImages";
 import PageShell from "../components/page/PageShell";
 import PageIntro from "../components/inner/PageIntro";
 import SectionHeading from "../components/inner/SectionHeading";
@@ -12,51 +13,101 @@ import BlogsPage from "./BlogsPage";
 const rich = (text) =>
   text.split(/(\*\*[^*]+\*\*)/).map((part, i) => (part.startsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part));
 
-function Article({ blocks }) {
+const slugify = (text) =>
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 48);
+
+const MAX_FRAMES = 3;
+
+/** An image frame inside the article. Shows the photo when one is listed in data/blogImages.js, else an empty placeholder. */
+function ArticleFigure({ image, number }) {
+  return (
+    <Reveal as="figure" variant="curtain" className="ip-article-fig">
+      {image?.src ? (
+        <img src={image.src} alt={image.alt || ""} loading="lazy" />
+      ) : (
+        <div className="ip-article-fig-empty" role="img" aria-label="Image space">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2.5" />
+            <circle cx="9" cy="10" r="1.6" />
+            <path d="m4 18 5.5-5.5L14 17l2.5-2.5L20 18" />
+          </svg>
+          <span>Image {number}</span>
+        </div>
+      )}
+      {image?.caption ? <figcaption>{image.caption}</figcaption> : null}
+    </Reveal>
+  );
+}
+
+function Article({ blocks, images }) {
   let firstParagraph = true;
-  return blocks.map(([type, value], i) => {
-    if (type === "h2")
-      return (
-        <Reveal as="h2" key={i} className="ip-article-h2">
+  let h2Count = 0;
+  let frames = 0;
+  const out = [];
+  const frame = (key) => {
+    if (frames >= MAX_FRAMES) return;
+    out.push(<ArticleFigure key={key} image={images?.[frames]} number={frames + 1} />);
+    frames += 1;
+  };
+
+  blocks.forEach(([type, value], i) => {
+    if (type === "h2") {
+      // image frame after the intro, then after every second section
+      if (h2Count === 0 || h2Count % 2 === 0) frame(`fig-${i}`);
+      h2Count += 1;
+      out.push(
+        <Reveal as="h2" key={i} id={slugify(value)} className="ip-article-h2">
+          <span className="ip-article-num">{String(h2Count).padStart(2, "0")}</span>
           {value}
         </Reveal>
       );
-    if (type === "h3")
-      return (
+      return;
+    }
+    if (type === "h3") {
+      out.push(
         <Reveal as="h3" key={i} className="ip-article-h3">
           {value}
         </Reveal>
       );
-    if (type === "ul")
-      return (
+      return;
+    }
+    if (type === "ul") {
+      out.push(
         <Reveal as="ul" key={i} className="ip-ticks ip-article-list">
           {value.map((it, k) => (
             <li key={k}>{rich(it)}</li>
           ))}
         </Reveal>
       );
-    if (type === "table")
-      return (
+      return;
+    }
+    if (type === "table") {
+      out.push(
         <Reveal key={i} className="ip-article-table">
           <table>
             <tbody>
               {value.map((row, r) => (
-                <tr key={r}>
-                  {row.map((cell, c) => (r === 0 ? <th key={c}>{cell}</th> : <td key={c}>{cell}</td>))}
-                </tr>
+                <tr key={r}>{row.map((cell, c) => (r === 0 ? <th key={c}>{cell}</th> : <td key={c}>{cell}</td>))}</tr>
               ))}
             </tbody>
           </table>
         </Reveal>
       );
+      return;
+    }
     const lead = firstParagraph;
     firstParagraph = false;
-    return (
+    out.push(
       <Reveal as="p" key={i} variant="blurUp" className={lead ? "ip-article-lead" : "ip-article-p"} distance={24}>
         {rich(value)}
       </Reveal>
     );
   });
+  return out;
 }
 
 export default function BlogPostPage() {
@@ -65,6 +116,7 @@ export default function BlogPostPage() {
   if (index < 0) return <BlogsPage />;
   const post = blogPosts[index];
   const related = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
+  const toc = post.blocks.filter((b) => b[0] === "h2").map((b) => ({ id: slugify(b[1]), text: b[1] }));
   return (
     <PageShell>
       <ReadingProgress />
@@ -77,13 +129,42 @@ export default function BlogPostPage() {
         chips={[post.date, `${post.minutes} min read`].filter(Boolean)}
       />
       <article className="ip-section">
-        <div className="ip-wrap ip-article">
-          <Article blocks={post.blocks} />
-          <Reveal className="ip-article-back">
-            <a href="/blogs" className="ip-link-btn">
-              ← All blogs
-            </a>
-          </Reveal>
+        <div className="ip-wrap ip-article-layout">
+          <div className="ip-article">
+            <Article blocks={post.blocks} images={ARTICLE_IMAGES[post.slug]} />
+            <Reveal className="ip-article-back">
+              <a href="/blogs" className="ip-link-btn">
+                ← All blogs
+              </a>
+            </Reveal>
+          </div>
+          <aside className="ip-article-side">
+            {toc.length > 1 ? (
+              <nav className="ip-side-card" aria-label="In this article">
+                <p className="ip-side-title">In this article</p>
+                <ol className="ip-toc">
+                  {toc.map((t, i) => (
+                    <li key={t.id}>
+                      <a href={`#${t.id}`}>
+                        <span>{String(i + 1).padStart(2, "0")}</span>
+                        {t.text}
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+              </nav>
+            ) : null}
+            <div className="ip-side-card ip-side-cta">
+              <p className="ip-side-title">Looking for a home in Hyderabad?</p>
+              <p className="ip-side-text">Talk to the Abinandana Infra team about our projects.</p>
+              <a href="/contact" className="ip-submit ip-submit-sm">
+                <span>Enquire now</span>
+                <span className="ip-submit-arrow" aria-hidden="true">
+                  →
+                </span>
+              </a>
+            </div>
+          </aside>
         </div>
       </article>
       <section className="ip-section ip-section-tint">

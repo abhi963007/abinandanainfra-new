@@ -12,6 +12,7 @@ export default function Reveal({
   distance = 40,
   className,
   style,
+  id,
   children,
 }) {
   const reduce = useReducedMotion();
@@ -19,7 +20,7 @@ export default function Reveal({
   const preset = REVEAL_VARIANTS[variant] || rise;
   const props = reduce ? {} : preset(delay, distance);
   return (
-    <Tag className={className} style={style} {...props}>
+    <Tag id={id} className={className} style={style} {...props}>
       {children}
     </Tag>
   );
