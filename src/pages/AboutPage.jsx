@@ -100,37 +100,50 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="ip-section">
-        <div className="ip-wrap ip-about-split">
-          <div>
-            <SectionHeading label="Our story" title="Setting new landmarks" />
-            <ScrollText text={story} className="ip-story" />
-            <Reveal as="p" variant="blurUp" className="ip-body-lg" delay={0.1}>
-              {more}
-            </Reveal>
-            <div className="ip-milestones">
-              {MILESTONES.map((m, i) => (
-                <Reveal key={m.year} variant="rise" delay={i * 0.08}>
-                  <span className="ip-milestone-yr">{m.year}</span>
-                  <p className="ip-milestone-tx">{m.text}</p>
-                </Reveal>
-              ))}
+      <section className="ip-section as-story">
+        <div className="ip-wrap">
+          <SectionHeading label="Our story" title="Setting new landmarks" />
+          <div className="as-grid">
+            <div className="as-text">
+              <ScrollText text={story} className="as-lead" />
+              <Reveal as="p" variant="blurUp" className="as-body" delay={0.1}>
+                {more}
+              </Reveal>
+            </div>
+            <div className="as-media">
+              <ParallaxImage
+                src={REAL.aboutStoryArch}
+                alt="Double-height travertine and teakwood courtyard at Abinandana Infra"
+                shape="arch"
+              />
+              <Reveal variant="curtain" delay={0.15} className="as-inset">
+                <img
+                  src={REAL.aboutCraftDetail}
+                  alt="Honed travertine stone louvers and warm teakwood detailing"
+                  loading="lazy"
+                />
+              </Reveal>
             </div>
           </div>
-          <div className="ip-about-collage">
-            <ParallaxImage
-              src={REAL.aboutStoryArch}
-              alt="Double-height travertine and teakwood courtyard at Abinandana Infra"
-              shape="arch"
-            />
-            <Reveal variant="curtain" delay={0.15} className="ip-about-collage-inset">
-              <img
-                src={REAL.aboutCraftDetail}
-                alt="Honed travertine stone louvers and warm teakwood detailing"
-                loading="lazy"
-              />
-            </Reveal>
-          </div>
+          <ol className="as-timeline">
+            {MILESTONES.map((m, i) => (
+              <li key={m.year} className="as-step">
+                <motion.span
+                  aria-hidden="true"
+                  className="as-step-line"
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true, amount: 0.8 }}
+                  transition={{ duration: 1.2, ease: EASE, delay: i * 0.15 }}
+                />
+                <Reveal variant="rise" delay={0.1 + i * 0.12} className="as-step-body">
+                  <span className="as-step-no">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="as-step-yr">{m.year}</span>
+                  <p className="as-step-tx">{m.text}</p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 
