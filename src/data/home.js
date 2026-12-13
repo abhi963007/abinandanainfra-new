@@ -243,7 +243,9 @@ export const PROMISE_GALLERY = {
 
 export const CTA = {
   title: `A home of your own`,
-  script: `Hyderabad`,
+  script: ``,
+  // Pushes the title block a little lower in the poster.
+  contentOffset: `max(0px, min(5.5rem, calc(100svh - 820px)))`,
   description: `Villas, apartments and commercial spaces`,
   imageSrc: `/images/ab-home-dream-1600.webp`,
   imageAlt: `A family holding up a house shape against a sunset sky`,

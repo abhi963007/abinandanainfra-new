@@ -21,6 +21,7 @@ const CtaPosterPhoto = ({
   },
   secondaryButton,
   ariaLabel,
+  contentOffset,
 }) => {
   const sectionRef = useRef(null);
   useEagerImagesNear(sectionRef, `200%`);
@@ -52,7 +53,10 @@ const CtaPosterPhoto = ({
           className="absolute inset-0 size-full object-cover object-center"
         />
         <div aria-hidden="true" className="absolute inset-0 bg-black/35" />
-        <div className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center">
+        <div
+          className="relative mx-auto flex w-[var(--container)] flex-col items-center text-center"
+          style={contentOffset ? { transform: `translateY(${contentOffset})` } : undefined}
+        >
           <EraTitle
             text={title}
             script={script}
