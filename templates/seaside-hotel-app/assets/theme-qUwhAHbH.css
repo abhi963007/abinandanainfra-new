@@ -83051,14 +83051,14 @@
 }
 
 /* Abinandana about photo: large rounded rectangle with an offset outline frame */
-.about-photo-wrap { position: relative; padding: 0.75rem; max-width: min(90vw, 56rem) !important; }
+.about-photo-wrap { position: relative; padding: 0.75rem; max-width: min(94vw, 80rem) !important; }
 .about-photo-wrap::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   border: 1px solid currentColor; opacity: 0.35;
   border-radius: 2.25rem;
 }
 .about-photo {
-  aspect-ratio: 16 / 10 !important;
+  aspect-ratio: 16 / 9 !important;
   border-radius: 1.75rem;
   box-shadow: 0 30px 60px -30px rgba(42, 33, 24, 0.45);
 }
