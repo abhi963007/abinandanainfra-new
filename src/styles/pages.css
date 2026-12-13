@@ -666,3 +666,26 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .cr-modal-close:hover { background: var(--foreground); color: var(--background); transform: rotate(90deg); }
 .cr-modal-job { display: flex; flex-direction: column; gap: 1.25rem; padding-right: 2rem; }
 .cr-modal-title { margin: 0.4rem 0 1.5rem; }
+
+/* job popup: everything visible at once, no scrollbar on desktop */
+.cr-modal-card.is-wide { max-width: 72rem; }
+.cr-modal-scroll { scrollbar-width: none; -ms-overflow-style: none; }
+.cr-modal-scroll::-webkit-scrollbar { display: none; }
+.cr-modal-job { gap: clamp(0.6rem, 1.6vh, 1.1rem); }
+.cr-modal-job .cr-panel-title { font-size: clamp(1.6rem, 1rem + 1.6vw, 2.4rem); }
+.cr-modal-job .cr-panel-sum { max-width: none; font-size: clamp(0.8rem, 0.7rem + 0.25vw, 0.9rem); line-height: 1.55; }
+.cr-modal-job .cr-groups { gap: clamp(0.75rem, 2vh, 1.25rem) 2rem; padding-top: clamp(0.6rem, 1.6vh, 1rem); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.cr-modal-job .cr-group.is-wide { grid-column: 1 / -1; }
+.cr-modal-job .cr-group.is-wide .ip-ticks { display: block; columns: 2; column-gap: 2rem; }
+.cr-modal-job .cr-group .ip-ticks { margin-top: 0.4rem; gap: 0.35rem; }
+.cr-modal-job .cr-group .ip-ticks li { break-inside: avoid; margin-bottom: 0.35rem; font-size: clamp(0.74rem, 0.68rem + 0.2vw, 0.84rem); line-height: 1.45; }
+@media (max-width: 760px) { .cr-modal-job .cr-group.is-wide .ip-ticks { columns: 1; } }
+.cr-modal-job .ip-submit { align-self: flex-start; }
+@media (max-height: 800px) {
+  .cr-modal-scroll { padding: 1.25rem 1.75rem; }
+  .cr-modal-job .cr-panel-title { font-size: 1.5rem; }
+  .cr-modal-job .cr-panel-sum { font-size: 0.74rem; line-height: 1.45; }
+  .cr-modal-job .cr-group .ip-ticks li { font-size: 0.7rem; line-height: 1.35; margin-bottom: 0.2rem; }
+  .cr-modal-job .cr-group .ip-ticks { gap: 0.15rem; }
+  .cr-modal-job .ip-submit-sm { padding-block: 0.5rem; }
+}

@@ -13,7 +13,7 @@ import { REAL } from "../components/inner/images";
 import { EASE } from "../components/inner/motion";
 
 /** Centered popup: backdrop click / Esc / close button to dismiss. */
-function Modal({ open, onClose, label, narrow = false, children }) {
+function Modal({ open, onClose, label, narrow = false, wide = false, children }) {
   useEffect(() => {
     if (!open) return undefined;
     const onKey = (e) => e.key === "Escape" && onClose();
@@ -41,7 +41,7 @@ function Modal({ open, onClose, label, narrow = false, children }) {
           onClick={onClose}
         >
           <motion.div
-            className={`cr-modal-card${narrow ? " is-narrow" : ""}`}
+            className={`cr-modal-card${narrow ? " is-narrow" : ""}${wide ? " is-wide" : ""}`}
             initial={{ opacity: 0, y: 36, scale: 0.97 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.98 }}
@@ -182,7 +182,7 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <Modal open={openJob !== null} onClose={() => setOpenJob(null)} label={job?.title}>
+      <Modal open={openJob !== null} onClose={() => setOpenJob(null)} label={job?.title} wide>
         {job && (
           <div className="cr-modal-job">
             <div className="cr-panel-top">
@@ -195,7 +195,7 @@ export default function CareersPage() {
             <p className="cr-panel-sum">{job.summary}</p>
             <div className="cr-groups">
               {job.groups.map((g) => (
-                <div key={g.title} className="cr-group">
+                <div key={g.title} className={`cr-group${g.items.length > 8 ? " is-wide" : ""}`}>
                   <h4 className="ip-label">{g.title}</h4>
                   <ul className="ip-ticks">
                     {g.items.map((it) => (
