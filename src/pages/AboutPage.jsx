@@ -157,6 +157,17 @@ export default function AboutPage() {
 
       <KineticBand top="TRUST · INTEGRITY · CRAFT" bottom="HYDERABAD LANDMARKS · SINCE 2005" />
 
+      <section className="ip-section">
+        <div className="ip-wrap">
+          <SectionHeading label="Leadership" title="Management team" />
+          <div className="ip-team-grid">
+            {about.team.map((p, i) => (
+              <TeamCard key={p.name} person={p} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
       <section className="ip-section ip-section-tint">
         <div className="ip-wrap">
           <SectionHeading title="What drives us" />
@@ -176,17 +187,6 @@ export default function AboutPage() {
               </div>
             )}
           />
-        </div>
-      </section>
-
-      <section className="ip-section">
-        <div className="ip-wrap">
-          <SectionHeading label="Leadership" title="Management team" />
-          <div className="ip-team-grid">
-            {about.team.map((p, i) => (
-              <TeamCard key={p.name} person={p} index={i} />
-            ))}
-          </div>
         </div>
       </section>
     </PageShell>
