@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { careers } from "../data/pages";
 import { EMAIL } from "../data/site";
@@ -11,6 +12,56 @@ import ScrollText from "../components/inner/ScrollText";
 import { REAL } from "../components/inner/images";
 import { EASE } from "../components/inner/motion";
 
+/** Centered popup: backdrop click / Esc / close button to dismiss. */
+function Modal({ open, onClose, label, narrow = false, children }) {
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === "Escape" && onClose();
+    const prev = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.style.overflow = prev;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+  if (typeof document === "undefined") return null;
+  return createPortal(
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="cr-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-label={label}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.3 }}
+          onClick={onClose}
+        >
+          <motion.div
+            className={`cr-modal-card${narrow ? " is-narrow" : ""}`}
+            initial={{ opacity: 0, y: 36, scale: 0.97 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 24, scale: 0.98 }}
+            transition={{ duration: 0.5, ease: EASE }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button type="button" className="cr-modal-close" onClick={onClose} aria-label="Close">
+              ×
+            </button>
+            <div className="cr-modal-scroll" data-lenis-prevent>
+              {children}
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
+    document.body,
+  );
+}
+
 const FACTS = [
   { value: "2005", label: "Founded" },
   { value: "40+", label: "Projects delivered" },
@@ -19,12 +70,14 @@ const FACTS = [
 
 export default function CareersPage() {
   const [role, setRole] = useState("");
-  const [active, setActive] = useState(0);
+  const [openJob, setOpenJob] = useState(null);
+  const [applyOpen, setApplyOpen] = useState(false);
   const roles = careers.positions.map((p) => p.title);
-  const job = careers.positions[active];
-  const apply = (title) => {
+  const job = openJob === null ? null : careers.positions[openJob];
+  const openApply = (title) => {
     setRole(title);
-    document.getElementById("apply")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setOpenJob(null);
+    setApplyOpen(true);
   };
   const fields = [
     { name: "name", label: "Name", required: true },
@@ -76,109 +129,97 @@ export default function CareersPage() {
               {careers.lead}
             </Reveal>
           </div>
-          <div className="cr-board">
-            <div className="cr-tabs" role="tablist" aria-label="Open positions">
-              {careers.positions.map((p, i) => (
-                <button
-                  key={p.title}
-                  type="button"
-                  role="tab"
-                  aria-selected={i === active}
-                  className={`cr-tab${i === active ? " is-active" : ""}`}
-                  onClick={() => setActive(i)}
-                >
-                  <span className="cr-tab-no">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="cr-tab-main">
-                    <span className="cr-tab-title">{p.title}</span>
-                    <span className="cr-tab-meta">
-                      {[p.location, p.department].filter(Boolean).join(" · ")}
-                    </span>
+          <div className="cr-jobs">
+            {careers.positions.map((p, i) => (
+              <Reveal key={p.title} variant="rise" delay={i * 0.1} className="cr-job-wrap">
+                <button type="button" className="cr-job" onClick={() => setOpenJob(i)}>
+                  <span className="cr-job-no">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="cr-job-title">{p.title}</span>
+                  <span className="ip-job-tags">
+                    {p.location && <span>{p.location}</span>}
+                    {p.department && <span>{p.department}</span>}
                   </span>
-                  <span className="cr-tab-arrow" aria-hidden="true">
-                    →
+                  <span className="cr-job-sum">{p.summary}</span>
+                  <span className="cr-job-more">
+                    View details <span aria-hidden="true">+</span>
                   </span>
                 </button>
-              ))}
-            </div>
-            <AnimatePresence mode="wait">
-              <motion.article
-                key={job.title}
-                className="cr-panel"
-                role="tabpanel"
-                initial={{ opacity: 0, y: 18 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -12 }}
-                transition={{ duration: 0.45, ease: EASE }}
-              >
-                <div className="cr-panel-top">
-                  <h3 className="cr-panel-title">{job.title}</h3>
-                  <div className="ip-job-tags">
-                    {job.location && <span>{job.location}</span>}
-                    {job.department && <span>{job.department}</span>}
-                  </div>
-                </div>
-                <p className="cr-panel-sum">{job.summary}</p>
-                <div className="cr-groups">
-                  {job.groups.map((g) => (
-                    <div key={g.title} className="cr-group">
-                      <h4 className="ip-label">{g.title}</h4>
-                      <ul className="ip-ticks">
-                        {g.items.map((it) => (
-                          <li key={it}>{it}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                </div>
-                <motion.button
-                  type="button"
-                  className="ip-submit ip-submit-sm"
-                  onClick={() => apply(job.title)}
-                  whileHover={{ scale: 1.02 }}
-                  whileTap={{ scale: 0.96 }}
-                >
-                  <span>Apply for this role</span>
-                  <span className="ip-submit-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </motion.button>
-              </motion.article>
-            </AnimatePresence>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
 
       <section className="ip-section cr-section" id="apply">
         <div className="ip-wrap">
-          <SectionHeading label="Apply" title="Send your application" />
-          <div className="ip-two-col ip-two-col-form">
-            <Reveal variant="blurUp" className="cr-apply-card">
-              <p className="ip-label">How it works</p>
-              <ol className="cr-steps">
-                <li>
-                  <span>01</span>Pick the role you want and share your details.
-                </li>
-                <li>
-                  <span>02</span>
-                  <em>
-                    Or send your resume to{" "}
-                    <a className="ip-inline-link" href={`mailto:${EMAIL}`}>
-                      {EMAIL}
-                    </a>
-                    .
-                  </em>
-                </li>
-                <li>
-                  <span>03</span>Our hiring team will review and get back to you.
-                </li>
-              </ol>
-            </Reveal>
-            <div className="cr-form-card">
-              <FancyForm id="apply-form" subject="Job application" fields={fields} values={{ role }} button="Submit application" />
-            </div>
+          <div className="cr-cta">
+            <SectionHeading label="Apply" title="Send your application" className="cr-heading cr-cta-heading" />
+            <ol className="cr-steps cr-steps-row">
+              <li>
+                <span>01</span>Pick the role you want and share your details.
+              </li>
+              <li>
+                <span>02</span>
+                <em>
+                  Or send your resume to{" "}
+                  <a className="ip-inline-link" href={`mailto:${EMAIL}`}>
+                    {EMAIL}
+                  </a>
+                  .
+                </em>
+              </li>
+              <li>
+                <span>03</span>Our hiring team will review and get back to you.
+              </li>
+            </ol>
+            <button type="button" className="ip-submit" onClick={() => openApply("")}>
+              <span>Apply now</span>
+              <span className="ip-submit-arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
           </div>
         </div>
       </section>
+
+      <Modal open={openJob !== null} onClose={() => setOpenJob(null)} label={job?.title}>
+        {job && (
+          <div className="cr-modal-job">
+            <div className="cr-panel-top">
+              <h3 className="cr-panel-title">{job.title}</h3>
+              <div className="ip-job-tags">
+                {job.location && <span>{job.location}</span>}
+                {job.department && <span>{job.department}</span>}
+              </div>
+            </div>
+            <p className="cr-panel-sum">{job.summary}</p>
+            <div className="cr-groups">
+              {job.groups.map((g) => (
+                <div key={g.title} className="cr-group">
+                  <h4 className="ip-label">{g.title}</h4>
+                  <ul className="ip-ticks">
+                    {g.items.map((it) => (
+                      <li key={it}>{it}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <button type="button" className="ip-submit ip-submit-sm" onClick={() => openApply(job.title)}>
+              <span>Apply for this role</span>
+              <span className="ip-submit-arrow" aria-hidden="true">
+                →
+              </span>
+            </button>
+          </div>
+        )}
+      </Modal>
+
+      <Modal open={applyOpen} onClose={() => setApplyOpen(false)} label="Send your application" narrow>
+        <p className="ip-label">Apply</p>
+        <h3 className="cr-panel-title cr-modal-title">Send your application</h3>
+        <FancyForm id="apply-form" subject="Job application" fields={fields} values={{ role }} button="Submit application" />
+      </Modal>
     </PageShell>
   );
 }

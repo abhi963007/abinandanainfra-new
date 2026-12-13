@@ -635,3 +635,34 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .cr-steps li { display: flex; gap: 1.25rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--border); font-size: var(--text-body); line-height: 1.55; color: var(--muted-foreground); }
 .cr-steps li span { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.14em; color: var(--primary); }
 .cr-steps em { font-style: normal; }
+
+/* ---------- Careers: job cards + popups ---------- */
+.cr-jobs { display: grid; gap: 1.25rem; }
+@media (min-width: 800px) { .cr-jobs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cr-job-wrap { display: flex; }
+.cr-job { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.9rem; text-align: left; color: inherit; cursor: pointer; background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; padding: clamp(1.5rem, 2.6vw, 2.25rem); transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.5s, background 0.4s, color 0.4s; }
+.cr-job:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -35px rgba(42, 33, 24, 0.55); background: var(--deep); color: var(--deep-foreground); }
+.cr-job:hover .ip-job-tags span { border-color: rgba(255, 255, 255, 0.4); color: inherit; }
+.cr-job:hover .cr-job-sum { color: rgba(255, 255, 255, 0.8); }
+.cr-job-no { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.16em; opacity: 0.6; }
+.cr-job-title { font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); line-height: 1; }
+.cr-job-sum { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-small); line-height: 1.65; color: var(--muted-foreground); }
+.cr-job-more { margin-top: auto; padding-top: 0.5rem; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; display: inline-flex; gap: 0.6rem; color: var(--primary); }
+.cr-job:hover .cr-job-more { color: inherit; }
+.cr-cta { background: var(--deep); color: var(--deep-foreground); border-radius: 2rem; padding: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 3vw, 2.25rem); text-align: center; }
+.cr-cta .ip-label { color: color-mix(in srgb, var(--deep-foreground) 75%, transparent); }
+.cr-cta .ip-title { color: var(--deep-foreground); }
+.cr-cta .cr-heading { margin-bottom: 0; }
+.cr-steps-row { width: 100%; max-width: 62rem; display: grid; border-top: 0; text-align: left; }
+@media (min-width: 800px) { .cr-steps-row { grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 3vw, 2.5rem); } }
+.cr-steps-row li { flex-direction: column; gap: 0.6rem; border-bottom: 0; border-top: 1px solid color-mix(in srgb, var(--deep-foreground) 30%, transparent); color: color-mix(in srgb, var(--deep-foreground) 85%, transparent); }
+.cr-steps-row li span { color: var(--deep-foreground); opacity: 0.7; }
+.cr-cta .ip-inline-link { color: inherit; }
+.cr-modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: clamp(0.75rem, 3vw, 2rem); background: rgba(20, 14, 9, 0.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cr-modal-card { position: relative; width: 100%; max-width: 62rem; max-height: min(88vh, 54rem); background: var(--background); color: var(--foreground); border-radius: 1.75rem; box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.6); display: flex; }
+.cr-modal-card.is-narrow { max-width: 44rem; }
+.cr-modal-scroll { overflow-y: auto; overscroll-behavior: contain; width: 100%; padding: clamp(1.5rem, 3.5vw, 2.75rem); border-radius: inherit; }
+.cr-modal-close { position: absolute; top: 0.9rem; right: 0.9rem; z-index: 2; width: 2.5rem; height: 2.5rem; border-radius: 999px; border: 1px solid var(--border); background: var(--background); color: inherit; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: background 0.3s, color 0.3s, transform 0.3s; }
+.cr-modal-close:hover { background: var(--foreground); color: var(--background); transform: rotate(90deg); }
+.cr-modal-job { display: flex; flex-direction: column; gap: 1.25rem; padding-right: 2rem; }
+.cr-modal-title { margin: 0.4rem 0 1.5rem; }
