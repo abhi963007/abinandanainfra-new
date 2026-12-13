@@ -31,31 +31,24 @@ const MILESTONES = [
 // Vision, Mission, Goal
 const PILLAR_IMAGES = [REAL.aboutVision, REAL.mission, REAL.aboutCraftDetail];
 
-const initials = (name) =>
+const teamSlug = (name) =>
   name
-    .replace(/^(Mr|Mrs|Ms|Dr)\.\s*/i, "")
-    .split(/[\s.]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((w) => w[0])
-    .join("");
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
 
 function TeamCard({ person, index }) {
   const [open, setOpen] = useState(false);
   return (
     <TiltCard delay={index * 0.12}>
       <div className="ip-team-card">
-        <div className="ip-team-head-row">
-          <div className="ip-team-top">
-            <span className="ip-team-mono" aria-hidden="true">
-              {initials(person.name)}
-            </span>
-            <div>
-              <h3 className="ip-team-name">{person.name}</h3>
-              <p className="ip-label">{person.role}</p>
-            </div>
-          </div>
+        <div className="ip-team-photo">
+          <img src={`/images/ab-team-${teamSlug(person.name)}-1600.webp`} alt={person.name} loading="lazy" />
           <span className="ip-team-idx">0{index + 1}</span>
+        </div>
+        <div className="ip-team-id">
+          <h3 className="ip-team-name">{person.name}</h3>
+          <p className="ip-label">{person.role}</p>
         </div>
         <motion.div
           className="ip-team-bio"

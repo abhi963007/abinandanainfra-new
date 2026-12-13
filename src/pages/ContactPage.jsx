@@ -21,7 +21,7 @@ const FIELDS = [
 
 export default function ContactPage() {
   return (
-    <PageShell hideCta>
+    <PageShell>
       <PageIntro
         variant="split"
         label="Get in touch"
