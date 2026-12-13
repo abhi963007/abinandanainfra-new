@@ -27,6 +27,7 @@ function FooterBottom() {
               jsx(`p`, { className: `fb-blurb`, children: `One of Hyderabad's well-established real estate developers, building world-class residential projects and commercial spaces since 2005.` }),
             ],
           }),
+          jsxs(`div`, { className: `fb-cols`, children: [
           ...COLS.map((c, i) =>
             jsxs(`nav`, {
               className: `fb-col`,
@@ -54,12 +55,13 @@ function FooterBottom() {
               }),
             ],
           }),
+          ] }),
         ],
       }),
       jsxs(`div`, {
         className: `fb-bar`,
         children: [
-          jsx(`p`, { children: `© 2026 Abinandana Infra Reality LLP. All rights reserved.` }),
+          jsx(`p`, { children: `© 2026 Abinandana Infra Reality LLP` }),
           jsx(`a`, { href: `#`, onClick: (e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: `smooth` }); }, children: `Back to top ↑` }),
         ],
       }),
