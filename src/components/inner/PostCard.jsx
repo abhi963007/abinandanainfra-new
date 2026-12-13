@@ -17,9 +17,9 @@ export default function PostCard({ post, image, index = 0, large = false }) {
     >
       <motion.span
         className="ip-post-media"
-        initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+        initial={reduce ? false : { clipPath: "inset(99% 0% 0% 0%)" }}
         whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
-        viewport={{ once: true, amount: 0.18 }}
+        viewport={{ once: true, amount: "some", margin: "0px 0px 25% 0px" }}
         transition={{ duration: 1.1, ease: EASE_IN_OUT, delay: delay + 0.08 }}
       >
         <img src={image} alt="" loading="lazy" />

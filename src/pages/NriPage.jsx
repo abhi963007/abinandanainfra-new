@@ -8,7 +8,7 @@ import Reveal from "../components/inner/Reveal";
 import TiltCard from "../components/inner/TiltCard";
 import Marquee from "../components/inner/Marquee";
 import { DrawOnScroll } from "../components/kit/DrawOnScroll";
-import { IMAGES } from "../components/inner/images";
+import { REAL } from "../components/inner/images";
 import { EASE } from "../components/inner/motion";
 
 const PROJECT_LINKS = { "Vrinda Villas": "/projects/vrinda-villas", "Emerald Mall": "/projects/emerald-mall" };
@@ -32,8 +32,8 @@ export default function NriPage() {
         label="For overseas Indians"
         title="NRI services"
         text={nri.lead}
-        image={IMAGES.aerialCove}
-        imageAlt="Aerial view of a cove"
+        image={REAL.nriHero}
+        imageAlt="NRI property services from anywhere in the world"
         marquee={["USA", "UK", "UAE", "Australia", "Wherever you are"]}
       />
 

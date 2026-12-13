@@ -9,7 +9,7 @@ import FancyForm from "../components/inner/FancyForm";
 import Reveal from "../components/inner/Reveal";
 import KineticBand from "../components/inner/KineticBand";
 import ScrollText from "../components/inner/ScrollText";
-import { IMAGES } from "../components/inner/images";
+import { REAL } from "../components/inner/images";
 
 export default function CareersPage() {
   const [role, setRole] = useState("");
@@ -39,8 +39,8 @@ export default function CareersPage() {
         script="build with us"
         text="Join the team building Hyderabad's well-established residential and commercial projects."
         chips={[`${careers.positions.length} open roles`, "Hyderabad"]}
-        image={IMAGES.modernFacade}
-        imageAlt="Modern building facade"
+        image={REAL.careersHero}
+        imageAlt="The Abinandana Infra team at work"
       />
 
       <section className="ip-section">

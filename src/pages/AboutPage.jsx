@@ -12,7 +12,7 @@ import Counter from "../components/inner/Counter";
 import Reveal from "../components/inner/Reveal";
 import TiltCard from "../components/inner/TiltCard";
 import KineticBand from "../components/inner/KineticBand";
-import { IMAGES } from "../components/inner/images";
+import { REAL } from "../components/inner/images";
 import { EASE } from "../components/inner/motion";
 
 const STATS = [
@@ -22,7 +22,8 @@ const STATS = [
   { value: String(completedProjects.length), label: "Completed landmarks" },
 ];
 
-const PILLAR_IMAGES = [IMAGES.aerialCove, IMAGES.modernApartment, IMAGES.terraceGarden];
+// Vision, Mission, Goal
+const PILLAR_IMAGES = [REAL.vrindaSiteFields, REAL.mission, REAL.happyCustomers];
 
 const initials = (name) =>
   name
@@ -74,8 +75,8 @@ export default function AboutPage() {
         title="About Abinandana"
         script="since 2005"
         text="Residential and commercial developers in Hyderabad, building with trust, integrity and growth."
-        image={IMAGES.villaArches}
-        imageAlt="Villa with arched loggia and pool"
+        image={REAL.aboutHero}
+        imageAlt="Tower crane over a building under construction at sunset"
       />
 
       <section className="ip-section ip-stats-band">
@@ -94,7 +95,7 @@ export default function AboutPage() {
           <SectionHeading label="Our story" title="Setting new landmarks" />
           <ScrollText text={story} className="ip-story" />
           <div className="ip-two-col ip-two-col-media">
-            <ParallaxImage src={IMAGES.modernFacade} alt="Modern facade" shape="arch" />
+            <ParallaxImage src={REAL.aboutElevation} alt="Abinandana residential tower elevation" shape="arch" />
             <Reveal as="p" variant="blurUp" className="ip-body-lg">
               {more}
             </Reveal>

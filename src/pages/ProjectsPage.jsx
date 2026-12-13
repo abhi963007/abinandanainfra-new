@@ -10,7 +10,7 @@ import HoverRevealList from "../components/inner/HoverRevealList";
 import Reveal from "../components/inner/Reveal";
 import KineticBand from "../components/inner/KineticBand";
 import ProjectsHScroll from "../components/sections/ProjectsHScroll";
-import { IMAGES, photoFor } from "../components/inner/images";
+import { REAL, completedImage } from "../components/inner/images";
 
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
@@ -38,7 +38,7 @@ export default function ProjectsPage() {
         title="Projects"
         script="built to last"
         text="Villas, apartments and commercial spaces across Manikonda, Puppalaguda, Velimela and Kollur."
-        image={IMAGES.modernApartment}
+        image={REAL.projectsHero}
         imageAlt="Abinandana Infra residential and commercial projects"
         chips={[`${ONGOING_PROJECTS.length} ongoing`, `${completedProjects.length} completed`, "Hyderabad"]}
         marquee={names}
@@ -72,7 +72,7 @@ export default function ProjectsPage() {
           <HoverRevealList
             items={list}
             getKey={(p) => p.name}
-            getImage={(p) => photoFor(completedProjects.indexOf(p))}
+            getImage={(p) => completedImage(p.name)}
             renderRow={(p) => {
               const { place, config } = splitMeta(p.meta);
               return (

@@ -6,7 +6,7 @@ import SectionHeading from "../components/inner/SectionHeading";
 import FancyForm from "../components/inner/FancyForm";
 import Reveal from "../components/inner/Reveal";
 import TiltCard from "../components/inner/TiltCard";
-import { IMAGES } from "../components/inner/images";
+import { REAL } from "../components/inner/images";
 import { EASE_IN_OUT } from "../components/inner/motion";
 
 const MAP_SRC = "https://www.google.com/maps?q=Abinandana+Infra+Reality+LLP,+Puppalaguda,+Manikonda,+Hyderabad&ll=17.4008113,78.3624356&z=16&output=embed";
@@ -29,8 +29,8 @@ export default function ContactPage() {
         script="let's talk"
         text="Visit our office in Manikonda, call us, or send a message about any of our projects."
         chips={["Manikonda, Hyderabad"]}
-        image={IMAGES.poolSteps}
-        imageAlt="Lounger by the pool steps"
+        image={REAL.contactHero}
+        imageAlt="Contact Abinandana Infra"
       />
 
       <section className="ip-section">
@@ -88,9 +88,9 @@ export default function ContactPage() {
             <SectionHeading label="Send a message" title="Tell us what you are looking for" />
             <motion.div
               className="ip-map"
-              initial={{ clipPath: "inset(0% 0% 100% 0% round 1.75rem)" }}
+              initial={{ clipPath: "inset(0% 0% 99% 0% round 1.75rem)" }}
               whileInView={{ clipPath: "inset(0% 0% 0% 0% round 1.75rem)" }}
-              viewport={{ once: true, amount: 0.3 }}
+              viewport={{ once: true, amount: "some" }}
               transition={{ duration: 1.4, ease: EASE_IN_OUT }}
             >
               <iframe title="Abinandana Infra office location" src={MAP_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />

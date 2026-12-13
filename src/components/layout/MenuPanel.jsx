@@ -3,24 +3,24 @@ import { motion } from "motion/react";
 const EASE = [0.25, 1, 0.5, 1];
 const IMG = `/images/`;
 const PREVIEW = [
-  [/about/, `luxury-villa-arches-pool-1600.webp`, `Since 2005`],
+  [/about/, `ab-about-hero-1600.webp`, `Since 2005`],
   [
     /projects/,
-    `outdoor-swimming-pool-with-umbrella-chair-1600.webp`,
+    `ab-projects-hero-1600.webp`,
     `Villas · Apartments · Commercial`,
   ],
   [
     /careers/,
-    `luxury-modern-spa-exterior-architecture-1600.webp`,
+    `ab-careers-hero-1600.webp`,
     `Work with us`,
   ],
-  [/blogs/, `window-shadow-bedroom-wall-1600.webp`, `Insights & updates`],
+  [/blogs/, `ab-blogs-hero-1600.webp`, `Insights & updates`],
   [
     /contact/,
-    `trendy-modern-design-twolevel-apartment-with-1600.webp`,
+    `ab-contact-hero-1600.webp`,
     `Visit our office`,
   ],
-  [/nri/, `santorini-garden-1600.webp`, `NRI services`],
+  [/nri/, `ab-nri-hero-1600.webp`, `NRI services`],
   [/.*/, `hero-reveal-poster.jpg`, `Sunshine your dreams`],
 ];
 const pick = (href) =>

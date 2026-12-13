@@ -17,9 +17,9 @@ export const wipe = (delay = 0) => ({
 });
 
 export const curtain = (delay = 0) => ({
-  initial: { clipPath: "inset(100% 0% 0% 0%)", opacity: 0.2 },
+  initial: { clipPath: "inset(99% 0% 0% 0%)", opacity: 0.2 },
   whileInView: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 },
-  viewport: { once: true, amount: 0.18 },
+  viewport: { once: true, amount: "some", margin: "0px 0px 25% 0px" },
   transition: { duration: 1.15, ease: EASE_IN_OUT, delay },
 });
 

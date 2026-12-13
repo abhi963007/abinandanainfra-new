@@ -30,8 +30,8 @@ export default function PageShell({ children }) {
           title="A home of your own"
           script="Hyderabad"
           description="Villas, apartments and commercial spaces"
-          imageSrc="/images/umbrella-chair-around-swimming-pool-neary-1600.webp"
-          imageAlt="Lounger by the pool steps against a sunlit wall"
+          imageSrc="/images/ab-home-dream-1600.webp"
+          imageAlt="A family holding up a house shape against a sunset sky"
           primaryButton={ENQUIRE_CTA}
           secondaryButton={{ text: `Call ${PHONE}`, href: PHONE_HREF }}
         />

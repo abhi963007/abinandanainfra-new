@@ -12,15 +12,9 @@ import TiltCard from "../components/inner/TiltCard";
 import Accordion from "../components/inner/Accordion";
 import Marquee from "../components/inner/Marquee";
 import ParallaxImage from "../components/inner/ParallaxImage";
-import { IMAGES } from "../components/inner/images";
+import { IMAGES, PROJECT_IMAGES } from "../components/inner/images";
 import { EASE } from "../components/inner/motion";
 import ProjectsPage from "./ProjectsPage";
-
-const PROJECT_IMAGES = {
-  "vrinda-villas": { hero: IMAGES.villaArches, side: IMAGES.poolLoungers },
-  skylark: { hero: IMAGES.modernApartment, side: IMAGES.bedroomLight },
-  "emerald-mall": { hero: IMAGES.modernFacade, side: IMAGES.diningTable },
-};
 
 const titleCase = (s) => s.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase());
 

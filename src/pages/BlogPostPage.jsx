@@ -6,7 +6,7 @@ import SectionHeading from "../components/inner/SectionHeading";
 import PostCard from "../components/inner/PostCard";
 import ReadingProgress from "../components/inner/ReadingProgress";
 import Reveal from "../components/inner/Reveal";
-import { photoFor } from "../components/inner/images";
+import { blogImage } from "../components/inner/images";
 import BlogsPage from "./BlogsPage";
 
 const rich = (text) =>
@@ -72,7 +72,7 @@ export default function BlogPostPage() {
         variant="poster"
         label="Blog"
         title={post.title}
-        image={photoFor(index)}
+        image={blogImage(post.slug, index)}
         imageAlt=""
         chips={[post.date, `${post.minutes} min read`].filter(Boolean)}
       />
@@ -91,7 +91,7 @@ export default function BlogPostPage() {
           <SectionHeading label="Keep reading" title="Related articles" />
           <div className="ip-post-grid">
             {related.map((p, i) => (
-              <PostCard key={p.slug} post={p} image={photoFor(blogPosts.indexOf(p))} index={i} />
+              <PostCard key={p.slug} post={p} image={blogImage(p.slug, blogPosts.indexOf(p))} index={i} />
             ))}
           </div>
         </div>

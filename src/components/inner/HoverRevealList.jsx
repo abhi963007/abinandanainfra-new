@@ -40,7 +40,7 @@ export default function HoverRevealList({ items, getKey, getImage, renderRow }) 
       {!reduce && (
         <motion.div className="ip-hover-float" style={{ x: sx, y: sy }} aria-hidden="true">
           <AnimatePresence>
-            {active !== null && items[active] && (
+            {active !== null && items[active] && getImage(items[active], active) && (
               <motion.img
                 key={getKey(items[active])}
                 src={getImage(items[active], active)}
