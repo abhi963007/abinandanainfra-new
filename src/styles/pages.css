@@ -504,11 +504,13 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 /* ---------- About: "Our story" (as-*) ---------- */
 .as-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); margin-top: clamp(2.5rem, 5vw, 4rem); }
 @media (min-width: 960px) {
-  .as-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); align-items: start; }
-  .as-text { position: sticky; top: 8rem; }
+  .as-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+  .as-text { display: flex; flex-direction: column; justify-content: center; }
+  .as-media { display: flex; padding-bottom: 0; }
+  .as-media .ip-parallax { height: auto; min-height: 100%; flex: 1; }
 }
-.as-lead { font-family: var(--font-heading); font-size: clamp(1.6rem, 1.05rem + 1.7vw, 2.6rem); line-height: 1.2; max-width: 30ch; margin: 0; }
-.as-body { margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; max-width: 52ch; font-size: var(--text-body-lg); line-height: 1.7; color: var(--muted-foreground); padding-left: 1.25rem; border-left: 2px solid var(--primary); }
+.as-lead { font-family: var(--font-heading); font-size: clamp(1.35rem, 0.95rem + 1vw, 2rem); line-height: 1.25; max-width: 34ch; margin: 0; }
+.as-body { margin: clamp(1.25rem, 2vw, 1.75rem) 0 0; max-width: 56ch; font-size: var(--text-body); line-height: 1.65; color: var(--muted-foreground); padding-left: 1.25rem; border-left: 2px solid var(--primary); }
 .as-media { position: relative; padding-bottom: clamp(2.5rem, 5vw, 4rem); }
 .as-media .ip-parallax { height: clamp(26rem, 68vh, 40rem); }
 .as-inset { position: absolute; z-index: 2; right: 0; bottom: 0; width: min(62%, 17rem); aspect-ratio: 4 / 3; border-radius: 1.25rem; overflow: hidden; border: 6px solid var(--background); box-shadow: 0 30px 60px -25px rgba(24, 18, 12, 0.45); }
