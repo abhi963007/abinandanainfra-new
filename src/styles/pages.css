@@ -350,3 +350,58 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
   will-change: transform;
   transform-style: preserve-3d;
 }
+
+/* ---------- Completed project detail (cp-*) ---------- */
+.cp-hero { position: relative; z-index: 10; min-height: 100svh; display: flex; align-items: center; padding: clamp(7rem, 14vh, 9rem) 0 clamp(3rem, 6vh, 5rem); background: radial-gradient(120% 90% at 85% 10%, color-mix(in srgb, var(--accent) 70%, var(--background)) 0%, var(--background) 62%); overflow: clip; }
+.cp-hero-grid { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+@media (min-width: 900px) { .cp-hero-grid { grid-template-columns: 1.05fr 0.95fr; } }
+.cp-hero-text { display: flex; flex-direction: column; align-items: flex-start; }
+.cp-title { font-family: var(--font-heading); font-weight: var(--heading-weight); text-transform: uppercase; font-size: clamp(2.5rem, 1rem + 5.2vw, 6rem); line-height: 0.95; letter-spacing: -0.02em; margin: 1rem 0 0; text-wrap: balance; }
+.cp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
+.cp-btn { display: inline-flex; align-items: center; justify-content: center; padding: 1rem 1.7rem; border-radius: 999px; font-family: var(--font-label); font-size: var(--text-label); font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; border: 1px solid currentColor; transition: background 0.35s, color 0.35s, border-color 0.35s; }
+.cp-btn-solid { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+.cp-btn-solid:hover { background: transparent; color: var(--primary); }
+.cp-btn-light { background: #fff7f0; color: #2a2118; border-color: #fff7f0; }
+.cp-btn-light:hover { background: transparent; color: #fff7f0; }
+.cp-btn-ghost:hover { background: rgba(255, 255, 255, 0.12); }
+.cp-visual { position: relative; width: 100%; max-width: 34rem; justify-self: center; aspect-ratio: 4 / 5; overflow: hidden; background: var(--secondary); box-shadow: 0 40px 80px -40px rgba(42, 33, 24, 0.55); }
+.cp-visual img { position: absolute; inset: -6% 0; width: 100%; height: 112%; object-fit: cover; }
+.cp-visual-empty { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.5rem; color: var(--primary); text-align: center; padding: 2rem; }
+.cp-visual-empty span { font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem); color: var(--foreground); }
+.cp-visual-logo { width: 38%; height: auto; }
+.cp-facts-band { position: relative; z-index: 10; background: var(--foreground); color: var(--background); }
+.cp-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 1px; }
+.cp-fact { display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.5rem, 3vw, 2.25rem) clamp(1rem, 2vw, 1.75rem); border-left: 1px solid color-mix(in srgb, var(--background) 22%, transparent); }
+.cp-fact:first-child { border-left: 0; padding-left: 0; }
+.cp-fact .ip-label { color: color-mix(in srgb, var(--background) 65%, transparent); }
+.cp-fact-value { font-family: var(--font-heading); font-size: clamp(1.4rem, 1rem + 1.3vw, 2.2rem); line-height: 1.1; text-transform: uppercase; }
+.cp-para { margin-top: 1.5rem; }
+.cp-area { display: grid; gap: clamp(2.5rem, 6vw, 5rem); }
+@media (min-width: 900px) { .cp-area { grid-template-columns: 1fr 1.1fr; align-items: start; } }
+.cp-points { list-style: none; margin: 0; padding: 0; }
+.cp-points li { display: grid; grid-template-columns: 3rem 1fr; gap: 1rem; padding: 1.35rem 0; border-bottom: 1px solid var(--border); font-size: var(--text-body); line-height: 1.55; }
+.cp-points li:first-child { border-top: 1px solid var(--border); }
+.cp-point-num { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.14em; color: var(--primary); padding-top: 0.2rem; }
+.cp-enquire { text-align: center; }
+.cp-enquire .cp-actions { justify-content: center; }
+.cp-enquire-title { font-family: var(--font-heading); text-transform: uppercase; font-weight: var(--heading-weight); font-size: clamp(2rem, 1rem + 3.6vw, 4.5rem); line-height: 1; max-width: 18ch; margin: 1rem auto 0; text-wrap: balance; }
+.cp-pager { display: grid; gap: 1px; margin-bottom: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+@media (min-width: 700px) { .cp-pager { grid-template-columns: 1fr 1fr; } }
+.cp-pager-link { display: flex; flex-direction: column; gap: 0.6rem; padding: clamp(1.5rem, 3vw, 2.25rem) 0; transition: color 0.3s, padding 0.5s cubic-bezier(0.25, 1, 0.5, 1); }
+.cp-pager-next { text-align: right; align-items: flex-end; }
+.cp-pager-link:hover { color: var(--primary); padding-left: 0.75rem; }
+.cp-pager-next:hover { padding-left: 0; padding-right: 0.75rem; }
+.cp-pager-name { font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.4rem, 1rem + 1.4vw, 2.3rem); line-height: 1.05; }
+.cp-card-row { display: grid; gap: 1.25rem; margin-top: 2.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
+.cp-card { display: flex; flex-direction: column; height: 100%; border-radius: 1.5rem; overflow: hidden; background: var(--secondary); border: 1px solid var(--border); }
+.cp-card-media { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; background: color-mix(in srgb, var(--secondary) 70%, #fff); color: var(--primary); }
+.cp-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s cubic-bezier(0.25, 1, 0.5, 1); }
+.cp-card:hover .cp-card-media img { transform: scale(1.05); }
+.cp-card-logo { width: 28%; height: auto; }
+.cp-card-body { display: flex; flex-direction: column; gap: 0.5rem; padding: 1.25rem 1.4rem 1.5rem; }
+.cp-card-title { font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(1.3rem, 1rem + 0.8vw, 1.8rem); line-height: 1.05; }
+.cp-card-meta { font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-foreground); }
+/* completed-project rows on /projects are links: the name's link stretches over the row */
+.ip-row-name a { color: inherit; }
+.ip-row-name a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.cp-hero .ip-chips li { color: var(--foreground); border-color: color-mix(in srgb, var(--foreground) 35%, transparent); }

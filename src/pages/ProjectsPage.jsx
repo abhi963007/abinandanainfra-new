@@ -11,6 +11,7 @@ import Reveal from "../components/inner/Reveal";
 import KineticBand from "../components/inner/KineticBand";
 import ProjectsHScroll from "../components/sections/ProjectsHScroll";
 import { REAL, completedImage } from "../components/inner/images";
+import { slugify } from "../data/completed";
 
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
@@ -50,7 +51,7 @@ export default function ProjectsPage() {
 
       <KineticBand top="COMPLETED LANDMARKS" bottom="BUILT TO LAST · HYDERABAD" />
 
-      <section className="ip-section">
+      <section id="completed" className="ip-section">
         <div className="ip-wrap">
           <div className="ip-head-row">
             <SectionHeading label="Delivered" title="Completed landmarks" />
@@ -78,7 +79,9 @@ export default function ProjectsPage() {
               return (
                 <>
                   <span className="ip-row-num">{String(completedProjects.indexOf(p) + 1).padStart(2, "0")}</span>
-                  <span className="ip-row-name">{p.name}</span>
+                  <span className="ip-row-name">
+                    <a href={`/projects/${slugify(p.name)}`}>{p.name}</a>
+                  </span>
                   <span className="ip-row-meta">{place}</span>
                   <span className="ip-row-meta ip-row-config">{config || "—"}</span>
                   {p.desc ? <span className="ip-row-desc">{p.desc}</span> : null}

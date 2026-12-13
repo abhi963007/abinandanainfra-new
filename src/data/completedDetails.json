@@ -1,0 +1,44 @@
+{
+  "areas": {
+    "puppalaguda": {
+      "name": "Puppalaguda",
+      "intro": "A fast-growing residential pocket close to Hyderabad's IT corridor.",
+      "points": [
+        "Close to IT hubs like Gachibowli and HITEC City, so commutes stay short.",
+        "Well-developed social infrastructure: reputed schools, hospitals and shopping centres nearby.",
+        "Puppalaguda Main Road connects towards Narsingi and the Outer Ring Road (ORR)."
+      ]
+    },
+    "manikonda": {
+      "name": "Manikonda",
+      "intro": "A well-connected residential locality on Hyderabad's western corridor.",
+      "points": [
+        "Sits between Gachibowli, HITEC City and the Financial District, Hyderabad's main employment clusters.",
+        "Easy access to the Outer Ring Road and major arterial roads.",
+        "Strong social infrastructure: schools such as Delhi School of Excellence and Oakridge International, and hospitals such as Care and Continental."
+      ]
+    }
+  },
+  "projects": {
+    "flora-apartments": {
+      "area": "puppalaguda",
+      "paragraphs": [
+        "Flora 1, 2 & 3 stand right beside Sloka School in the heart of Puppalaguda. They are standalone developments with a distinctive lifestyle: thoughtfully designed spaces, quality construction and a strong sense of community that sets them apart in the locality.",
+        "These are spacious 3 BHK apartments with premium finishes."
+      ]
+    },
+    "aster-1": {
+      "area": "puppalaguda",
+      "paragraphs": [
+        "Aster is located on Puppalaguda Main Road, right next to the proposed 100-feet road that connects to Narsingi and the Outer Ring Road (ORR), which gives it exceptional connectivity.",
+        "Public and private transport are within walking distance, and the area is established with international schools, reputed colleges and popular shopping malls."
+      ]
+    },
+    "prime-rose-3": {
+      "paragraphs": [
+        "Prime Rose-3 offers spacious 3 BHK apartments with luxury amenities and excellent connectivity to city centres and airport bus stops."
+      ]
+    }
+  },
+  "aliases": { "aster1": "aster-1" }
+}

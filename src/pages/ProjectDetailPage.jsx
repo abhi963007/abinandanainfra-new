@@ -15,6 +15,8 @@ import ParallaxImage from "../components/inner/ParallaxImage";
 import { IMAGES, PROJECT_IMAGES } from "../components/inner/images";
 import { EASE } from "../components/inner/motion";
 import ProjectsPage from "./ProjectsPage";
+import CompletedProjectPage from "./CompletedProjectPage";
+import { findCompleted } from "../data/completed";
 
 const titleCase = (s) => s.toLowerCase().replace(/(^|\s)\S/g, (m) => m.toUpperCase());
 
@@ -22,7 +24,10 @@ export default function ProjectDetailPage() {
   const { slug } = useParams();
   const project = projectDetails[slug];
   const summary = ONGOING_PROJECTS.find((p) => p.slug === slug);
-  if (!project) return <ProjectsPage />;
+  if (!project) {
+    const completed = findCompleted(slug);
+    return completed ? <CompletedProjectPage project={completed} /> : <ProjectsPage />;
+  }
   const images = PROJECT_IMAGES[slug] || { hero: IMAGES.villaPoster, side: IMAGES.terraceGarden };
   const others = ONGOING_PROJECTS.filter((p) => p.slug !== slug);
   const [lead, ...rest] = project.paragraphs;
