@@ -56,7 +56,7 @@ var m = e(t(), 1),
         ),
         children: [
           (0, h.jsxs)(`div`, {
-            className: `relative mx-auto aspect-[2/1] w-full`,
+            className: `about-arch-box relative mx-auto aspect-[2/1] w-full`,
             children: [
               e &&
                 (0, h.jsxs)(`svg`, {
@@ -90,7 +90,7 @@ var m = e(t(), 1),
                 }),
               e && (0, h.jsx)(`h2`, { className: `sr-only`, children: e }),
               (0, h.jsxs)(`div`, {
-                className: `absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 pb-[clamp(1rem,3vw,3rem)]`,
+                className: `about-arch-mid absolute inset-x-0 bottom-0 flex flex-col items-center gap-4 pb-[clamp(1rem,3vw,3rem)]`,
                 children: [
                   (0, h.jsx)(`svg`, {
                     viewBox: `0 0 40 40`,

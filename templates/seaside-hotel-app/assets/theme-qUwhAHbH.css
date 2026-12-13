@@ -83043,3 +83043,9 @@
   .hero-sides > .hero-side-left { left: 0; }
   .hero-sides > .hero-side-right { right: 0; }
 }
+
+/* Abinandana about arch: lift the star + label into the arch and close the empty gap below it */
+@media (min-width: 768px) {
+  .about-arch-box { margin-bottom: -12%; }
+  .about-arch-box > .about-arch-mid { bottom: 24%; }
+}
