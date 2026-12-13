@@ -51,7 +51,7 @@ var m = e(t(), 1),
         ref: S,
         "aria-label": e || `About`,
         className: g(
-          `relative z-10 rounded-t-[50vw] bg-secondary pb-[var(--section-space)] text-secondary-foreground`,
+          `relative z-10 rounded-t-[50vw] bg-secondary pb-16 text-secondary-foreground`,
           b,
         ),
         children: [
@@ -136,7 +136,7 @@ var m = e(t(), 1),
             ],
           }),
           (0, h.jsxs)(`div`, {
-            className: `mx-auto flex w-[var(--container)] flex-col items-center pt-[var(--section-space)]`,
+            className: `mx-auto flex w-[var(--container)] flex-col items-center pt-6`,
             children: [
               n && (0, h.jsx)(p, { text: n, className: `uppercase` }),
               D > 0 &&
