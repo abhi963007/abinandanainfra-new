@@ -14,7 +14,7 @@ export default (ctx) => ({
             content: ["./index.html", "./src/**/*.{js,jsx}"],
             defaultExtractor: (content) => content.match(/[^\s"'`<>={}]+/g) || [],
             safelist: {
-              standard: [/^lenis/, /^html$/, /^body$/, /data-/, /^ip-/, /^is-/, /^pill-nav/, /^ab-nav/, /^hero-/, /^mp2-/, /^cr-/, /^cp-/, /^as-/, /^pd-/],
+              standard: [/^lenis/, /^html$/, /^body$/, /data-/, /^ip-/, /^is-/, /^pill-nav/, /^ab-nav/, /^hero-/, /^ab-cta/, /^mp2-/, /^cr-/, /^cp-/, /^as-/, /^pd-/],
               greedy: [/data-nav-tone/, /data-pattern/, /data-button/, /data-card/],
             },
             variables: false,

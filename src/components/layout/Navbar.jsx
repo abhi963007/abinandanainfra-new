@@ -65,9 +65,13 @@ const Navbar = ({
           {cta && (
             <a
               href={cta.href}
-              className="flex h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70"
+              aria-label={cta.text}
+              className="ab-cta flex h-[2.75rem] items-center whitespace-nowrap rounded-full border border-current px-[1.25rem] text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)] transition-opacity duration-300 hover:opacity-70"
             >
-              {cta.text}
+              <span className="ab-cta-full">{cta.text}</span>
+              <span className="ab-cta-short" aria-hidden="true">
+                ENQ
+              </span>
             </a>
           )}
           {navItems.length > 0 && (

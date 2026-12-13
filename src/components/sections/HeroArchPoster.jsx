@@ -538,7 +538,7 @@ const HeroArchPoster = ({
                   duration: 0.8,
                   delay: detailsDelay,
                 }}
-                className="mt-[clamp(2.5rem,6vh,4rem)] w-[min(100%,22rem)] overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_20%,black_80%,transparent)]"
+                className="hero-marquee mt-[clamp(2.5rem,6vh,4rem)] w-[min(100%,22rem)] overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_20%,black_80%,transparent)]"
               >
                 <div className="flex w-max animate-[marquee-horizontal_32s_linear_infinite] motion-reduce:animate-none">
                   {[0, 1].map((e) => (
@@ -588,7 +588,7 @@ const HeroArchPoster = ({
                 x: ctaX,
                 y: ctaY,
               }}
-              className="group absolute bottom-[clamp(1.5rem,5vh,3rem)] left-1/2 -ml-[3.5rem] flex size-[7rem] items-center justify-center rounded-full"
+              className="hero-enquire group absolute bottom-[clamp(1.5rem,5vh,3rem)] left-1/2 -ml-[3.5rem] flex size-[7rem] items-center justify-center rounded-full"
             >
               <svg
                 viewBox="0 0 112 112"

@@ -1534,3 +1534,17 @@ html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !importa
   .mp2-addr p:not(.mp-h) { text-wrap: balance; max-width: 22rem; line-height: 1.6; }
   .mp2-actions { justify-content: center; }
 }
+
+/* ---- Home hero, phones and tablets (< 1024px) ---- */
+.ab-cta-short { display: none; }
+@media (max-width: 1023px) {
+  /* top Enquire becomes a round "ENQ" button, same size as the menu button */
+  .ab-cta { width: 2.75rem; padding: 0 !important; justify-content: center; }
+  .ab-cta-full { display: none; }
+  .ab-cta-short { display: inline; font-size: 0.625rem; letter-spacing: 0.08em; }
+  /* title block sits lower, no running marquee, smaller round Enquire */
+  .hero-content { padding-top: clamp(11rem, 25vh, 14rem) !important; }
+  .hero-marquee { display: none !important; }
+  .hero-enquire { width: 5rem !important; height: 5rem !important; margin-left: -2.5rem !important; }
+  .hero-enquire p { font-size: 0.5625rem !important; }
+}
