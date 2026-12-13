@@ -4,11 +4,13 @@ import {
   AnimatePresence,
   useReducedMotion,
   useInView,
+  useScroll,
 } from "motion/react";
 import { cn } from "../../lib/cn";
 import { MotionMedia } from "../kit/Media";
 import { useEagerImagesNear, useImageReady } from "../../lib/kitMotion";
 import { DrawOnScroll } from "../kit/DrawOnScroll";
+import { ScrubVideo } from "../kit/ScrubVideo";
 import { EraTitle } from "../kit/EraTitle";
 const EASE = [0.25, 1, 0.5, 1];
 const pexels = (e) =>
@@ -29,6 +31,9 @@ const AboutArchCurve = ({
       imageAlt: `White terraces above the sea`,
     },
   ],
+  // Optional scroll-scrubbed video shown instead of the photo slider.
+  videoSrc,
+  videoAlt = ``,
   className,
 }) => {
   const reduceMotion = useReducedMotion();
@@ -40,8 +45,14 @@ const AboutArchCurve = ({
     amount: 0.3,
   });
   const photoReady = useImageReady(photoRef, photoInView);
+  // Video runs from first to last frame as the box scrolls from just
+  // entering the screen to sitting a little above the middle.
+  const { scrollYProgress: videoProgress } = useScroll({
+    target: photoRef,
+    offset: [`start 80%`, `center 35%`],
+  });
   const arcPathId = useId().replace(/:/g, ``);
-  const count = items.length;
+  const count = videoSrc ? 0 : items.length;
   const [slide, setSlide] = useState(0);
   const active = count ? slide % count : 0;
   const step = (e) => setSlide((t) => (t + e + count) % count);
@@ -164,7 +175,7 @@ const AboutArchCurve = ({
       </div>
       <div className="mx-auto flex w-[var(--container)] flex-col items-center pt-6">
         {placeTitle && <EraTitle text={placeTitle} className="uppercase" />}
-        {count > 0 && (
+        {(count > 0 || videoSrc) && (
           <motion.div
             ref={photoRef}
             initial={reduceMotion ? false : `hidden`}
@@ -188,6 +199,15 @@ const AboutArchCurve = ({
               }}
               className="about-photo relative aspect-[16/9] w-full overflow-hidden"
             >
+              {videoSrc ? (
+                <ScrubVideo
+                  src={videoSrc}
+                  alt={videoAlt}
+                  progress={videoProgress}
+                  span={1}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              ) : (
               <AnimatePresence initial={false}>
                 <MotionMedia
                   src={items[active].imageSrc}
@@ -217,6 +237,7 @@ const AboutArchCurve = ({
                   key={active}
                 />
               </AnimatePresence>
+              )}
             </motion.div>
           </motion.div>
         )}

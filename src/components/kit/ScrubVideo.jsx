@@ -1,9 +1,10 @@
 import { useEffect, useRef } from "react";
 import { motion } from "motion/react";
 
-/* Scroll-scrubbed hero video: shows the first (distant) frame on load and
-   plays forward/backward as the page is scrolled. */
-export function ScrubVideo({ src, alt, progress, style, className }) {
+/* Scroll-scrubbed video: shows the first frame on load and plays
+   forward/backward as the page is scrolled. The video reaches its last
+   frame when `progress` reaches `span` (0–1). */
+export function ScrubVideo({ src, alt, progress, span = 0.7, style, className }) {
   const videoRef = useRef(null);
   useEffect(() => {
     const v = videoRef.current;
@@ -16,7 +17,7 @@ export function ScrubVideo({ src, alt, progress, style, className }) {
     const update = () => {
       const d = v.duration;
       if (d && isFinite(d)) {
-        target = Math.min(1, Math.max(0, progress.get() / 0.7)) * d;
+        target = Math.min(1, Math.max(0, progress.get() / span)) * d;
       }
     };
     const tick = () => {
@@ -33,7 +34,7 @@ export function ScrubVideo({ src, alt, progress, style, className }) {
     v.pause();
     tick();
     return () => cancelAnimationFrame(raf);
-  }, [progress]);
+  }, [progress, span]);
   return (
     <motion.video
       ref={videoRef}
