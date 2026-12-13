@@ -22,6 +22,7 @@ const CtaPosterPhoto = ({
   secondaryButton,
   ariaLabel,
   contentOffset,
+  poster,
 }) => {
   const sectionRef = useRef(null);
   useEagerImagesNear(sectionRef, `200%`);
@@ -40,6 +41,7 @@ const CtaPosterPhoto = ({
       <div className="sticky top-0 flex h-svh items-center justify-center overflow-hidden">
         <MotionMedia
           src={imageSrc}
+          poster={poster}
           alt={imageAlt}
           loading="lazy"
           decoding="async"

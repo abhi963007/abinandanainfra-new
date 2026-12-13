@@ -251,7 +251,8 @@ export const CTA = {
   // Pushes the title block a little lower in the poster.
   contentOffset: `max(0px, min(5.5rem, calc(100svh - 820px)))`,
   description: `Villas, apartments and commercial spaces`,
-  imageSrc: `/images/ab-home-dream-1600.webp`,
+  imageSrc: `/images/home-cta.mp4`,
+  poster: `/images/ab-home-dream-1600.webp`,
   imageAlt: `A family holding up a house shape against a sunset sky`,
   primaryButton: {
     text: `Enquire now`,
