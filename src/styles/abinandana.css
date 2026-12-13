@@ -1543,7 +1543,7 @@ html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !importa
   .ab-cta-full { display: none; }
   .ab-cta-short { display: inline; font-size: 0.625rem; letter-spacing: 0.08em; }
   /* title block sits lower, no running marquee, smaller round Enquire */
-  .hero-content { padding-top: clamp(11rem, 25vh, 14rem) !important; }
+  .hero-content { padding-top: clamp(14rem, 34vh, 20rem) !important; }
   .hero-marquee, .hero-side { display: none !important; }
   .hero-enquire { width: 5rem !important; height: 5rem !important; margin-left: -2.5rem !important; }
   .hero-enquire p { font-size: 0.5625rem !important; }
