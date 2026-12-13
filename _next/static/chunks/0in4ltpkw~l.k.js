@@ -4541,7 +4541,10 @@ h6 {
           ...r,
           author: "Webild",
           isVerified: !0,
-          previewUrl: `https://webild-mcp-components.vercel.app/templates/${t}`,
+          previewUrl:
+            "seaside-hotel" === t
+              ? "/templates/seaside-hotel-app/"
+              : `https://webild-mcp-components.vercel.app/templates/${t}`,
           imageSrc: `https://storage.googleapis.com/webild/default/templates/${t}-16-10.webp?v=2026110902`,
           videoSrc: [
             "seaside-hotel",
