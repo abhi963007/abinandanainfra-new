@@ -1,0 +1,50 @@
+import { useEffect, useRef } from "react";
+import { motion } from "motion/react";
+
+/* Scroll-scrubbed hero video: shows the first (distant) frame on load and
+   plays forward/backward as the page is scrolled. */
+export function ScrubVideo({ src, alt, progress, style, className }) {
+  const videoRef = useRef(null);
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) {
+      return;
+    }
+    v.muted = true;
+    let target = 0;
+    let raf = 0;
+    const update = () => {
+      const d = v.duration;
+      if (d && isFinite(d)) {
+        target = Math.min(1, Math.max(0, progress.get() / 0.7)) * d;
+      }
+    };
+    const tick = () => {
+      if (v.duration && isFinite(v.duration)) {
+        update();
+        const diff = target - v.currentTime;
+        if (Math.abs(diff) > 0.01 && !v.seeking) {
+          v.currentTime =
+            Math.abs(diff) < 0.04 ? target : v.currentTime + diff * 0.25;
+        }
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    v.pause();
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [progress]);
+  return (
+    <motion.video
+      ref={videoRef}
+      src={src}
+      poster={src.replace(/\.[a-z0-9]+$/i, `-poster.jpg`)}
+      muted
+      playsInline
+      preload="auto"
+      aria-label={alt}
+      style={style}
+      className={className}
+    />
+  );
+}
