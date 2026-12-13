@@ -168,7 +168,7 @@ var l = e(t(), 1),
                   children: [
                     n &&
                       (0, u.jsx)(`div`, {
-                        className: `absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block`,
+                        className: `absolute right-[calc(50%+clamp(8rem,16vw,15rem))] hidden overflow-hidden whitespace-nowrap text-[length:var(--text-label)] uppercase tracking-[0.6em] lg:block`,
                         children: $(n, 0.35, 0.04),
                       }),
                     (0, u.jsxs)(`div`, {
@@ -198,7 +198,7 @@ var l = e(t(), 1),
                               ease: f,
                               delay: E + 0.55,
                             },
-                            className: `mt-[0.1em] self-end -rotate-6 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-none normal-case`,
+                            className: `mt-[0.1em] self-center -rotate-6 whitespace-nowrap font-[family-name:var(--font-script)] text-[clamp(1.5rem,2.6vw,2.4rem)] leading-none normal-case`,
                             children: t,
                           }),
                         (0, u.jsx)(`div`, {
