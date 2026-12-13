@@ -1522,3 +1522,15 @@ html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !importa
   .mp2-tile:not(.is-active) .mp2-text { top: 4rem; bottom: 1.25rem; justify-content: flex-end; }
   .mp2-tile.is-active .mp2-name { animation: mp2-fade-a 0.6s 0.2s both; }
 }
+
+.mp2-phones { display: flex; flex-direction: column; gap: 0.25rem; }
+.mp2-comma { display: none; }
+/* mobile: centred contact strip, numbers on one line separated by a comma, address balanced */
+@media (max-width: 639px) {
+  .mp2-foot { text-align: center; justify-items: center; }
+  .mp2-col { align-items: center; }
+  .mp2-phones { display: block; }
+  .mp2-comma { display: inline; }
+  .mp2-addr p:not(.mp-h) { text-wrap: balance; max-width: 22rem; line-height: 1.6; }
+  .mp2-actions { justify-content: center; }
+}

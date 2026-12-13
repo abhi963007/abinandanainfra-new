@@ -151,8 +151,13 @@ function MenuPanel({ items = [], cta, close, closeLabel, reduce, brand }) {
         <motion.div className="mp2-foot" {...fade(0.7)}>
           <div className="mp2-col">
             <p className="mp-h">Call us</p>
-            <a href="tel:+919154156848">+91 91541 56848</a>
-            <a href="tel:+919154156849">+91 91541 56849</a>
+            <span className="mp2-phones">
+              <a href="tel:+919154156848">+91 91541 56848</a>
+              <span className="mp2-comma" aria-hidden="true">
+                ,{` `}
+              </span>
+              <a href="tel:+919154156849">+91 91541 56849</a>
+            </span>
           </div>
           <div className="mp2-col">
             <p className="mp-h">Write to us</p>
