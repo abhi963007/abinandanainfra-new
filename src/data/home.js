@@ -258,8 +258,4 @@ export const CTA = {
     text: `Enquire now`,
     href: `#footer`,
   },
-  secondaryButton: {
-    text: `Call +91 91541 56848`,
-    href: `tel:+919154156848`,
-  },
 };
