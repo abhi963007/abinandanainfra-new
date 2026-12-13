@@ -120,7 +120,7 @@
 .ip-pillar { position: relative; display: flex; align-items: flex-end; min-height: clamp(24rem, 62vh, 36rem); overflow: hidden; color: #fff; }
 .ip-pillar-media { position: absolute; inset: 0; z-index: 0; }
 .ip-pillar-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.ip-pillar-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(16, 11, 7, 0.22) 0%, rgba(16, 11, 7, 0.54) 48%, rgba(16, 11, 7, 0.9) 100%); }
+.ip-pillar-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(16, 11, 7, 0) 42%, rgba(16, 11, 7, 0.42) 68%, rgba(16, 11, 7, 0.82) 100%); }
 .ip-pillar-text { position: relative; z-index: 2; max-width: 44rem; padding: clamp(2rem, 5vw, 4rem); display: flex; flex-direction: column; justify-content: flex-end; gap: 1.1rem; color: #fff; }
 .ip-pillar-num { font-family: var(--font-label); color: rgba(255, 255, 255, 0.82); letter-spacing: 0.2em; font-weight: 600; }
 .ip-pillar-title { font-family: var(--font-heading); text-transform: uppercase; font-size: clamp(2.5rem, 1.2rem + 3.5vw, 4.75rem); line-height: 0.9; color: #fff; }
