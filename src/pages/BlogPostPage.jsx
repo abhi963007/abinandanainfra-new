@@ -9,6 +9,7 @@ import ReadingProgress from "../components/inner/ReadingProgress";
 import Reveal from "../components/inner/Reveal";
 import { blogImage } from "../components/inner/images";
 import BlogsPage from "./BlogsPage";
+import { PHONE, PHONE_HREF, PHONE_2, PHONE_2_HREF, EMAIL, ADDRESS_LINES, ENQUIRE_CTA } from "../data/site";
 
 const rich = (text) =>
   text.split(/(\*\*[^*]+\*\*)/).map((part, i) => (part.startsWith("**") ? <strong key={i}>{part.slice(2, -2)}</strong> : part));
@@ -69,7 +70,7 @@ function Article({ blocks, images }) {
     }
     if (type === "h3") {
       out.push(
-        <Reveal as="h3" key={i} className="ip-article-h3">
+        <Reveal as="h3" key={i} id={`sec-${i}`} className="ip-article-h3">
           {value}
         </Reveal>
       );
@@ -116,7 +117,12 @@ export default function BlogPostPage() {
   if (index < 0) return <BlogsPage />;
   const post = blogPosts[index];
   const related = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
-  const toc = post.blocks.filter((b) => b[0] === "h2").map((b) => ({ id: slugify(b[1]), text: b[1] }));
+  const toc = [];
+  post.blocks.forEach(([type, value], i) => {
+    if (type === "h2") toc.push({ id: slugify(value), text: value, sub: [] });
+    else if (type === "h3" && toc.length) toc[toc.length - 1].sub.push({ id: `sec-${i}`, text: value });
+  });
+  const next = blogPosts[(index + 1) % blogPosts.length];
   return (
     <PageShell>
       <ReadingProgress />
@@ -139,31 +145,76 @@ export default function BlogPostPage() {
             </Reveal>
           </div>
           <aside className="ip-article-side">
-            {toc.length > 1 ? (
-              <nav className="ip-side-card" aria-label="In this article">
-                <p className="ip-side-title">In this article</p>
-                <ol className="ip-toc">
-                  {toc.map((t, i) => (
-                    <li key={t.id}>
-                      <a href={`#${t.id}`}>
-                        <span>{String(i + 1).padStart(2, "0")}</span>
-                        {t.text}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
-            ) : null}
-            <div className="ip-side-card ip-side-cta">
-              <p className="ip-side-title">Looking for a home in Hyderabad?</p>
-              <p className="ip-side-text">Talk to the Abinandana Infra team about our projects.</p>
-              <a href="/contact" className="ip-submit ip-submit-sm">
-                <span>Enquire now</span>
-                <span className="ip-submit-arrow" aria-hidden="true">
-                  →
-                </span>
-              </a>
+            <div className="ip-side-track">
+            <div className="ip-side-stick">
+              {toc.length > 1 ? (
+                <nav className="ip-side-card ip-side-toc" aria-label="In this article">
+                  <p className="ip-side-title">In this article</p>
+                  <p className="ip-side-meta">
+                    <span>{post.date}</span>
+                    <span>{post.minutes} min read</span>
+                  </p>
+                  <ol className="ip-toc" data-lenis-prevent>
+                    {toc.map((t, i) => (
+                      <li key={t.id}>
+                        <a href={`#${t.id}`}>
+                          <span>{String(i + 1).padStart(2, "0")}</span>
+                          {t.text}
+                        </a>
+                        {t.sub.length ? (
+                          <ul className="ip-toc-sub">
+                            {t.sub.map((x) => (
+                              <li key={x.id}>
+                                <a href={`#${x.id}`}>{x.text}</a>
+                              </li>
+                            ))}
+                          </ul>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ol>
+                </nav>
+              ) : null}
+              <div className="ip-side-card ip-side-cta">
+                <p className="ip-side-title">Looking for a home in Hyderabad?</p>
+                <p className="ip-side-text">Talk to the Abinandana Infra team about our ongoing projects, site visits and availability.</p>
+                <dl className="ip-side-contact">
+                  <div>
+                    <dt>Call</dt>
+                    <dd>
+                      <a href={PHONE_HREF}>{PHONE}</a>
+                      <a href={PHONE_2_HREF}>{PHONE_2}</a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Email</dt>
+                    <dd>
+                      <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>Visit</dt>
+                    <dd>{ADDRESS_LINES.join(", ")}</dd>
+                  </div>
+                </dl>
+                <a href={ENQUIRE_CTA.href} className="ip-submit ip-submit-sm">
+                  <span>{ENQUIRE_CTA.text}</span>
+                  <span className="ip-submit-arrow" aria-hidden="true">
+                    →
+                  </span>
+                </a>
+              </div>
             </div>
+            </div>
+              {next ? (
+                <a className="ip-side-card ip-side-next" href={`/blogs/${next.slug}`}>
+                  <img src={blogImage(next.slug, blogPosts.indexOf(next))} alt="" loading="lazy" />
+                  <span className="ip-side-next-body">
+                    <span className="ip-side-title">Read next</span>
+                    <span className="ip-side-next-title">{next.title}</span>
+                  </span>
+                </a>
+              ) : null}
           </aside>
         </div>
       </article>

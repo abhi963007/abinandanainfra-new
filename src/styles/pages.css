@@ -748,3 +748,46 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .ip-side-cta .ip-submit { background: var(--deep-foreground); color: var(--deep); }
 .ip-side-cta .ip-submit-arrow { background: var(--deep); color: var(--deep-foreground); }
 @media (max-width: 1099px) { .ip-toc { display: none; } .ip-side-card:has(.ip-toc) { display: none; } }
+
+/* Blog article side: larger sticky column */
+@media (min-width: 1100px) { .ip-article-layout { grid-template-columns: minmax(0, 44rem) 24rem; } .ip-article-side { position: static; align-self: stretch; align-content: start; } }
+@media (min-width: 1100px) { .ip-side-stick { position: sticky; top: 6.5rem; } }
+.ip-side-stick { display: grid; gap: 1.1rem; }
+.ip-side-card { padding: 1.75rem; }
+.ip-side-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin-top: 0.6rem; font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted-foreground); }
+.ip-toc { max-height: 15rem; overflow-y: auto; padding-right: 0.5rem; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--primary) 50%, transparent) transparent; }
+.ip-toc a { font-size: 0.9375rem; }
+.ip-toc-sub { list-style: none; padding: 0 0 0.55rem 2.4rem; margin: -0.2rem 0 0; display: grid; gap: 0.3rem; }
+.ip-toc-sub a { display: block; padding: 0; border: 0; font-size: 0.8125rem; line-height: 1.35; color: color-mix(in srgb, var(--foreground) 55%, transparent); }
+.ip-side-cta .ip-side-title { font-size: 1.65rem; }
+.ip-side-cta .ip-side-text { font-size: 0.9375rem; margin-bottom: 1.1rem; }
+.ip-side-contact { margin: 0 0 1.4rem; display: grid; gap: 0.85rem; }
+.ip-side-contact div { display: grid; grid-template-columns: 3.4rem 1fr; gap: 0.5rem; padding-top: 0.85rem; border-top: 1px solid color-mix(in srgb, var(--deep-foreground) 18%, transparent); }
+.ip-side-contact dt { font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.14em; color: color-mix(in srgb, var(--deep-foreground) 60%, transparent); padding-top: 0.2em; }
+.ip-side-contact dd { margin: 0; display: grid; gap: 0.2rem; font-size: 0.9rem; line-height: 1.45; overflow-wrap: anywhere; }
+.ip-side-contact a:hover { text-decoration: underline; }
+.ip-side-next { display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; align-items: center; padding: 0.75rem; color: inherit; transition: border-color 0.4s; }
+.ip-side-next:hover { border-color: color-mix(in srgb, var(--primary) 45%, transparent); }
+.ip-side-next img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 1rem; }
+.ip-side-next-body { display: grid; gap: 0.35rem; }
+.ip-side-next-title { font-family: var(--font-heading); text-transform: uppercase; font-size: 0.95rem; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 1099px) { .ip-side-card:has(.ip-toc) { display: none; } .ip-side-stick { grid-template-columns: 1fr; } }
+@media (min-width: 700px) and (max-width: 1099px) { .ip-side-stick { grid-template-columns: 1fr 1fr; align-items: start; } }
+
+.ip-article-side { display: flex; flex-direction: column; gap: 1.1rem; }
+.ip-side-track { flex: 1; }
+.ip-side-next { margin-top: 0; }
+@media (min-width: 1100px) { .ip-side-stick { top: 5.75rem; } }
+.ip-side-card { padding: 1.5rem; }
+.ip-toc { max-height: 9.5rem; }
+.ip-side-stick { gap: 1rem; }
+@media (min-width: 1100px) and (max-height: 860px) {
+  .ip-side-cta .ip-side-text, .ip-side-contact div:last-child { display: none; }
+  .ip-side-contact { margin-bottom: 1.1rem; }
+}
+/* Side enquiry button: full width, centred label, arrow at the edge */
+.ip-side-cta .ip-submit { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center; width: 100%; padding: 0.6rem; text-align: center; font-size: 0.8125rem; letter-spacing: 0.2em; }
+.ip-side-cta .ip-submit::before { content: ""; }
+.ip-side-cta .ip-submit-arrow { width: 3rem; height: 3rem; }
+.ip-toc { max-height: 11.5rem; }
+@media (max-height: 860px) { .ip-toc { max-height: 9.5rem; } }
