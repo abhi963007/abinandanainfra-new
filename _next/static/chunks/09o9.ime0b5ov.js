@@ -2025,7 +2025,7 @@
               let t = localStorage.getItem(n);
               "accepted" === t || "declined" === t
                 ? e({ consentStatus: t, hasLoaded: !0 })
-                : e({ hasLoaded: !0 });
+                : e({ consentStatus: "declined", hasLoaded: !0 });
             },
             acceptCookies: () => {
               (localStorage.setItem(n, "accepted"),
