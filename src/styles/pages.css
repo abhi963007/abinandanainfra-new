@@ -689,3 +689,8 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
   .cr-modal-job .cr-group .ip-ticks { gap: 0.15rem; }
   .cr-modal-job .ip-submit-sm { padding-block: 0.5rem; }
 }
+
+/* Careers application popup: consent note runs the full width of the form, submit sits in the centre */
+.cr-modal .ip-form-foot { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; text-align: center; }
+.cr-modal .ip-form-foot .ip-small { max-width: none; width: 100%; text-wrap: balance; }
+.cr-modal .ip-form-foot .ip-submit { align-self: center; }
