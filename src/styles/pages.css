@@ -33,8 +33,9 @@
 .ip-head-row .ip-heading { margin-bottom: 0; }
 .ip-head-note { margin-top: 0; max-width: 26rem; }
 
-.ip-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; list-style: none; padding: 0; }
-.ip-chips li { font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.14em; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid currentColor; opacity: 0.85; }
+.ip-chips { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; list-style: none; padding: 0; }
+.ip-chips-center { justify-content: center; }
+.ip-chips li { font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.14em; padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid currentColor; opacity: 0.85; color: #fff; }
 
 .ip-link-btn { font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--label-tracking); font-weight: 600; color: var(--primary); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; padding-bottom: 3px; transition: background-size 0.45s ease; cursor: pointer; }
 .ip-link-btn:hover { background-size: 100% 1px; }
@@ -46,15 +47,17 @@
 .ip-intro-head { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.25rem; }
 .ip-intro-arch-window { width: min(100% - 2 * var(--gutter), 78rem); margin: clamp(3rem, 6vw, 5rem) auto 0; height: clamp(22rem, 72vh, 48rem); }
 
-.ip-intro-poster { height: 170svh; background: var(--deep); }
-.ip-poster-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.ip-intro-poster { height: 100svh; min-height: 100svh; background: var(--deep); }
+.ip-poster-sticky { position: relative; height: 100svh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; }
 .ip-poster-media { position: absolute; inset: 0; }
 .ip-poster-media img, .ip-poster-media video { width: 100%; height: 100%; object-fit: cover; }
-.ip-poster-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 12, 6, 0.35) 0%, rgba(18, 12, 6, 0.2) 40%, rgba(18, 12, 6, 0.85) 100%); }
-.ip-poster-text { position: relative; padding-bottom: clamp(6rem, 14vh, 9rem); color: #fff; }
-.ip-poster-text .ip-display { max-width: 14ch; }
-.ip-poster-marquee { position: absolute; left: 0; right: 0; bottom: 0; color: #fff; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-.ip-scroll-cue { position: absolute; right: var(--gutter); bottom: clamp(6rem, 14vh, 9rem); color: #fff; font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.3em; writing-mode: vertical-rl; display: flex; align-items: center; gap: 0.75rem; }
+.ip-poster-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 12, 6, 0.48) 0%, rgba(18, 12, 6, 0.34) 40%, rgba(18, 12, 6, 0.9) 100%); }
+.ip-poster-text { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 6rem; padding-bottom: clamp(5.5rem, 11vh, 8rem); color: #fff; }
+.ip-poster-text .ip-lede { margin-top: 0.65rem; margin-bottom: 1rem; max-width: 40rem; }
+.ip-poster-text .ip-display { max-width: 18ch; }
+.ip-poster-text .ip-display-long { font-size: clamp(2.25rem, 0.9rem + 4.8vw, 5.5rem) !important; line-height: 0.96 !important; max-width: 22ch; }
+.ip-poster-marquee { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; color: #fff; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.ip-scroll-cue { position: absolute; z-index: 2; right: var(--gutter); bottom: clamp(4.5rem, 9vh, 7rem); color: #fff; font-family: var(--font-label); font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.3em; writing-mode: vertical-rl; display: flex; align-items: center; gap: 0.75rem; }
 .ip-scroll-cue::after { content: ""; width: 1px; height: 3.5rem; background: currentColor; animation: ip-cue 2.2s ease-in-out infinite; transform-origin: top; }
 @keyframes ip-cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 

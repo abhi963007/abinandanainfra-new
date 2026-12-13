@@ -3,7 +3,7 @@ import PageShell from "../components/page/PageShell";
 import PageIntro from "../components/inner/PageIntro";
 import SectionHeading from "../components/inner/SectionHeading";
 import PostCard from "../components/inner/PostCard";
-import { photoFor } from "../components/inner/images";
+import { IMAGES, photoFor } from "../components/inner/images";
 
 export default function BlogsPage() {
   const [featured, ...rest] = blogPosts;
@@ -15,6 +15,8 @@ export default function BlogsPage() {
         title="Blogs"
         script="stories"
         text="Real estate insights from Hyderabad: neighbourhoods, infrastructure and how to choose your next home."
+        image={IMAGES.readingTerrace}
+        imageAlt="Abinandana Infra real estate insights"
         chips={[`${blogPosts.length} articles`]}
         marquee={blogPosts.map((p) => p.title)}
       />

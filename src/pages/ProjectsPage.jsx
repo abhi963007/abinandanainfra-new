@@ -9,7 +9,7 @@ import SectionHeading from "../components/inner/SectionHeading";
 import HoverRevealList from "../components/inner/HoverRevealList";
 import Reveal from "../components/inner/Reveal";
 import ProjectsHScroll from "../components/sections/ProjectsHScroll";
-import { photoFor } from "../components/inner/images";
+import { IMAGES, photoFor } from "../components/inner/images";
 
 const FILTERS = [
   { id: "all", label: "All", test: () => true },
@@ -37,6 +37,8 @@ export default function ProjectsPage() {
         title="Projects"
         script="built to last"
         text="Villas, apartments and commercial spaces across Manikonda, Puppalaguda, Velimela and Kollur."
+        image={IMAGES.modernApartment}
+        imageAlt="Abinandana Infra residential and commercial projects"
         chips={[`${ONGOING_PROJECTS.length} ongoing`, `${completedProjects.length} completed`, "Hyderabad"]}
         marquee={names}
       />
