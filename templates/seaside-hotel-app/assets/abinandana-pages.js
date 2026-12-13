@@ -10,6 +10,7 @@ const B = `/templates/seaside-hotel`;
 const PHONE = `+91 91541 56848`;
 const MAIL = `info@abinandanainfra.com`;
 
+const PAL = { "--background": `#fff7f0`, "--foreground": `#2a2118`, "--card": `#fdeedf`, "--card-foreground": `#2a2118`, "--popover": `#fff7f0`, "--popover-foreground": `#2a2118`, "--primary": `#9f8151`, "--primary-foreground": `#fff7f0`, "--secondary": `#e6d6bf`, "--secondary-foreground": `#2a2118`, "--muted": `#fdeedf`, "--muted-foreground": `#5f5242`, "--accent": `#d5c4ab`, "--accent-foreground": `#2a2118`, "--deep": `#6f5833`, "--deep-foreground": `#fff7f0`, "--border": `#e0d0b8`, "--input": `#e0d0b8`, "--ring": `#9f8151` };
 const S = {
   wrap: { width: `var(--container)`, margin: `0 auto` },
   label: { fontSize: `var(--text-label)`, textTransform: `uppercase`, letterSpacing: `var(--label-tracking)`, opacity: 0.7 },
@@ -62,7 +63,7 @@ function Link({ href, children, style }) {
   return jsx(`a`, { href, style: { ...S.btn, ...style }, children });
 }
 function Shell({ children }) {
-  return jsxs(`main`, { "data-button": `outline`, "data-card": `frame`, "data-pattern": `none`, className: `relative isolate overflow-clip bg-background text-foreground`, children: [
+  return jsxs(`main`, { "data-button": `outline`, "data-card": `frame`, "data-pattern": `none`, style: PAL, className: `relative isolate overflow-clip bg-background text-foreground`, children: [
     jsx(SmoothScroll, {}),
     jsx(`div`, { className: `kit-pattern`, "aria-hidden": `true` }),
     jsx(Navbar, { brand: `Abinandana Infra`, navItems: NAV, cta: { text: `Enquire now`, href: `${B}/contact-us` } }),
