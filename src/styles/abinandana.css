@@ -1479,3 +1479,4 @@ html[data-nav-tone="footer"] .ab-nav {
 /* navbar logo fades out while the footer (with its own big logo) is on screen */
 .ab-logo-link { transition: opacity 0.4s ease; }
 html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !important; }
+.sf-logo { width: clamp(4.5rem, 3.4rem + 2.6vw, 5.5rem); margin-left: clamp(0.5rem, 1.6vw, 1.5rem); }
