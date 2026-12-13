@@ -305,10 +305,10 @@ var l = e(t(), 1),
                 className: `relative mx-auto flex h-full w-[var(--container)] flex-col items-center pt-[7.5rem] lg:pt-[clamp(4.5rem,9vh,7rem)]`,
                 children: [
                   (0, u.jsxs)(`div`, {
-                    className: `grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]`,
+                    className: `hero-sides relative grid w-full grid-cols-2 items-end justify-items-center gap-x-[1.5rem] gap-y-[2rem] lg:grid-cols-[1fr_auto_1fr] lg:gap-[4vw]`,
                     children: [
                       (0, u.jsx)(`div`, {
-                        className: `order-2 justify-self-start overflow-hidden lg:order-1 lg:justify-self-end lg:pb-[1.5em]`,
+                        className: `hero-side hero-side-left order-2 justify-self-start overflow-hidden lg:order-1 lg:justify-self-end lg:pb-[1.5em]`,
                         children: (0, u.jsx)(r.p, {
                           initial: D ? !1 : { opacity: 0 },
                           animate: { opacity: 1 },
@@ -367,13 +367,13 @@ var l = e(t(), 1),
                                 : { clipPath: `inset(-20% 100% -20% 0%)` },
                               animate: { clipPath: `inset(-20% 0% -20% 0%)` },
                               transition: { duration: 0.9, ease: f, delay: G },
-                              className: `pointer-events-none mt-[0.1em] self-end whitespace-nowrap font-[family-name:var(--font-script)] text-[length:12.5vw] leading-none normal-case -rotate-6 lg:text-[length:calc(var(--text-display)*0.5)]`,
+                              className: `pointer-events-none mt-[0.1em] self-center whitespace-nowrap font-[family-name:var(--font-script)] text-[length:12.5vw] leading-none normal-case -rotate-6 lg:text-[length:calc(var(--text-display)*0.5)]`,
                               children: t,
                             }),
                         ],
                       }),
                       (0, u.jsx)(`div`, {
-                        className: `order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]`,
+                        className: `hero-side hero-side-right order-3 justify-self-end overflow-hidden lg:justify-self-start lg:pb-[1.5em]`,
                         children: (0, u.jsx)(r.p, {
                           initial: D ? !1 : { opacity: 0 },
                           animate: { opacity: 1 },

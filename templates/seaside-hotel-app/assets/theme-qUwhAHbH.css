@@ -83033,3 +83033,13 @@
     transform: none;
   }
 }
+
+/* Abinandana hero: keep side labels on a single line, on the same row as the title's second line */
+.hero-side { overflow: visible !important; }
+@media (min-width: 1024px) {
+  .hero-sides { display: flex !important; justify-content: center; }
+  .hero-sides > .hero-side { white-space: nowrap; }
+  .hero-sides > .hero-side { position: absolute; top: 74%; transform: translateY(-50%); padding-bottom: 0; }
+  .hero-sides > .hero-side-left { left: 0; }
+  .hero-sides > .hero-side-right { right: 0; }
+}
