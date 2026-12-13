@@ -10,6 +10,7 @@ import c from "./PricingFramedSlider-Ry8hvi1F.js";
 import l from "./CtaPosterPhoto-BzKdytBi.js";
 import u from "./StatementPlusConcept-RfjUUhhB.js";
 import d from "./TestimonialPhotoQuote-YFolyAFU.js";
+import MV from "./MissionVisionFlip.js";
 /* empty css               */ var f = e();
 function p() {
   return (0, f.jsxs)(`main`, {
@@ -72,22 +73,25 @@ function p() {
       (0, f.jsx)(`div`, {
         id: `testimonial`,
         "data-section": `testimonial`,
-        "data-scene": !0,
-        children: (0, f.jsx)(d, {
+        children: (0, f.jsx)(MV, {
+          label: `Why we build`,
+          title: `Mission & vision`,
           items: [
             {
+              label: `Our mission`,
               quote: `To deliver world-class gated communities, build long-term relationships and become a brand synonymous with trust, integrity and growth.`,
-              name: `Our mission`,
               role: `Abinandana Infra`,
+              images: [`/templates/seaside-hotel-app/images/luxury-villa-arches-pool-1600.webp`, `/templates/seaside-hotel-app/images/luxury-modern-spa-exterior-architecture-1600.webp`],
+              alt: `Villa with arched loggia and pool`,
             },
             {
+              label: `Our vision`,
               quote: `To help build a new India by striving to transform lives, landscapes and living habitats of people.`,
-              name: `Our vision`,
               role: `Abinandana Infra`,
+              images: [`/templates/seaside-hotel-app/images/trendy-modern-design-twolevel-apartment-with-1600.webp`, `/templates/seaside-hotel-app/images/santorini-garden-1600.webp`],
+              alt: `Modern two-level apartment interior`,
             },
           ],
-          imageSrc: `/templates/seaside-hotel-app/images/santorini-garden-1600.webp`,
-          imageAlt: `Linen sofa on a terrace with palms and bougainvillea above white houses`,
         }),
       }),
       (0, f.jsx)(`div`, {
