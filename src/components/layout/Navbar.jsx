@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import {
   motion,
   useScroll,
@@ -10,6 +10,7 @@ import {
 import { useMenuDialog } from "../../hooks/useMenuDialog";
 import MenuPanel from "./MenuPanel";
 import PillNav from "./PillNav";
+import LogoMark from "./LogoMark";
 const Navbar = ({
   brand = `Villa Solenne`,
   navItems = [],
@@ -25,7 +26,6 @@ const Navbar = ({
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef(null);
-  const ringPathId = useId();
   const { scrollY, scrollYProgress } = useScroll();
   // near the top the centred pill nav is shown; once scrolled, Enquire + menu take over
   const [atTop, setAtTop] = useState(true);
@@ -34,7 +34,6 @@ const Navbar = ({
     String(Math.round(e * 100)).padStart(2, `0`),
   );
   useMenuDialog(open, panelRef, () => setOpen(false));
-  const ringText = `${brand} · ${brand} · `;
   return (
     <>
       <motion.nav
@@ -60,38 +59,7 @@ const Navbar = ({
           aria-label={brand}
           className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem]"
         >
-          <svg
-            viewBox="0 0 100 100"
-            fill="none"
-            className="absolute inset-0 size-full animate-[spin_30s_linear_infinite] motion-reduce:animate-none"
-          >
-            <defs>
-              <path
-                id={ringPathId}
-                d="M50 50 m-38 0 a38 38 0 1 1 76 0 a38 38 0 1 1 -76 0"
-              />
-            </defs>
-            <text
-              fill="currentColor"
-              className="text-[length:var(--text-label)] uppercase tracking-[0.3em]"
-            >
-              <textPath href={`#${ringPathId}`} textLength="236">
-                {ringText}
-              </textPath>
-            </text>
-          </svg>
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={1}
-            className="absolute left-1/2 top-1/2 size-[1.25rem] -translate-x-1/2 -translate-y-1/2"
-          >
-            {[0, 45, 90, 135].map((e) => (
-              <path d="M12 1 V23" transform={`rotate(${e} 12 12)`} key={e} />
-            ))}
-            <circle cx="12" cy="12" r="3.2" />
-          </svg>
+          <LogoMark className="ab-logo-mark" delay={(delay || 0) + 0.2} />
         </a>
         <div
           data-top={pillNav && atTop && navItems.length > 0 ? "true" : undefined}

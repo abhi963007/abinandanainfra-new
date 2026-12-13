@@ -1452,3 +1452,16 @@ html[data-nav-tone="footer"] .ab-nav {
   letter-spacing: 0.3em;
   text-transform: uppercase;
 }
+
+/* Navbar: animated Abinandana logo mark (replaces the rotating text badge) */
+.ab-logo-mark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 2.85rem;
+  height: 2.85rem;
+  translate: -50% -50%;
+}
+@media (max-width: 640px) {
+  .ab-logo-mark { width: 2.5rem; height: 2.5rem; }
+}
