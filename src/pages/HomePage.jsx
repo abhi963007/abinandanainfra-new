@@ -31,7 +31,7 @@ export default function HomePage() {
     >
       <SmoothScroll />
       <div className="kit-pattern" aria-hidden="true" />
-      <Navbar brand={SITE_NAME} navItems={NAV_ITEMS} cta={ENQUIRE_CTA} />
+      <Navbar brand={SITE_NAME} navItems={NAV_ITEMS} cta={ENQUIRE_CTA} pillNav={false} />
       <div id="hero" data-section="hero" data-scene className="contents">
         <HeroArchPoster {...HERO} />
       </div>

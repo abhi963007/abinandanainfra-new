@@ -20,6 +20,7 @@ const Navbar = ({
   menuText = `Menu`,
   closeText = `Close`,
   delay = 2.2,
+  pillNav = true, // centred link bar at the top (turned off on the home page)
 }) => {
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
@@ -93,7 +94,7 @@ const Navbar = ({
           </svg>
         </a>
         <div
-          data-top={atTop && navItems.length > 0 ? "true" : undefined}
+          data-top={pillNav && atTop && navItems.length > 0 ? "true" : undefined}
           className="ab-nav-actions pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]"
         >
           {cta && (
@@ -134,7 +135,7 @@ const Navbar = ({
           </motion.p>
         </div>
       </motion.nav>
-      {navItems.length > 0 && <PillNav items={navItems} hidden={!atTop || open} delay={delay} reduceMotion={reduceMotion} />}
+      {pillNav && navItems.length > 0 && <PillNav items={navItems} hidden={!atTop || open} delay={delay} reduceMotion={reduceMotion} />}
       <AnimatePresence>
         {open && (
           <motion.div
