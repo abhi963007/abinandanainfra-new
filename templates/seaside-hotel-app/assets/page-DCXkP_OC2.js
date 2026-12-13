@@ -171,8 +171,8 @@ function p() {
         "data-section": `pricing`,
         children: (0, f.jsx)(PH, {
           label: `Now building`,
-          title: `Ongoing`,
-          script: `projects`,
+          title: `Ongoing projects`,
+          script: `in Hyderabad`,
           items: [
             {
               name: `Vrinda Villas`,
