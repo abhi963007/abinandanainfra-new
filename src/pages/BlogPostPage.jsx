@@ -28,7 +28,7 @@ function ArticleFigure({ image, number }) {
   return (
     <Reveal as="figure" variant="curtain" className="ip-article-fig">
       {image?.src ? (
-        <img src={image.src} alt={image.alt || ""} loading="lazy" />
+        <img src={image.src} alt={image.alt || ""} decoding="async" />
       ) : (
         <div className="ip-article-fig-empty" role="img" aria-label="Image space">
           <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
