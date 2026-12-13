@@ -542,3 +542,20 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .ip-team-photo .ip-team-name { color: #fff; margin-bottom: 0.45rem; }
 .ip-team-photo .ip-label { color: rgba(255, 255, 255, 0.85); }
 .ip-team-info { display: flex; flex-direction: column; gap: 1.1rem; padding: clamp(1.25rem, 2.2vw, 1.75rem); }
+
+/* team cards: full-photo card, details slide over on Read more */
+.ip-team-full { position: relative; height: clamp(28rem, 78vh, 40rem); padding: 0; gap: 0; overflow: hidden; color: #fff; }
+.ip-team-full .ip-team-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; transition: transform 1.1s cubic-bezier(0.25, 1, 0.5, 1); }
+.ip-team-full:hover .ip-team-bg { transform: scale(1.05); }
+.ip-team-full .ip-team-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 11, 7, 0) 48%, rgba(16, 11, 7, 0.5) 72%, rgba(16, 11, 7, 0.9) 100%); }
+.ip-team-full .ip-team-idx { position: absolute; top: 1.1rem; right: 1.25rem; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
+.ip-team-full .ip-team-id { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(1.25rem, 2.4vw, 2rem); display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+.ip-team-full .ip-team-name { color: #fff; margin: 0; }
+.ip-team-full .ip-label { color: rgba(255, 255, 255, 0.85); }
+.ip-team-more { margin-top: 0.9rem; display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.16em; text-transform: uppercase; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.5); border-radius: 999px; padding: 0.65rem 1.1rem; cursor: pointer; backdrop-filter: blur(6px); transition: background 0.3s, color 0.3s; }
+.ip-team-more:hover { background: #fff; color: #1c140d; }
+.ip-team-panel { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; padding: clamp(1.5rem, 2.6vw, 2.25rem); background: rgba(22, 15, 9, 0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.ip-team-panel-in { overflow-y: auto; display: flex; flex-direction: column; gap: 0.5rem; padding-right: 0.25rem; }
+.ip-team-panel .ip-team-name { color: #fff; margin-bottom: 0.5rem; }
+.ip-team-panel-bio { margin: 0; font-size: var(--text-small); line-height: 1.75; color: rgba(255, 255, 255, 0.86); }
+.ip-team-close { margin-top: 0; align-self: flex-start; }

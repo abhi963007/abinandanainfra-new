@@ -41,30 +41,42 @@ function TeamCard({ person, index }) {
   const [open, setOpen] = useState(false);
   return (
     <TiltCard delay={index * 0.12}>
-      <div className="ip-team-card">
-        <div className="ip-team-photo">
-          <img src={`/images/ab-team-${teamSlug(person.name)}-1600.webp`} alt={person.name} loading="lazy" />
-          <div className="ip-team-shade" aria-hidden="true" />
-          <span className="ip-team-idx">0{index + 1}</span>
-          <div className="ip-team-id">
-            <h3 className="ip-team-name">{person.name}</h3>
-            <p className="ip-label">{person.role}</p>
-          </div>
-        </div>
-        <div className="ip-team-info">
-          <motion.div
-            className="ip-team-bio"
-            initial={false}
-            animate={{ height: open ? "auto" : "7.5em" }}
-            transition={{ duration: 0.7, ease: EASE }}
-          >
-            <p>{person.bio}</p>
-            <AnimatePresence>{!open && <motion.span className="ip-team-fade" exit={{ opacity: 0 }} />}</AnimatePresence>
-          </motion.div>
-          <button type="button" className="ip-link-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-            {open ? "Read less" : "Read more"}
+      <div className={`ip-team-card ip-team-full${open ? " is-open" : ""}`}>
+        <img
+          className="ip-team-bg"
+          src={`/images/ab-team-${teamSlug(person.name)}-1600.webp`}
+          alt={person.name}
+          loading="lazy"
+        />
+        <div className="ip-team-shade" aria-hidden="true" />
+        <span className="ip-team-idx">0{index + 1}</span>
+        <div className="ip-team-id">
+          <h3 className="ip-team-name">{person.name}</h3>
+          <p className="ip-label">{person.role}</p>
+          <button type="button" className="ip-team-more" onClick={() => setOpen(true)} aria-expanded={open}>
+            Read more <span aria-hidden="true">+</span>
           </button>
         </div>
+        <AnimatePresence>
+          {open && (
+            <motion.div
+              className="ip-team-panel"
+              initial={{ clipPath: "inset(100% 0 0 0)" }}
+              animate={{ clipPath: "inset(0% 0 0 0)" }}
+              exit={{ clipPath: "inset(100% 0 0 0)" }}
+              transition={{ duration: 0.7, ease: EASE }}
+            >
+              <div className="ip-team-panel-in">
+                <p className="ip-label">{person.role}</p>
+                <h3 className="ip-team-name">{person.name}</h3>
+                <p className="ip-team-panel-bio">{person.bio}</p>
+              </div>
+              <button type="button" className="ip-team-more ip-team-close" onClick={() => setOpen(false)}>
+                Close <span aria-hidden="true">×</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </div>
     </TiltCard>
   );
