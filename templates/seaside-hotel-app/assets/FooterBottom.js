@@ -33,6 +33,7 @@ function FooterBottom() {
               jsx(`p`, { className: `fb-head`, children: `Connect with us` }),
               jsxs(`ul`, {
                 children: [
+                  jsx(`li`, { children: jsx(`a`, { href: `tel:+919154156848`, children: `+91 91541 56848` }) }),
                   jsx(`li`, { children: jsx(`a`, { href: `tel:+919154156849`, children: `+91 91541 56849` }) }),
                 ],
               }),

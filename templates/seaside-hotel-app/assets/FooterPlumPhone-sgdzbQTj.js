@@ -82,7 +82,7 @@ var a = e(),
               initial: h ? !1 : `hidden`,
               whileInView: `show`,
               viewport: { once: !0, amount: 0.3 },
-              className: `mt-[clamp(2rem,5vw,4rem)] overflow-hidden pb-[0.06em]`,
+              className: `ft-bigphone mt-[clamp(2rem,5vw,4rem)] overflow-hidden pb-[0.06em]`,
               children: (0, a.jsx)(t.a, {
                 href: `tel:${e.replace(/[^\d+]/g, ``)}`,
                 variants: {

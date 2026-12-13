@@ -83219,3 +83219,8 @@
 
 /* Navbar over the footer: plain white instead of the colour-inverted (blend) tone; elsewhere unchanged */
 html[data-nav-tone="footer"] .ab-nav { mix-blend-mode: normal !important; color: #fff !important; }
+/* Footer v5: no oversized phone number; numbers live in the contact row */
+.ft-bigphone { display: none !important; }
+.ft-bigphone + * { margin-top: clamp(1.5rem, 3vw, 2rem) !important; }
+.fb-top { padding-bottom: 0; }
+.fb-top .fb-blurb { margin-bottom: 0; }
