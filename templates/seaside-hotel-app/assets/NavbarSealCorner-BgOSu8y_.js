@@ -7,6 +7,7 @@ import { t as a } from "./use-transform-BdtRuqdF.js";
 import { t as o } from "./AnimatePresence-DVI7xi0-.js";
 import { t as s } from "./use-reduced-motion-B32dfh5T.js";
 import { t as c } from "./useMenuDialog-KT9BNh0j.js";
+import MP from "./MenuPanel.js";
 var l = e(t(), 1),
   u = n(),
   d = [0.25, 1, 0.5, 1],
@@ -149,68 +150,8 @@ var l = e(t(), 1),
                   ? { opacity: 0 }
                   : { clipPath: `inset(0% 0% 100% 0% round 0 0 50vw 50vw)` },
                 transition: { duration: 0.8, ease: [0.75, 0, 0.25, 1] },
-                className: `fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground`,
-                children: [
-                  (0, u.jsx)(`div`, {
-                    className: `flex justify-end`,
-                    children: (0, u.jsx)(`button`, {
-                      type: `button`,
-                      onClick: () => _(!1),
-                      "aria-label": p,
-                      className: `flex size-[2.75rem] items-center justify-center rounded-full border border-current`,
-                      children: (0, u.jsxs)(`div`, {
-                        "aria-hidden": `true`,
-                        className: `relative size-[1rem]`,
-                        children: [
-                          (0, u.jsx)(`div`, {
-                            className: `absolute left-0 top-1/2 h-px w-full rotate-45 bg-current`,
-                          }),
-                          (0, u.jsx)(`div`, {
-                            className: `absolute left-0 top-1/2 h-px w-full -rotate-45 bg-current`,
-                          }),
-                        ],
-                      }),
-                    }),
-                  }),
-                  (0, u.jsx)(`ul`, {
-                    className: `mt-[clamp(2rem,8vh,4rem)] flex flex-col items-center gap-[0.5rem] text-center`,
-                    children: t.map((e, t) =>
-                      (0, u.jsx)(
-                        `li`,
-                        {
-                          className: `overflow-hidden`,
-                          children: (0, u.jsx)(r.a, {
-                            href: e.href,
-                            onClick: () => _(!1),
-                            initial: h ? !1 : { y: `100%` },
-                            animate: { y: `0%` },
-                            transition: {
-                              duration: 0.8,
-                              ease: d,
-                              delay: 0.3 + t * 0.06,
-                            },
-                            className: `block font-[family-name:var(--font-heading)] text-[length:var(--text-h1)] uppercase leading-[0.9] tracking-[-0.02em] [overflow-wrap:anywhere]`,
-                            children: e.name,
-                          }),
-                        },
-                        `${t}-${e.href}`,
-                      ),
-                    ),
-                  }),
-                  n &&
-                    (0, u.jsx)(`div`, {
-                      className: `mt-auto flex justify-center pt-[2rem]`,
-                      children: (0, u.jsx)(`a`, {
-                        href: n.href,
-                        onClick: () => _(!1),
-                        className: `btn-secondary w-full`,
-                        children: (0, u.jsx)(`p`, {
-                          className: `btn-label`,
-                          children: n.text,
-                        }),
-                      }),
-                    }),
-                ],
+                className: `ab-menu fixed inset-0 z-[70] bg-deep text-deep-foreground`,
+                children: (0, u.jsx)(MP, { items: t, cta: n, close: () => _(!1), closeLabel: p, reduce: h, brand: e }),
               },
               `panel`,
             ),
