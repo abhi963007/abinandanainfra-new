@@ -33,7 +33,7 @@ var l = e(t(), 1),
           initial: h || !m ? !1 : { opacity: 0 },
           animate: { opacity: 1 },
           transition: { duration: 0.8, delay: m },
-          className: `pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference`,
+          className: `ab-nav pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference`,
           children: [
             (0, u.jsxs)(`a`, {
               href: `/templates/seaside-hotel`,

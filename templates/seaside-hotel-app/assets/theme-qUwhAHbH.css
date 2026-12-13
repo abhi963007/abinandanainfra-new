@@ -83216,3 +83216,6 @@
 .fb-cols .fb-col:last-child .fb-head { display: none; }
 .fb-social { margin-top: 0; }
 .fb-cols .fb-col + .fb-col { padding-top: clamp(1.75rem, 3vw, 2.25rem); border-top: 1px solid color-mix(in srgb, currentColor 12%, transparent); max-width: 44rem; }
+
+/* Navbar over the footer: plain white instead of the colour-inverted (blend) tone; elsewhere unchanged */
+html[data-nav-tone="footer"] .ab-nav { mix-blend-mode: normal !important; color: #fff !important; }
