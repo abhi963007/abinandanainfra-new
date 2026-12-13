@@ -2,7 +2,7 @@ import { EraTitle } from "../kit/EraTitle";
 import Reveal from "./Reveal";
 
 /** Small gold label + Era-style animated title (+ optional script word). */
-export default function SectionHeading({ label, title, script, align = "left", className = "", titleClassName = "" }) {
+export default function SectionHeading({ label, title, script, align = "center", className = "", titleClassName = "" }) {
   return (
     <div className={`ip-heading ip-heading-${align} ${className}`}>
       {label ? (

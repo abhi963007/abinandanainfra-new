@@ -156,13 +156,14 @@ export default function AboutPage() {
             items={about.pillars}
             renderCard={(p, i) => (
               <div className="ip-pillar">
+                <div className="ip-pillar-media">
+                  <img src={PILLAR_IMAGES[i % PILLAR_IMAGES.length]} alt={p.title} loading="lazy" />
+                </div>
+                <div className="ip-pillar-shade" aria-hidden="true" />
                 <div className="ip-pillar-text">
                   <span className="ip-pillar-num">0{i + 1}</span>
                   <h3 className="ip-pillar-title">{p.title}</h3>
                   <p className="ip-body-lg">{p.text}</p>
-                </div>
-                <div className="ip-pillar-media">
-                  <img src={PILLAR_IMAGES[i % PILLAR_IMAGES.length]} alt="" loading="lazy" />
                 </div>
               </div>
             )}
