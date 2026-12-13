@@ -29,11 +29,19 @@ export default function PostCard({ post, image, index = 0, large = false }) {
       </motion.span>
       <span className="ip-post-body">
         <span className="ip-post-meta">
-          <span>{post.date}</span>
-          <span>{post.minutes} min read</span>
+          <span className="ip-post-date">{post.date}</span>
+          <span className="ip-post-min">{post.minutes} min read</span>
         </span>
         <span className="ip-post-title">{post.title}</span>
         {large ? <span className="ip-post-excerpt">{post.excerpt}</span> : null}
+        {large ? null : (
+          <span className="ip-post-foot" aria-hidden="true">
+            <span>Read article</span>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M13 6l6 6-6 6" />
+            </svg>
+          </span>
+        )}
       </span>
     </motion.a>
   );

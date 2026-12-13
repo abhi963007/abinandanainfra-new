@@ -699,3 +699,18 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .cr-cta .ip-submit { border: 1.5px solid var(--deep-foreground); transition: transform 0.4s, box-shadow 0.4s, background 0.4s, color 0.4s; }
 .cr-cta .ip-submit:hover { background: var(--deep-foreground); color: var(--deep); }
 .cr-cta .ip-submit:hover .ip-submit-arrow { background: var(--deep); color: var(--deep-foreground); }
+
+/* Blog grid cards: bordered, equal-height, aligned meta/title/footer */
+.ip-post-date { display: inline-flex; align-items: center; padding: 0.3rem 0.7rem; border-radius: 999px; background: color-mix(in srgb, var(--primary) 12%, transparent); color: var(--primary); font-weight: 600; }
+.ip-post-min { display: inline-flex; align-items: center; color: var(--muted-foreground); }
+.ip-post-card-lg .ip-post-meta { align-items: center; gap: 0.75rem; }
+.ip-post-grid .ip-post-card { gap: 0; padding: 0.75rem; border: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent); border-radius: 1.75rem; background: var(--background); transition: border-color 0.4s, box-shadow 0.4s; }
+.ip-post-grid .ip-post-card:hover { border-color: color-mix(in srgb, var(--primary) 45%, transparent); box-shadow: 0 18px 40px -24px rgba(40, 24, 8, 0.35); }
+.ip-post-grid .ip-post-media { border-radius: 1.2rem; }
+.ip-post-grid .ip-post-body { flex: 1; gap: 0.9rem; padding: 1.25rem 0.75rem 0.5rem; }
+.ip-post-grid .ip-post-meta { align-items: center; gap: 0.75rem; }
+.ip-post-grid .ip-post-title { font-size: clamp(1.15rem, 0.95rem + 0.55vw, 1.4rem); line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: calc(3 * 1.15em); }
+.ip-post-foot { margin-top: auto; padding-top: 1rem; border-top: 1px solid color-mix(in srgb, var(--foreground) 12%, transparent); display: flex; align-items: center; justify-content: space-between; font-family: var(--font-label); font-size: 0.6875rem; text-transform: uppercase; letter-spacing: 0.16em; font-weight: 600; }
+.ip-post-foot svg { transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1); }
+.ip-post-card:hover .ip-post-foot svg { transform: translateX(6px); }
+@media (max-width: 699px) { .ip-post-grid .ip-post-title { min-height: 0; } }
