@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import LogoMark from "./LogoMark";
 const EXPLORE = [
   [`Home`, `/`],
   [`About us`, `/about-us`],
@@ -90,10 +91,13 @@ function SiteFooter() {
       <div className="sf-in">
         <div className="sf-grid">
           <div className="sf-intro">
-            <p className="sf-lead">
-              Building world-class homes and commercial spaces in Hyderabad
-              since 2005.
-            </p>
+            <div className="sf-intro-top">
+              <LogoMark className="sf-logo" />
+              <p className="sf-lead">
+                Building world-class homes and commercial spaces in Hyderabad
+                since 2005.
+              </p>
+            </div>
             <a href={`/contact-us`} className="sf-btn">
               Enquire now
             </a>
