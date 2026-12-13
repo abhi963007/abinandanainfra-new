@@ -588,7 +588,8 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .ip-team-panel .ip-team-name { font-size: clamp(1.15rem, 0.9rem + 0.5vw, 1.45rem); margin-bottom: 0.3rem; }
 .ip-team-panel-bio { font-size: clamp(0.72rem, 0.62rem + 0.2vw, 0.82rem); line-height: 1.5; }
 .ip-team-panel .ip-team-close { padding: 0.5rem 0.95rem; }
-@media (max-width: 899px) { .ip-team-full { height: auto; min-height: 30rem; } .ip-team-panel { position: relative; inset: auto; } .ip-team-full.is-open { min-height: 0; } .ip-team-full.is-open .ip-team-bg, .ip-team-full.is-open .ip-team-shade, .ip-team-full.is-open .ip-team-idx, .ip-team-full.is-open .ip-team-id { display: none; } }
+.ip-team-full.is-open .ip-team-bg { transform: scale(1.06); }
+@media (max-width: 899px) { .ip-team-full { height: 32rem; } .ip-team-panel-in { overflow-y: auto; } }
 @media (min-width: 900px) and (max-width: 1199px) { .ip-team-full { height: max(44rem, 78vh); } }
 @media (min-width: 1200px) { .ip-team-full { height: max(38rem, min(78vh, 40rem)); } }
 
