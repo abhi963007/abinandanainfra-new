@@ -2,7 +2,6 @@ import { useRef, useState } from "react";
 import {
   motion,
   useScroll,
-  useMotionValueEvent,
   useTransform,
   AnimatePresence,
   useReducedMotion,
@@ -26,10 +25,8 @@ const Navbar = ({
   const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const panelRef = useRef(null);
-  const { scrollY, scrollYProgress } = useScroll();
-  // near the top the centred pill nav is shown; once scrolled, Enquire + menu take over
-  const [atTop, setAtTop] = useState(true);
-  useMotionValueEvent(scrollY, "change", (y) => setAtTop(y < 120));
+  const { scrollYProgress } = useScroll();
+  const atTop = true;
   const progressLabel = useTransform(scrollYProgress, (e) =>
     String(Math.round(e * 100)).padStart(2, `0`),
   );
