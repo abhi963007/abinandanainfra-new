@@ -7,6 +7,7 @@ import SectionHeading from "../components/inner/SectionHeading";
 import Accordion from "../components/inner/Accordion";
 import FancyForm from "../components/inner/FancyForm";
 import Reveal from "../components/inner/Reveal";
+import KineticBand from "../components/inner/KineticBand";
 import ScrollText from "../components/inner/ScrollText";
 import { IMAGES } from "../components/inner/images";
 
@@ -53,7 +54,7 @@ export default function CareersPage() {
         <div className="ip-wrap">
           <div className="ip-head-row">
             <SectionHeading label="Open positions" title="Find your role" />
-            <Reveal as="p" className="ip-lede ip-head-note">
+            <Reveal as="p" variant="slideLeft" className="ip-lede ip-head-note">
               {careers.lead}
             </Reveal>
           </div>
@@ -95,11 +96,13 @@ export default function CareersPage() {
         </div>
       </section>
 
+      <KineticBand top="BUILD WITH US · HYDERABAD" bottom="ARCHITECTURE · ENGINEERING · TRUST" />
+
       <section className="ip-section" id="apply">
         <div className="ip-wrap ip-two-col ip-two-col-form">
           <div>
             <SectionHeading label="Apply" title="Send your application" />
-            <Reveal as="p" className="ip-body-lg">
+            <Reveal as="p" variant="blurUp" className="ip-body-lg">
               Share your details and we will get back to you. You can also send your resume to{" "}
               <a className="ip-inline-link" href={`mailto:${EMAIL}`}>
                 {EMAIL}

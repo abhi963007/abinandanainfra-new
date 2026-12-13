@@ -5,6 +5,7 @@ import PageIntro from "../components/inner/PageIntro";
 import SectionHeading from "../components/inner/SectionHeading";
 import FancyForm from "../components/inner/FancyForm";
 import Reveal from "../components/inner/Reveal";
+import TiltCard from "../components/inner/TiltCard";
 import { IMAGES } from "../components/inner/images";
 import { EASE_IN_OUT } from "../components/inner/motion";
 
@@ -34,42 +35,50 @@ export default function ContactPage() {
 
       <section className="ip-section">
         <div className="ip-wrap ip-contact-grid">
-          <Reveal className="ip-contact-item">
-            <span className="ip-label">Call us</span>
-            <a className="ip-big-link" href={PHONE_HREF}>
-              {PHONE}
-            </a>
-            <a className="ip-big-link ip-big-link-sm" href={PHONE_2_HREF}>
-              {PHONE_2}
-            </a>
-          </Reveal>
-          <Reveal className="ip-contact-item" delay={0.1}>
-            <span className="ip-label">Write to us</span>
-            <a className="ip-big-link" href={`mailto:${EMAIL}`}>
-              {EMAIL}
-            </a>
-          </Reveal>
-          <Reveal className="ip-contact-item" delay={0.2}>
-            <span className="ip-label">Office address</span>
-            <p className="ip-body-lg">
-              Abinandana Infra Reality LLP, Above Alanati Restaurant, 4th Floor, Sai Gowtham Colony, Puppalaguda, Manikonda,
-              Hyderabad, Telangana 500089
-            </p>
-            <a className="ip-link-btn" href={MAP_LINK} target="_blank" rel="noopener">
-              Open in Google Maps ↗
-            </a>
-          </Reveal>
-          <Reveal className="ip-contact-item" delay={0.3}>
-            <span className="ip-label">Follow</span>
-            <div className="ip-contact-social">
-              <a href={SOCIAL.instagram} target="_blank" rel="noopener">
-                Instagram
+          <TiltCard delay={0}>
+            <div className="ip-contact-item">
+              <span className="ip-label">Call us</span>
+              <a className="ip-big-link" href={PHONE_HREF}>
+                {PHONE}
               </a>
-              <a href={SOCIAL.facebook} target="_blank" rel="noopener">
-                Facebook
+              <a className="ip-big-link ip-big-link-sm" href={PHONE_2_HREF}>
+                {PHONE_2}
               </a>
             </div>
-          </Reveal>
+          </TiltCard>
+          <TiltCard delay={0.09}>
+            <div className="ip-contact-item">
+              <span className="ip-label">Write to us</span>
+              <a className="ip-big-link" href={`mailto:${EMAIL}`}>
+                {EMAIL}
+              </a>
+            </div>
+          </TiltCard>
+          <TiltCard delay={0.18}>
+            <div className="ip-contact-item">
+              <span className="ip-label">Office address</span>
+              <p className="ip-body-lg">
+                Abinandana Infra Reality LLP, Above Alanati Restaurant, 4th Floor, Sai Gowtham Colony, Puppalaguda, Manikonda,
+                Hyderabad, Telangana 500089
+              </p>
+              <a className="ip-link-btn" href={MAP_LINK} target="_blank" rel="noopener">
+                Open in Google Maps ↗
+              </a>
+            </div>
+          </TiltCard>
+          <TiltCard delay={0.27}>
+            <div className="ip-contact-item">
+              <span className="ip-label">Follow</span>
+              <div className="ip-contact-social">
+                <a href={SOCIAL.instagram} target="_blank" rel="noopener">
+                  Instagram
+                </a>
+                <a href={SOCIAL.facebook} target="_blank" rel="noopener">
+                  Facebook
+                </a>
+              </div>
+            </div>
+          </TiltCard>
         </div>
       </section>
 

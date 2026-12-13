@@ -8,6 +8,7 @@ import SectionHeading from "../components/inner/SectionHeading";
 import ScrollText from "../components/inner/ScrollText";
 import Counter from "../components/inner/Counter";
 import Reveal from "../components/inner/Reveal";
+import TiltCard from "../components/inner/TiltCard";
 import Accordion from "../components/inner/Accordion";
 import Marquee from "../components/inner/Marquee";
 import ParallaxImage from "../components/inner/ParallaxImage";
@@ -48,7 +49,7 @@ export default function ProjectDetailPage() {
           <SectionHeading label="Overview" title={titleCase(project.kicker || project.title)} />
           {lead ? <ScrollText text={lead} className="ip-story" /> : null}
           {rest.map((p, i) => (
-            <Reveal key={i} as="p" className="ip-body-lg ip-measure" delay={0.1}>
+            <Reveal key={i} as="p" variant="blurUp" className="ip-body-lg ip-measure" delay={0.08}>
               {p}
             </Reveal>
           ))}
@@ -61,7 +62,7 @@ export default function ProjectDetailPage() {
             <SectionHeading label="At a glance" title="Key facts" />
             <div className="ip-facts">
               {project.facts.map((f, i) => (
-                <Reveal key={f.label} className="ip-fact" delay={i * 0.08}>
+                <Reveal key={f.label} variant="flip" className="ip-fact" delay={i * 0.08}>
                   <Counter value={f.value} className="ip-fact-value" />
                   <span className="ip-label">{f.label}</span>
                 </Reveal>
@@ -124,7 +125,7 @@ export default function ProjectDetailPage() {
           <SectionHeading label="Explore more" title="Other ongoing projects" />
           <div className="ip-card-row">
             {others.map((p, i) => (
-              <Reveal key={p.slug} delay={i * 0.12}>
+              <TiltCard key={p.slug} delay={i * 0.12}>
                 <a href={`/projects/${p.slug}`} className="ip-photo-card">
                   <span className="ip-photo-card-media">
                     <img src={(PROJECT_IMAGES[p.slug] || images).hero} alt="" loading="lazy" />
@@ -135,7 +136,7 @@ export default function ProjectDetailPage() {
                     <span className="ip-photo-card-link">View project →</span>
                   </span>
                 </a>
-              </Reveal>
+              </TiltCard>
             ))}
           </div>
         </div>

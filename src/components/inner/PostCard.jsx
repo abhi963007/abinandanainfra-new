@@ -1,23 +1,32 @@
-import { motion } from "motion/react";
-import { EASE } from "./motion";
+import { motion, useReducedMotion } from "motion/react";
+import { EASE, EASE_IN_OUT } from "./motion";
 
-/** Blog card with photo that zooms on hover and a "Read" bubble. */
+/** Blog card with 3D perspective lift, curtain image wipe, and hover zoom. */
 export default function PostCard({ post, image, index = 0, large = false }) {
+  const reduce = useReducedMotion();
+  const delay = (index % 3) * 0.1;
+
   return (
     <motion.a
       href={`/blogs/${post.slug}`}
       className={`ip-post-card${large ? " ip-post-card-lg" : ""}`}
-      initial={{ opacity: 0, y: 60 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 1, ease: EASE, delay: (index % 3) * 0.12 }}
+      initial={reduce ? false : { opacity: 0, y: 52, rotateX: 10, transformPerspective: 1200 }}
+      whileInView={{ opacity: 1, y: 0, rotateX: 0, transformPerspective: 1200 }}
+      viewport={{ once: true, amount: 0.18 }}
+      transition={{ duration: 0.95, ease: EASE, delay }}
     >
-      <span className="ip-post-media">
+      <motion.span
+        className="ip-post-media"
+        initial={reduce ? false : { clipPath: "inset(100% 0% 0% 0%)" }}
+        whileInView={{ clipPath: "inset(0% 0% 0% 0%)" }}
+        viewport={{ once: true, amount: 0.18 }}
+        transition={{ duration: 1.1, ease: EASE_IN_OUT, delay: delay + 0.08 }}
+      >
         <img src={image} alt="" loading="lazy" />
         <span className="ip-post-read" aria-hidden="true">
           Read
         </span>
-      </span>
+      </motion.span>
       <span className="ip-post-body">
         <span className="ip-post-meta">
           <span>{post.date}</span>

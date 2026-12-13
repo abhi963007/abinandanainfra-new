@@ -8,6 +8,7 @@ import PageIntro from "../components/inner/PageIntro";
 import SectionHeading from "../components/inner/SectionHeading";
 import HoverRevealList from "../components/inner/HoverRevealList";
 import Reveal from "../components/inner/Reveal";
+import KineticBand from "../components/inner/KineticBand";
 import ProjectsHScroll from "../components/sections/ProjectsHScroll";
 import { IMAGES, photoFor } from "../components/inner/images";
 
@@ -47,11 +48,13 @@ export default function ProjectsPage() {
         <ProjectsHScroll {...ONGOING} />
       </div>
 
+      <KineticBand top="COMPLETED LANDMARKS" bottom="BUILT TO LAST · HYDERABAD" />
+
       <section className="ip-section">
         <div className="ip-wrap">
           <div className="ip-head-row">
             <SectionHeading label="Delivered" title="Completed landmarks" />
-            <Reveal className="ip-filters" delay={0.2}>
+            <Reveal variant="slideLeft" className="ip-filters" delay={0.15}>
               {FILTERS.map((f) => (
                 <button
                   key={f.id}

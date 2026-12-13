@@ -1,12 +1,25 @@
 import { motion, useReducedMotion } from "motion/react";
-import { rise } from "./motion";
+import { REVEAL_VARIANTS, rise } from "./motion";
 
-/** Fades and lifts its children in when they scroll into view. */
-export default function Reveal({ as = "div", delay = 0, distance = 40, className, style, children }) {
+/**
+ * Scroll-triggered reveal wrapper supporting varied creative transitions:
+ * rise | curtain | arch | flip | slideLeft | slideRight | blurUp | scaleIn | wipe
+ */
+export default function Reveal({
+  as = "div",
+  variant = "rise",
+  delay = 0,
+  distance = 40,
+  className,
+  style,
+  children,
+}) {
   const reduce = useReducedMotion();
   const Tag = motion[as];
+  const preset = REVEAL_VARIANTS[variant] || rise;
+  const props = reduce ? {} : preset(delay, distance);
   return (
-    <Tag className={className} style={style} {...(reduce ? {} : rise(delay, distance))}>
+    <Tag className={className} style={style} {...props}>
       {children}
     </Tag>
   );

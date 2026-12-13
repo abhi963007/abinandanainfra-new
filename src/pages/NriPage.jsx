@@ -5,6 +5,7 @@ import PageIntro from "../components/inner/PageIntro";
 import SectionHeading from "../components/inner/SectionHeading";
 import ScrollText from "../components/inner/ScrollText";
 import Reveal from "../components/inner/Reveal";
+import TiltCard from "../components/inner/TiltCard";
 import Marquee from "../components/inner/Marquee";
 import { DrawOnScroll } from "../components/kit/DrawOnScroll";
 import { IMAGES } from "../components/inner/images";
@@ -52,7 +53,7 @@ export default function NriPage() {
             </div>
             <ol className="ip-timeline-list">
             {nri.why.map((w, i) => (
-              <Reveal as="li" key={w.title} className="ip-timeline-item" delay={i * 0.05}>
+              <Reveal as="li" key={w.title} variant={i % 2 === 0 ? "slideLeft" : "slideRight"} className="ip-timeline-item" delay={i * 0.05}>
                 <span className="ip-timeline-dot" aria-hidden="true" />
                 <span className="ip-timeline-num">0{i + 1}</span>
                 <h3 className="ip-timeline-title">{w.title}</h3>
@@ -69,20 +70,15 @@ export default function NriPage() {
           <SectionHeading label="What we do for you" title="NRI services" />
           <div className="ip-service-grid">
             {nri.services.map((s, i) => (
-              <motion.article
-                key={s.title}
-                className="ip-service"
-                initial={{ opacity: 0, y: 50, rotateX: -12 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
-                viewport={{ once: true, amount: 0.3 }}
-                transition={{ duration: 0.9, ease: EASE, delay: (i % 3) * 0.1 }}
-              >
-                <svg viewBox="0 0 24 24" className="ip-service-icon" aria-hidden="true">
-                  <path d={ICONS[i % ICONS.length]} />
-                </svg>
-                <h3 className="ip-service-title">{s.title}</h3>
-                <p>{s.text}</p>
-              </motion.article>
+              <TiltCard key={s.title} delay={(i % 3) * 0.1}>
+                <article className="ip-service">
+                  <svg viewBox="0 0 24 24" className="ip-service-icon" aria-hidden="true">
+                    <path d={ICONS[i % ICONS.length]} />
+                  </svg>
+                  <h3 className="ip-service-title">{s.title}</h3>
+                  <p>{s.text}</p>
+                </article>
+              </TiltCard>
             ))}
           </div>
         </div>
@@ -94,7 +90,7 @@ export default function NriPage() {
         </div>
         <div className="ip-wrap ip-abroad-text">
           <SectionHeading label="Across borders" title={nri.abroad.title} align="center" />
-          <Reveal as="p" className="ip-body-lg ip-center ip-measure">
+          <Reveal as="p" variant="blurUp" className="ip-body-lg ip-center ip-measure">
             {nri.abroad.text}
           </Reveal>
         </div>
@@ -109,7 +105,7 @@ export default function NriPage() {
               const href = PROJECT_LINKS[name];
               const Tag = href ? "a" : "div";
               return (
-                <Reveal key={f.name} delay={i * 0.1}>
+                <Reveal key={f.name} variant={i % 2 === 0 ? "curtain" : "slideRight"} delay={i * 0.1}>
                   <Tag className="ip-feature" {...(href ? { href } : {})}>
                     <span className="ip-row-num">0{i + 1}</span>
                     <span className="ip-feature-name">{f.name}</span>

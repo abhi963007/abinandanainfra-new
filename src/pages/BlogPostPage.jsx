@@ -52,7 +52,7 @@ function Article({ blocks }) {
     const lead = firstParagraph;
     firstParagraph = false;
     return (
-      <Reveal as="p" key={i} className={lead ? "ip-article-lead" : "ip-article-p"} distance={24}>
+      <Reveal as="p" key={i} variant="blurUp" className={lead ? "ip-article-lead" : "ip-article-p"} distance={24}>
         {rich(value)}
       </Reveal>
     );
