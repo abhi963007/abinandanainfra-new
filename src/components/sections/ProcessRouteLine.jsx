@@ -17,8 +17,9 @@ const EASE_IN_OUT = [0.75, 0, 0.25, 1];
 const pexels = (e) =>
   `https://images.pexels.com/photos/${e}/pexels-photo-${e}.jpeg?auto=compress&cs=tinysrgb&w=1600`;
 const clamp01 = (e) => Math.min(1, Math.max(0, e));
-const OVERLAP_IN = 0.9;
-const OVERLAP_OUT = 0.1;
+const OVERLAP_IN = 0.55;
+const OVERLAP_OUT = 0.15;
+const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const StageMedia = ({ item }) => (
   <>
     {item.imageSrc && (
@@ -80,7 +81,9 @@ const FirstStage = ({ item, entry, progress, count, reduce }) => {
 };
 const NextStage = ({ item, index, count, progress, reduce }) => {
   const reveal = useTransform(progress, (e) =>
-    clamp01((e * count - (index - OVERLAP_IN)) / (OVERLAP_IN - OVERLAP_OUT)),
+    easeInOut(
+      clamp01((e * count - (index - OVERLAP_IN)) / (OVERLAP_IN - OVERLAP_OUT)),
+    ),
   );
   const outerY = useTransform(reveal, (e) => `${100 - 100 * e}%`);
   const innerY = useTransform(reveal, (e) => `${-100 + 100 * e}%`);
@@ -179,7 +182,7 @@ const ProcessRouteLine = ({
   });
   useEagerImagesNear(trackRef, `200%`);
   useMotionValueEvent(scrollYProgress, `change`, (e) => {
-    const t = Math.min(count - 1, Math.max(0, Math.floor(e * count + 0.5)));
+    const t = Math.min(count - 1, Math.max(0, Math.floor(e * count + 0.35)));
     setActiveIndex((e) => (e === t ? e : t));
   });
   const activeItem = items[Math.min(activeIndex, items.length - 1)];
@@ -212,7 +215,7 @@ const ProcessRouteLine = ({
       <div
         ref={trackRef}
         style={{
-          height: `${100 + count * 65}svh`,
+          height: `${100 + count * 125}svh`,
         }}
         className="relative"
       >
