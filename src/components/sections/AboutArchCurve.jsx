@@ -146,9 +146,21 @@ const AboutArchCurve = ({
   });
   // The video must not move until the box has finished rising into view:
   // hold it on frame one until the reveal animation completes.
-  const revealedRef = useRef(Boolean(reduceMotion));
+  // Scrubbing then starts from frame one at the scroll position where the
+  // reveal finished (baseline), so the video never jumps ahead.
+  const revealedRef = useRef(false);
+  const baseRef = useRef(0);
   const gatedProgress = useMemo(
-    () => ({ get: () => (revealedRef.current ? videoProgress.get() : 0) }),
+    () => ({
+      get: () => {
+        if (!revealedRef.current) {
+          return 0;
+        }
+        const base = baseRef.current;
+        const p = videoProgress.get();
+        return Math.min(1, Math.max(0, (p - base) / Math.max(0.0001, 1 - base)));
+      },
+    }),
     [videoProgress],
   );
   const arcPathId = useId().replace(/:/g, ``);
@@ -298,7 +310,8 @@ const AboutArchCurve = ({
                 },
               }}
               onAnimationComplete={(def) => {
-                if (def === `show`) {
+                if (def === `show` && !revealedRef.current) {
+                  baseRef.current = videoProgress.get();
                   revealedRef.current = true;
                 }
               }}
