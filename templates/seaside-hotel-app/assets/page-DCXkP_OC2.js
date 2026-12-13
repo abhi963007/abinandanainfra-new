@@ -109,7 +109,7 @@ function p() {
             {
               tag: `Villa`,
               title: `Luxury villas`,
-              description: `Vrinda Luxury Villa Project stands as a symbol of prestige and luxury. Situated near Kollur, at Velimela, Hyderabad.`,
+              description: `Vrinda Villas, near Kollur at Velimela, Hyderabad.`,
               href: `/templates/seaside-hotel/projects/vrinda-villas`,
               imageSrc: `/templates/seaside-hotel-app/images/outdoor-swimming-pool-with-umbrella-chair-1600.webp`,
               imageAlt: `Villa pool with loungers`,
@@ -117,7 +117,7 @@ function p() {
             {
               tag: `Residential`,
               title: `Residential projects`,
-              description: `Skylark-1 Apartments offers unparalleled luxury in this meticulously designed builder floor, located in the heart of Velimela, Hyderabad, near Kollur.`,
+              description: `Skylark-1 Apartments, in the heart of Velimela, near Kollur.`,
               href: `/templates/seaside-hotel/projects/skylark`,
               imageSrc: `/templates/seaside-hotel-app/images/window-shadow-bedroom-wall-1600.webp`,
               imageAlt: `Sunlit bedroom interior`,
@@ -125,7 +125,7 @@ function p() {
             {
               tag: `Commercial`,
               title: `Commercial projects`,
-              description: `Emerald Mall, Manikonda: retail, dining and entertainment across eight floors, 3 km from the Outer Ring Road.`,
+              description: `Emerald Mall, Manikonda, 3 km from the Outer Ring Road.`,
               href: `/templates/seaside-hotel/projects/emerald-mall`,
               imageSrc: `/templates/seaside-hotel-app/images/luxury-modern-spa-exterior-architecture-1600.webp`,
               imageAlt: `Modern commercial architecture`,
