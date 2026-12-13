@@ -43,6 +43,7 @@ var l = e(t(), 1),
         ),
       ),
     }),
+
   b = ({
     title: e = `Villa Solenne`,
     script: t = `Sitges`,
@@ -277,12 +278,10 @@ var l = e(t(), 1),
                   : { duration: 0 },
                 className: `absolute inset-0 origin-bottom`,
                 children: [
-                  (0, u.jsx)(ee, {
+                  (0, u.jsx)(ScrubVideo, {
                     src: S,
                     alt: C,
-                    loading: `eager`,
-                    fetchPriority: `high`,
-                    decoding: `async`,
+                    progress: N,
                     style: D ? void 0 : { y: P },
                     className: `absolute inset-x-0 top-0 h-[110%] w-full origin-[50%_75%] object-cover object-center`,
                   }),
@@ -469,4 +468,47 @@ var l = e(t(), 1),
       }),
     });
   };
+
+/* Scroll-scrubbed hero video: shows the first (distant) frame on load and
+   plays forward/backward as the page is scrolled. */
+function ScrubVideo({ src, alt, progress, style, className }) {
+  const ref = l.useRef(null);
+  l.useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = !0;
+    let target = 0,
+      raf = 0;
+    const update = () => {
+      const d = v.duration;
+      if (d && isFinite(d))
+        target = Math.min(1, Math.max(0, progress.get() / 0.7)) * d;
+    };
+    const tick = () => {
+      if (v.duration && isFinite(v.duration)) {
+        update();
+        const diff = target - v.currentTime;
+        if (Math.abs(diff) > 0.01 && !v.seeking)
+          v.currentTime = Math.abs(diff) < 0.04 ? target : v.currentTime + diff * 0.25;
+      }
+      raf = requestAnimationFrame(tick);
+    };
+    v.pause();
+    tick();
+    return () => cancelAnimationFrame(raf);
+  }, [progress]);
+  return (0, u.jsx)(r.video, {
+    ref,
+    src,
+    poster: src.replace(/\.[a-z0-9]+$/i, `-poster.jpg`),
+    muted: !0,
+    playsInline: !0,
+    preload: `auto`,
+    "aria-label": alt,
+    style,
+    className,
+  });
+}
+
+
 export { b as default };

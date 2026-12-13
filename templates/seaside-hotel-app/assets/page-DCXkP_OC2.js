@@ -43,7 +43,7 @@ function p() {
           labelLeft: `Builders since 2005`,
           labelRight: `Hyderabad`,
           marquee: [`Villas`, `Apartments`, `Commercial`],
-          imageSrc: `/templates/seaside-hotel-app/images/luxury-villa-arches-pool-1600.webp`,
+          imageSrc: `/templates/seaside-hotel-app/images/hero-reveal.mp4`,
           imageAlt: `Stone villa with arched loggia, roses and striped loungers by the pool`,
           cta: { text: `Enquire now`, href: `#footer` },
         }),
