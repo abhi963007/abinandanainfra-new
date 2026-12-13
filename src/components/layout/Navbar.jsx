@@ -2,12 +2,14 @@ import { useId, useRef, useState } from "react";
 import {
   motion,
   useScroll,
+  useMotionValueEvent,
   useTransform,
   AnimatePresence,
   useReducedMotion,
 } from "motion/react";
 import { useMenuDialog } from "../../hooks/useMenuDialog";
 import MenuPanel from "./MenuPanel";
+import PillNav from "./PillNav";
 const Navbar = ({
   brand = `Villa Solenne`,
   navItems = [],
@@ -23,7 +25,10 @@ const Navbar = ({
   const [open, setOpen] = useState(false);
   const panelRef = useRef(null);
   const ringPathId = useId();
-  const { scrollYProgress } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
+  // near the top the centred pill nav is shown; once scrolled, Enquire + menu take over
+  const [atTop, setAtTop] = useState(true);
+  useMotionValueEvent(scrollY, "change", (y) => setAtTop(y < 120));
   const progressLabel = useTransform(scrollYProgress, (e) =>
     String(Math.round(e * 100)).padStart(2, `0`),
   );
@@ -87,7 +92,10 @@ const Navbar = ({
             <circle cx="12" cy="12" r="3.2" />
           </svg>
         </a>
-        <div className="pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]">
+        <div
+          data-top={atTop && navItems.length > 0 ? "true" : undefined}
+          className="ab-nav-actions pointer-events-auto absolute right-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] flex h-[4.5rem] items-center gap-[0.75rem]"
+        >
           {cta && (
             <a
               href={cta.href}
@@ -126,6 +134,7 @@ const Navbar = ({
           </motion.p>
         </div>
       </motion.nav>
+      {navItems.length > 0 && <PillNav items={navItems} hidden={!atTop || open} delay={delay} reduceMotion={reduceMotion} />}
       <AnimatePresence>
         {open && (
           <motion.div
