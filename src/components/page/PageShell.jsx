@@ -11,8 +11,8 @@ import {
 } from "../../data/site";
 import { PAGE_PALETTE } from "./pageStyles";
 
-/** Frame shared by every inner page: navbar, page content, CTA poster, footer. */
-export default function PageShell({ children }) {
+/** Frame shared by every inner page: navbar, page content, optional CTA poster, footer. */
+export default function PageShell({ children, hideCta = false }) {
   return (
     <main
       data-button="outline"
@@ -25,17 +25,19 @@ export default function PageShell({ children }) {
       <div className="kit-pattern" aria-hidden="true" />
       <Navbar brand={SITE_NAME} navItems={NAV_ITEMS} cta={ENQUIRE_CTA} />
       {children}
-      <div id="cta">
-        <CtaPosterPhoto
-          title="A home of your own"
-          script="Hyderabad"
-          description="Villas, apartments and commercial spaces"
-          imageSrc="/images/ab-home-dream-1600.webp"
-          imageAlt="A family holding up a house shape against a sunset sky"
-          primaryButton={ENQUIRE_CTA}
-          secondaryButton={{ text: `Call ${PHONE}`, href: PHONE_HREF }}
-        />
-      </div>
+      {!hideCta && (
+        <div id="cta">
+          <CtaPosterPhoto
+            title="A home of your own"
+            script="Hyderabad"
+            description="Villas, apartments and commercial spaces"
+            imageSrc="/images/ab-home-dream-1600.webp"
+            imageAlt="A family holding up a house shape against a sunset sky"
+            primaryButton={ENQUIRE_CTA}
+            secondaryButton={{ text: `Call ${PHONE}`, href: PHONE_HREF }}
+          />
+        </div>
+      )}
       <div id="footer">
         <SiteFooter />
       </div>
