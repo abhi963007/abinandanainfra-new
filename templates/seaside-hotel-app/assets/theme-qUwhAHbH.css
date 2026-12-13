@@ -83088,3 +83088,31 @@
 .mv-role { font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--label-tracking); opacity: 0.65; }
 .mv-text::before { content: ""; display: block; width: 3rem; height: 1px; background: var(--primary); }
 @media (min-width: 1024px) { .mv-wrap { padding-left: clamp(2rem, 4vw, 4rem); } }
+
+/* Abinandana services: left-aligned headline + intro, animated service cards */
+.sv-section { position: relative; z-index: 10; background: var(--background); color: var(--foreground); padding: var(--section-space) 0; overflow-x: clip; }
+.sv-wrap { width: var(--container); margin: 0 auto; }
+@media (min-width: 1024px) { .sv-wrap { padding-left: clamp(2rem, 4vw, 4rem); } }
+.sv-head { display: grid; gap: clamp(1.5rem, 4vw, 4rem); align-items: end; }
+@media (min-width: 900px) { .sv-head { grid-template-columns: 1.4fr 1fr; } }
+.sv-label { font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--primary); font-weight: 600; margin-bottom: 1.25rem; }
+.sv-title { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: clamp(2.25rem, 1.2rem + 4vw, 5rem); text-transform: uppercase; line-height: 0.95; letter-spacing: var(--heading-tracking); text-align: left; }
+.sv-word-mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; margin-right: 0.22em; }
+.sv-word { display: inline-block; }
+.sv-intro { font-size: var(--text-body-lg); line-height: 1.6; color: var(--muted-foreground); text-align: left; }
+.sv-points { list-style: none; padding: 0; margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.sv-points li { font-size: var(--text-label); text-transform: uppercase; letter-spacing: 0.14em; color: var(--foreground); border: 1px solid var(--border); border-radius: 999px; padding: 0.55rem 1rem; }
+.sv-rule { height: 1px; background: var(--primary); opacity: 0.5; margin: clamp(2.5rem, 5vw, 4rem) 0; transform-origin: left; }
+.sv-grid { display: grid; gap: clamp(1.25rem, 2.5vw, 2rem); }
+@media (min-width: 900px) { .sv-grid { grid-template-columns: repeat(3, 1fr); } }
+.sv-card { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; overflow: hidden; transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s; }
+.sv-card:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -30px rgba(42, 33, 24, 0.45); }
+.sv-img { aspect-ratio: 4 / 3; overflow: hidden; }
+.sv-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.sv-card:hover .sv-img img { transform: scale(1.06) !important; }
+.sv-body { padding: clamp(1.25rem, 2.5vw, 2rem); display: flex; flex-direction: column; gap: 0.9rem; flex: 1; }
+.sv-meta { font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--label-tracking); display: flex; gap: 0.75rem; opacity: 0.8; }
+.sv-num { color: var(--primary); font-weight: 600; }
+.sv-card-title { font-family: var(--font-heading); font-weight: var(--heading-weight); font-size: var(--text-h3); text-transform: uppercase; line-height: 1.05; }
+.sv-text { font-size: var(--text-body); line-height: 1.6; color: var(--muted-foreground); }
+.sv-link { margin-top: auto; padding-top: 0.5rem; font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--label-tracking); color: var(--primary); font-weight: 600; }

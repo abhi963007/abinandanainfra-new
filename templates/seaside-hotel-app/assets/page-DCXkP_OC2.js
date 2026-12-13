@@ -11,6 +11,7 @@ import l from "./CtaPosterPhoto-BzKdytBi.js";
 import u from "./StatementPlusConcept-RfjUUhhB.js";
 import d from "./TestimonialPhotoQuote-YFolyAFU.js";
 import MV from "./MissionVisionFlip.js";
+import SV from "./ServicesShowcase.js";
 /* empty css               */ var f = e();
 function p() {
   return (0, f.jsxs)(`main`, {
@@ -97,10 +98,37 @@ function p() {
       (0, f.jsx)(`div`, {
         id: `statement`,
         "data-section": `statement`,
-        children: (0, f.jsx)(u, {
+        children: (0, f.jsx)(SV, {
           label: `Our services`,
-          title: `Premium villas, apartments and commercial spaces, planned, built and delivered on time`,
-          description: `End-to-end real estate development, from planning and construction to timely project delivery, blending modern design with lasting value.`,
+          title: `Premium villas, apartments and commercial spaces`,
+          description: `We specialize in developing premium residential and commercial properties that blend modern design with lasting value. Our services include end-to-end real estate development, from planning and construction to timely project delivery.`,
+          points: [`Planning`, `Construction`, `Timely delivery`],
+          items: [
+            {
+              tag: `Villa`,
+              title: `Luxury villas`,
+              description: `Vrinda Luxury Villa Project stands as a symbol of prestige and luxury. Situated near Kollur, at Velimela, Hyderabad.`,
+              href: `/templates/seaside-hotel/projects/vrinda-villas`,
+              imageSrc: `/templates/seaside-hotel-app/images/outdoor-swimming-pool-with-umbrella-chair-1600.webp`,
+              imageAlt: `Villa pool with loungers`,
+            },
+            {
+              tag: `Residential`,
+              title: `Residential projects`,
+              description: `Skylark-1 Apartments offers unparalleled luxury in this meticulously designed builder floor, located in the heart of Velimela, Hyderabad, near Kollur.`,
+              href: `/templates/seaside-hotel/projects/skylark`,
+              imageSrc: `/templates/seaside-hotel-app/images/window-shadow-bedroom-wall-1600.webp`,
+              imageAlt: `Sunlit bedroom interior`,
+            },
+            {
+              tag: `Commercial`,
+              title: `Commercial projects`,
+              description: `Emerald Mall, Manikonda: retail, dining and entertainment across eight floors, 3 km from the Outer Ring Road.`,
+              href: `/templates/seaside-hotel/projects/emerald-mall`,
+              imageSrc: `/templates/seaside-hotel-app/images/luxury-modern-spa-exterior-architecture-1600.webp`,
+              imageAlt: `Modern commercial architecture`,
+            },
+          ],
         }),
       }),
       (0, f.jsx)(`div`, {
