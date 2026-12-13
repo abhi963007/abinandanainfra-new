@@ -48,7 +48,7 @@ export const MISSION_VISION = {
         `/images/ab-mission-1600.webp`,
         `/images/ab-skylark-site-1600.webp`,
       ],
-      alt: `A dart on target, and Skylark-1 rising on site`,
+      alt: `Abinandana Infra gated community boulevard, and Skylark-1 rising on site`,
     },
     {
       label: `Our vision`,
