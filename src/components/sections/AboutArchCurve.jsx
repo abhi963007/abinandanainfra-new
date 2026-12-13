@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import {
   motion,
   AnimatePresence,
@@ -144,6 +144,13 @@ const AboutArchCurve = ({
     target: photoRef,
     offset: [`start 80%`, `center 35%`],
   });
+  // The video must not move until the box has finished rising into view:
+  // hold it on frame one until the reveal animation completes.
+  const revealedRef = useRef(Boolean(reduceMotion));
+  const gatedProgress = useMemo(
+    () => ({ get: () => (revealedRef.current ? videoProgress.get() : 0) }),
+    [videoProgress],
+  );
   const arcPathId = useId().replace(/:/g, ``);
   const count = videoSrc ? 0 : items.length;
   const [slide, setSlide] = useState(0);
@@ -290,13 +297,18 @@ const AboutArchCurve = ({
                   },
                 },
               }}
+              onAnimationComplete={(def) => {
+                if (def === `show`) {
+                  revealedRef.current = true;
+                }
+              }}
               className="about-photo relative aspect-[16/9] w-full overflow-hidden"
             >
               {videoSrc ? (
                 <ScrubVideo
                   src={videoSrc}
                   alt={videoAlt}
-                  progress={videoProgress}
+                  progress={gatedProgress}
                   span={1}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
