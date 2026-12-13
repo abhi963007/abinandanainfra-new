@@ -1475,3 +1475,7 @@ html[data-nav-tone="footer"] .ab-nav {
 .sf-intro-top { gap: 1.1rem; }
 .sf-logo { width: clamp(3.75rem, 3rem + 1.8vw, 4.75rem); }
 .sf-intro .sf-lead { font-size: clamp(1.35rem, 1rem + 0.9vw, 1.75rem); max-width: 28ch; }
+
+/* navbar logo fades out while the footer (with its own big logo) is on screen */
+.ab-logo-link { transition: opacity 0.4s ease; }
+html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !important; }

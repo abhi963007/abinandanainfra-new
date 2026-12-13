@@ -53,6 +53,14 @@ export function useNavTone(sectionIds = ["footer", "cta"]) {
           const r = el.getBoundingClientRect();
           return r.top <= 90 && r.bottom > 90;
         }) || overDarkHero();
+      // The footer carries its own big logo, so the navbar logo steps aside
+      // once the footer reaches the top of the screen.
+      const foot = document.getElementById("footer");
+      if (foot && foot.getBoundingClientRect().top <= 160) {
+        root.setAttribute("data-over-footer", "");
+      } else {
+        root.removeAttribute("data-over-footer");
+      }
       if (on) {
         root.setAttribute("data-nav-tone", "footer");
       } else {

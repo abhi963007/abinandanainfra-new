@@ -54,7 +54,7 @@ const Navbar = ({
         <a
           href="/"
           aria-label={brand}
-          className="pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem]"
+          className="ab-logo-link pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem]"
         >
           <LogoMark className="ab-logo-mark" delay={(delay || 0) + 0.2} />
         </a>
