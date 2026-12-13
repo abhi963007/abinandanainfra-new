@@ -5916,7 +5916,7 @@
       b.H.add(a);
       return b.P.has(a);
     },
-    cj = new (function () {
+    cj = new function () {
       this.P = new Set();
       this.N = new Set();
       this.K = new Set();
@@ -5925,7 +5925,7 @@
       var a = Wf(69, 1776448920);
       ki[1] = a;
       bj(this, 603);
-    })();
+    }();
   function ij(a, b) {
     var c = (b == null ? void 0 : b.Xe) !== !1;
     return Object.keys(a)
@@ -6011,10 +6011,10 @@
         pj[c] || (b.H[c] = !1);
       });
     },
-    qj = new (function () {
+    qj = new function () {
       this.H = {};
       this.K = {};
-    })();
+    }();
   function uj(a, b, c) {
     var d = c === void 0 ? !0 : c,
       e = qj;
@@ -6093,9 +6093,9 @@
   Fj = Gj;
   var Hj = "";
   Cj.gj = Hj;
-  var wj = new (function () {
+  var wj = new function () {
     this.H = new vj();
-  })();
+  }();
   var Ij = /:[0-9]+$/,
     Jj = /^\d+\.fls\.doubleclick\.net$/;
   function Kj(a, b, c, d) {
@@ -7210,9 +7210,9 @@
       }
       return "0";
     },
-    em = new (function () {
+    em = new function () {
       this.H = !1;
-    })();
+    }();
   function hm(a) {
     var b = im().destinationArray[a],
       c = im().destination[a];
@@ -7786,7 +7786,7 @@
         Hc(this.H, "consentsRequired had an unknown type");
     }
   };
-  var Xm = new (function () {
+  var Xm = new function () {
     var a = {};
     this.H = ((a[0] = 0), (a[1] = 0), (a[2] = 0), (a[3] = 0), a);
     var b = {};
@@ -7796,7 +7796,7 @@
       (b[2] = new Wm(0, ["analytics_storage"])),
       (b[3] = new Wm(1, ["ad_storage", "analytics_storage"])),
       b);
-  })();
+  }();
   var Zm = function (a) {
     var b = this;
     this.type = a;
@@ -7911,13 +7911,13 @@
         return !pj[b];
       }) && fn(a, !0);
     },
-    jn = new (function () {
+    jn = new function () {
       var a = this;
       this.H = !1;
       hd(A, "pagehide", function () {
         hn(a);
       });
-    })();
+    }();
   function kn(a, b) {
     fn(jn, a === void 0 ? !1 : a, b === void 0 ? !1 : b);
   }
@@ -7968,11 +7968,11 @@
         }
       }
     },
-    nn = new (function () {
+    nn = new function () {
       this.P = this.H = !1;
       this.N = {};
       this.K = {};
-    })();
+    }();
   var rn = {},
     sn = Object.freeze(
       ((rn[J.D.rc] = 1),
@@ -14442,9 +14442,9 @@
         KA() || (b && !e) || a.H || c || ((a.H = !0), uj("abl", "1"), kn());
       }
     },
-    NA = new (function () {
+    NA = new function () {
       this.K = this.H = !1;
-    })();
+    }();
   var PA = function (a, b, c, d) {
     this.H = a;
     this.index = b;
@@ -15069,9 +15069,9 @@
   function AB() {
     return A.GoogleAnalyticsObject || "ga";
   }
-  var DB = new (function () {
+  var DB = new function () {
     this.H = {};
-  })();
+  }();
   function EB() {
     var a = H(5);
     a: {
@@ -15161,9 +15161,9 @@
       wb("GTAG_EVENT_FEATURE_CHANNEL", b);
       c && (a.H[b] = !0);
     },
-    NB = new (function () {
+    NB = new function () {
       this.H = [];
-    })();
+    }();
   function OB(a, b) {
     MB(NB, a, b === void 0 ? !1 : b);
   }
@@ -16032,22 +16032,22 @@
         }
       }
     },
-    WC = new (function () {
+    WC = new function () {
       this.H = void 0;
-    })();
+    }();
   var ZC = function (a) {
       var b = YC;
       (!ul.N || $b(H(5), "GTM-") ? 0 : a === void 0) &&
         b.H === 0 &&
         (uj("mcc", "1"), (b.H = 1));
     },
-    YC = new (function () {
+    YC = new function () {
       var a = this;
       this.H = 0;
       uj("ncc", function () {
         if (Rf(45) && a.H !== 2) return "1";
       });
-    })();
+    }();
   var $C = /^(?:AW|DC|G|GF|GT|HA|MC|S|UA)$/,
     aD = /\s/;
   function bD(a, b) {
@@ -16955,9 +16955,9 @@
       z(b, c);
     }
   }
-  var iE = new (function () {
+  var iE = new function () {
     this.H = !1;
-  })();
+  }();
   var jE = function () {
     this.messages = [];
     this.H = [];
@@ -17120,11 +17120,11 @@
         z(b, c);
       }
     },
-    mE = new (function () {
+    mE = new function () {
       this.H = {};
       this.N = {};
       this.K = {};
-    })();
+    }();
   function sE(a, b, c) {
     var d = Eb(a, null);
     d.eventId = void 0;
@@ -19449,10 +19449,10 @@
       b.H || jL(b);
       return b.settings[a];
     },
-    kL = new (function () {
+    kL = new function () {
       this.settings = {};
       this.H = !1;
-    })();
+    }();
   function mL(a) {
     return lL(a);
   }
@@ -20765,9 +20765,9 @@
     U(a, K.J.Bb, Wb());
     U(a, K.J.im, a.M.eventMetadata[K.J.Na]);
   }
-  var RO = new (function () {
+  var RO = new function () {
     this.H = {};
-  })();
+  }();
   function TO(a) {
     var b = KC(!1);
     if (b != null && b.status) {
@@ -21563,9 +21563,9 @@
         });
       }
     },
-    KU = new (function () {
+    KU = new function () {
       this.H = 0;
-    })();
+    }();
   var dV = function (a) {
     for (
       var b = {}, c = String(cV.cookie).split(";"), d = 0;

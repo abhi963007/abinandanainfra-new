@@ -351,7 +351,7 @@
                               a.innerHTML = "RIVE FPS " + e.toFixed(1);
                             }),
                             document.body.appendChild(a)),
-                          (i = new (function () {
+                          (i = new function () {
                             let t = 0,
                               n = 0;
                             this.Qb = function () {
@@ -362,7 +362,7 @@
                                     (e((1e3 * t) / r), (t = n = 0)))
                                 : ((n = r), (t = 0));
                             };
-                          })()));
+                          }()));
                       }),
                       (this.Lb = function () {
                         (a && (document.body.remove(a), (a = null)),
@@ -489,7 +489,7 @@
                       "createConicGradient createImageData createLinearGradient createPattern createRadialGradient getContextAttributes getImageData getLineDash getTransform isContextLost isPointInPath isPointInStroke measureText".split(
                         " ",
                       ),
-                    m = new (function () {
+                    m = new function () {
                       function e() {
                         if (!t) {
                           let l;
@@ -774,7 +774,7 @@
                         (this.canvas = function () {
                           return e() && t.canvas;
                         }));
-                    })(),
+                    }(),
                     b = e.onRuntimeInitialized;
                   e.onRuntimeInitialized = function () {
                     function t(e) {
