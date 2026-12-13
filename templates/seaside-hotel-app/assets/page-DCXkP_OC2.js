@@ -13,7 +13,7 @@ import d from "./TestimonialPhotoQuote-YFolyAFU.js";
 import MV from "./MissionVisionFlip.js";
 import SV from "./ServicesShowcase.js";
 import PH from "./ProjectsHScroll.js";
-import FB, { FooterBrand as FBR } from "./FooterBottom.js";
+import SF from "./SiteFooter.js";
 /* empty css               */ var f = e();
 function p() {
   return (0, f.jsxs)(`main`, {
@@ -277,49 +277,7 @@ function p() {
       (0, f.jsx)(`div`, {
         id: `footer`,
         "data-section": `footer`,
-        children: [(0, f.jsx)(`div`, { className: `fb-top`, children: (0, f.jsx)(FBR, {}) }), (0, f.jsx)(a, {
-          brand: `Abinandana Infra`,
-          phone: `+91 91541 56848`,
-          email: `info@abinandanainfra.com`,
-          address: [
-            `Above Alanati Restaurant, 4th Floor, Sai Gowtham Colony`,
-            `Puppalaguda, Manikonda, Hyderabad 500089`,
-          ],
-          columns: [
-            {
-              title: `Explore`,
-              links: [
-                { text: `Projects`, href: `/templates/seaside-hotel/projects` },
-                { text: `Location`, href: `#process` },
-                { text: `Why Abinandana`, href: `#gallery` },
-              ],
-            },
-            {
-              title: `Company`,
-              links: [
-                { text: `About us`, href: `/templates/seaside-hotel/about-us` },
-                { text: `Services`, href: `#statement` },
-                { text: `Contact`, href: `/templates/seaside-hotel/contact-us` },
-                { text: `Careers`, href: `/templates/seaside-hotel/careers` },
-                { text: `Blogs`, href: `/templates/seaside-hotel/blogs` },
-              ],
-            },
-            {
-              title: `Follow`,
-              links: [
-                {
-                  text: `Instagram`,
-                  href: `https://www.instagram.com/abinandana_infra/`,
-                },
-                {
-                  text: `Facebook`,
-                  href: `https://www.facebook.com/AbinandanaInfraReality/`,
-                },
-              ],
-            },
-          ],
-          legal: `Abinandana Infra Reality LLP 2026. All rights reserved.`,
-        }), (0, f.jsx)(`div`, { className: `fb-outer`, children: (0, f.jsx)(FB, {}) })],
+        children: (0, f.jsx)(SF, {}),
       }),
     ],
   });
