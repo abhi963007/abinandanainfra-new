@@ -83049,3 +83049,18 @@
   .about-arch-box { margin-bottom: -12%; }
   .about-arch-box > .about-arch-mid { bottom: 24%; }
 }
+
+/* Abinandana about photo: arch-window frame with an offset outline, echoing the section arch */
+.about-photo-wrap { position: relative; padding: 0.75rem; max-width: min(78vw, 22rem) !important; }
+.about-photo-wrap::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  border: 1px solid currentColor; opacity: 0.35;
+  border-radius: 999px 999px 0.5rem 0.5rem;
+}
+.about-photo {
+  aspect-ratio: 4 / 5 !important;
+  border-radius: 999px 999px 0.25rem 0.25rem;
+  box-shadow: 0 30px 60px -30px rgba(42, 33, 24, 0.45);
+}
+.about-photo img { transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1); }
+.about-photo:hover img { transform: scale(1.04); }

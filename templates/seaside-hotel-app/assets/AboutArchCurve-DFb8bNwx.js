@@ -144,7 +144,7 @@ var m = e(t(), 1),
                   ref: C,
                   initial: x ? !1 : `hidden`,
                   animate: x || (w && T) ? `show` : `hidden`,
-                  className: `mt-[clamp(2.5rem,5vw,4rem)] w-full max-w-[22rem] lg:max-w-[26rem]`,
+                  className: `about-photo-wrap mt-[clamp(2.5rem,5vw,4rem)] w-full max-w-[22rem] lg:max-w-[26rem]`,
                   children: (0, h.jsx)(r.div, {
                     variants: {
                       hidden: { clipPath: `inset(100% 0% 0% 0%)` },
@@ -153,7 +153,7 @@ var m = e(t(), 1),
                         transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1] },
                       },
                     },
-                    className: `relative aspect-[16/9] w-full overflow-hidden`,
+                    className: `about-photo relative aspect-[16/9] w-full overflow-hidden`,
                     children: (0, h.jsx)(i, {
                       initial: !1,
                       children: (0, h.jsx)(
