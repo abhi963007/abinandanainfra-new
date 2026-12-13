@@ -594,6 +594,12 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .cr-roles-head-center .cr-lead { max-width: 42rem; }
 .cr-apply-card { background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
 .cr-form-card { background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
+.ip-contact-split { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); align-items: stretch; }
+@media (min-width: 960px) { .ip-contact-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); } }
+.ip-map-card { background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.85rem; }
+.ip-map-tall { flex: 1; height: auto; min-height: clamp(22rem, 48vh, 30rem); border-radius: 1.25rem; }
+.ip-map-tall iframe { filter: saturate(0.88) contrast(1.03); }
+.ip-map-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem 1rem; padding: 0.25rem 0.65rem 0.4rem; }
 @media (max-width: 899px) { .ip-team-full { height: 32rem; } .ip-team-panel-in { overflow-y: auto; } }
 @media (min-width: 900px) and (max-width: 1199px) { .ip-team-full { height: max(44rem, 78vh); } }
 @media (min-width: 1200px) { .ip-team-full { height: max(38rem, min(78vh, 40rem)); } }

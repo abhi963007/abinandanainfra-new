@@ -89,20 +89,30 @@ export default function ContactPage() {
       </section>
 
       <section className="ip-section ip-section-tint">
-        <div className="ip-wrap ip-two-col ip-two-col-form">
-          <div>
-            <SectionHeading label="Send a message" title="Tell us what you are looking for" />
-            <motion.div
-              className="ip-map"
-              initial={{ clipPath: "inset(0% 0% 99% 0% round 1.75rem)" }}
-              whileInView={{ clipPath: "inset(0% 0% 0% 0% round 1.75rem)" }}
-              viewport={{ once: true, amount: "some" }}
-              transition={{ duration: 1.4, ease: EASE_IN_OUT }}
-            >
-              <iframe title="Abinandana Infra office location" src={MAP_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
-            </motion.div>
+        <div className="ip-wrap">
+          <SectionHeading label="Send a message" title="Tell us what you are looking for" />
+          <div className="ip-contact-split">
+            <div className="ip-map-card">
+              <motion.div
+                className="ip-map ip-map-tall"
+                initial={{ clipPath: "inset(0% 0% 99% 0% round 1.25rem)" }}
+                whileInView={{ clipPath: "inset(0% 0% 0% 0% round 1.25rem)" }}
+                viewport={{ once: true, amount: "some" }}
+                transition={{ duration: 1.2, ease: EASE_IN_OUT }}
+              >
+                <iframe title="Abinandana Infra office location" src={MAP_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              </motion.div>
+              <div className="ip-map-foot">
+                <span className="ip-label">Manikonda, Hyderabad</span>
+                <a className="ip-link-btn" href={MAP_LINK} target="_blank" rel="noopener">
+                  Open in Google Maps ↗
+                </a>
+              </div>
+            </div>
+            <div className="cr-form-card">
+              <FancyForm id="contact-form" subject="Website enquiry" fields={FIELDS} button="Send message" />
+            </div>
           </div>
-          <FancyForm id="contact-form" subject="Website enquiry" fields={FIELDS} button="Send message" />
         </div>
       </section>
     </PageShell>
