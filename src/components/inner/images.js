@@ -41,6 +41,9 @@ const ab = (name) => `/images/ab-${name}-1600.webp`;
 
 export const REAL = {
   aboutHero: ab("about-hero"),
+  aboutStoryArch: ab("about-story-arch"),
+  aboutCraftDetail: ab("about-craft-detail"),
+  aboutVision: ab("about-vision"),
   projectsHero: ab("projects-hero"),
   careersHero: ab("careers-hero"),
   nriHero: ab("nri-hero"),
