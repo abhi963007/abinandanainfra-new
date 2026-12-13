@@ -59,8 +59,8 @@ const FB = [
   `M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z`,
 ];
 
-/* Full-screen menu: numbered links on the left with a live photo preview,
-   contact details + enquiry button on the right. Layout per breakpoint in CSS. */
+/* Full-screen menu: a row of tall photo tiles (one per page) that expand on
+   hover, with a contact strip underneath. Stacks into rows on small screens. */
 function MenuPanel({ items = [], cta, close, closeLabel, reduce, brand }) {
   const here =
     typeof window > `u` ? `` : window.location.pathname.replace(/\/+$/, ``);
@@ -117,120 +117,76 @@ function MenuPanel({ items = [], cta, close, closeLabel, reduce, brand }) {
           <span className="mp-x" aria-hidden="true" />
         </button>
       </div>
-      <div className="mp-body">
-        <nav className="mp-nav" aria-label="Menu">
-          <ul>
-            {items.map((it, i) => (
-              <li
-                className={
-                  `mp-li` +
-                  (it.href.replace(/\/+$/, ``) === here ? ` is-current` : ``)
-                }
+      <div className="mp2-body">
+        <nav className="mp2-tiles" aria-label="Menu">
+          {items.map((it, i) => {
+            const pv = pick(it.href);
+            const current = it.href.replace(/\/+$/, ``) === here;
+            return (
+              <motion.a
                 key={it.href}
+                href={it.href}
+                onClick={close}
+                onMouseEnter={() => setHover(i)}
+                onFocus={() => setHover(i)}
+                className={`mp2-tile` + (i === hover ? ` is-active` : ``) + (current ? ` is-current` : ``)}
+                initial={reduce ? false : { opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, ease: EASE, delay: 0.25 + i * 0.07 }}
               >
-                <motion.a
-                  href={it.href}
-                  onClick={close}
-                  onMouseEnter={() => setHover(i)}
-                  onFocus={() => setHover(i)}
-                  className={`mp-link` + (i === hover ? ` is-hover` : ``)}
-                  {...rise(i)}
-                >
-                  <span className="mp-num">
-                    {String(i + 1).padStart(2, `0`)}
-                  </span>
-                  <span className="mp-name">{it.name}</span>
-                  <span className="mp-arrow" aria-hidden="true">
-                    →
-                  </span>
-                </motion.a>
-              </li>
-            ))}
-          </ul>
+                <img src={IMG + pv[1]} alt="" loading="lazy" />
+                <span className="mp2-shade" aria-hidden="true" />
+                <span className="mp2-num">{String(i + 1).padStart(2, `0`)}</span>
+                <span className="mp2-text">
+                  <span className="mp2-name">{it.name}</span>
+                  <span className="mp2-cap">{pv[2]}</span>
+                </span>
+                <span className="mp2-arrow" aria-hidden="true">
+                  →
+                </span>
+              </motion.a>
+            );
+          })}
         </nav>
-        <motion.aside className="mp-aside" {...fade(0.55)}>
-          <div className="mp-preview">
-            <motion.img
-              src={IMG + prev[1]}
-              alt=""
-              initial={{
-                opacity: 0,
-                scale: 1.08,
-              }}
-              animate={{
-                opacity: 1,
-                scale: 1,
-              }}
-              transition={{
-                duration: 0.7,
-                ease: EASE,
-              }}
-              key={prev[1]}
-            />
-            <span className="mp-cap">{prev[2]}</span>
+        <motion.div className="mp2-foot" {...fade(0.7)}>
+          <div className="mp2-col">
+            <p className="mp-h">Call us</p>
+            <a href="tel:+919154156848">+91 91541 56848</a>
+            <a href="tel:+919154156849">+91 91541 56849</a>
           </div>
-          <div className="mp-info">
-            <div>
-              <p className="mp-h">Call us</p>
-              <a href="tel:+919154156848">+91 91541 56848</a>
-              <a href="tel:+919154156849">+91 91541 56849</a>
-            </div>
-            <div>
-              <p className="mp-h">Write to us</p>
-              <a href="mailto:info@abinandanainfra.com">
-                info@abinandanainfra.com
-              </a>
-            </div>
-            <div className="mp-addr">
-              <p className="mp-h">Visit us</p>
-              <p>
-                4th Floor, above Alanati Restaurant, Sai Gowtham Colony,
-                Puppalaguda, Manikonda, Hyderabad 500089
-              </p>
-            </div>
+          <div className="mp2-col">
+            <p className="mp-h">Write to us</p>
+            <a href="mailto:info@abinandanainfra.com">info@abinandanainfra.com</a>
           </div>
-          <div className="mp-actions">
+          <div className="mp2-col mp2-addr">
+            <p className="mp-h">Visit us</p>
+            <p>
+              4th Floor, above Alanati Restaurant, Sai Gowtham Colony,
+              Puppalaguda, Manikonda, Hyderabad 500089
+            </p>
+          </div>
+          <div className="mp2-actions">
             {cta ? (
               <a href={cta.href} onClick={close} className="mp-cta">
                 {cta.text}
               </a>
             ) : null}
             <div className="mp-social">
-              <a
-                href="https://www.instagram.com/abinandana_infra/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Instagram"
-              >
+              <a href="https://www.instagram.com/abinandana_infra/" target="_blank" rel="noopener" aria-label="Instagram">
                 <Ico d={IG} />
               </a>
-              <a
-                href="https://www.facebook.com/AbinandanaInfraReality/"
-                target="_blank"
-                rel="noopener"
-                aria-label="Facebook"
-              >
+              <a href="https://www.facebook.com/AbinandanaInfraReality/" target="_blank" rel="noopener" aria-label="Facebook">
                 <Ico d={FB} />
               </a>
-              <a
-                href="https://www.youtube.com/@AbhinandanaInfraReality/"
-                target="_blank"
-                rel="noopener"
-                aria-label="YouTube"
-              >
+              <a href="https://www.youtube.com/@AbhinandanaInfraReality/" target="_blank" rel="noopener" aria-label="YouTube">
                 <Ico d={YT} />
               </a>
-              <a
-                href="https://www.linkedin.com/company/abinandana-infra-official"
-                target="_blank"
-                rel="noopener"
-                aria-label="LinkedIn"
-              >
+              <a href="https://www.linkedin.com/company/abinandana-infra-official" target="_blank" rel="noopener" aria-label="LinkedIn">
                 <Ico d={LI} />
               </a>
             </div>
           </div>
-        </motion.aside>
+        </motion.div>
       </div>
     </div>
   );

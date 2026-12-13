@@ -1480,3 +1480,45 @@ html[data-nav-tone="footer"] .ab-nav {
 .ab-logo-link { transition: opacity 0.4s ease; }
 html[data-over-footer] .ab-logo-link { opacity: 0; pointer-events: none !important; }
 .sf-logo { width: clamp(4.5rem, 3.4rem + 2.6vw, 5.5rem); margin-left: clamp(0.5rem, 1.6vw, 1.5rem); }
+
+/* ================= Menu v2: expanding photo tiles ================= */
+.mp2-body { flex: 1; display: flex; flex-direction: column; gap: clamp(1rem, 3vh, 2rem); padding-top: clamp(1rem, 3vh, 2rem); min-height: 0; }
+.mp2-tiles { flex: 1; display: flex; gap: clamp(0.5rem, 1vw, 0.9rem); min-height: clamp(18rem, 52vh, 40rem); }
+.mp2-tile { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 1.5rem; color: #fff; display: block; transition: flex-grow 0.8s cubic-bezier(0.25, 1, 0.5, 1); isolation: isolate; }
+.mp2-tile.is-active { flex-grow: 3.4; }
+.mp2-tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; filter: saturate(0.75) brightness(0.8); transform: scale(1.08); transition: transform 1.1s cubic-bezier(0.25, 1, 0.5, 1), filter 0.8s; }
+.mp2-tile.is-active img { transform: scale(1); filter: none; }
+.mp2-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 14, 8, 0.15) 30%, rgba(20, 14, 8, 0.8) 100%); }
+.mp2-num { position: absolute; top: 1.1rem; left: 1.25rem; font-family: var(--font-label); font-size: var(--text-label); letter-spacing: 0.16em; }
+.mp2-tile.is-current .mp2-num::after { content: " •"; }
+.mp2-text { position: absolute; left: 1.25rem; right: 1.25rem; bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.mp2-name { font-family: var(--font-heading); text-transform: uppercase; line-height: 0.95; font-size: clamp(1.4rem, 0.9rem + 1.5vw, 2.6rem); white-space: nowrap; overflow: hidden; text-overflow: clip; }
+.mp2-cap { font-family: var(--font-label); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; opacity: 0; max-height: 0; transition: opacity 0.5s 0.15s, max-height 0.5s; white-space: nowrap; }
+.mp2-tile.is-active .mp2-cap { opacity: 0.85; max-height: 2rem; }
+.mp2-arrow { position: absolute; top: 0.9rem; right: 1.1rem; opacity: 0; transform: translateX(-8px); transition: opacity 0.4s, transform 0.4s; }
+.mp2-tile.is-active .mp2-arrow { opacity: 1; transform: none; }
+.mp2-foot { display: grid; gap: 1.25rem 2rem; align-items: start; padding-top: clamp(0.75rem, 2vh, 1.25rem); border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); }
+@media (min-width: 1000px) { .mp2-foot { grid-template-columns: auto auto minmax(0, 1.2fr) auto; } }
+@media (min-width: 640px) and (max-width: 999px) { .mp2-foot { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mp2-col { display: flex; flex-direction: column; gap: 0.25rem; font-size: var(--text-small); }
+.mp2-col a:hover { text-decoration: underline; }
+.mp2-actions { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.mp2-actions .mp-cta { flex: none; min-width: 11rem; padding: 0.85rem 1.4rem; }
+@media (max-width: 899px) {
+  .mp2-tiles { flex-direction: column; min-height: 0; }
+  .mp2-tile { flex: 0 0 3.75rem; transition: flex-basis 0.6s cubic-bezier(0.25, 1, 0.5, 1); border-radius: 1.1rem; }
+  .mp2-tile.is-active { flex: 0 0 7.5rem; }
+  .mp2-text { top: 0; bottom: 0; justify-content: center; left: 3.6rem; }
+  .mp2-name { font-size: 1.6rem; }
+  .mp2-num { top: 50%; transform: translateY(-50%); }
+  .mp2-arrow { top: 50%; transform: translate(-8px, -50%); }
+  .mp2-tile.is-active .mp2-arrow { transform: translateY(-50%); }
+}
+@keyframes mp2-fade-a { from { opacity: 0; } to { opacity: 1; } }
+@keyframes mp2-fade-b { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 900px) {
+  /* collapsed tiles read their full name vertically; the open one reads horizontally */
+  .mp2-tile:not(.is-active) .mp2-name { writing-mode: vertical-rl; transform: rotate(180deg); align-self: flex-start; font-size: clamp(1.3rem, 0.9rem + 1vw, 2rem); animation: mp2-fade-b 0.6s 0.2s both; }
+  .mp2-tile:not(.is-active) .mp2-text { top: 4rem; bottom: 1.25rem; justify-content: flex-end; }
+  .mp2-tile.is-active .mp2-name { animation: mp2-fade-a 0.6s 0.2s both; }
+}
