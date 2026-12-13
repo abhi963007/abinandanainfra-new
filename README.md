@@ -44,18 +44,23 @@ src/
                         ProjectsHScroll, GalleryWindowMerge, CtaPosterPhoto)
     kit/                shared building blocks (Media, ScrubVideo, EraTitle,
                         EraArchWindow, DrawOnScroll, SmoothScroll)
-    page/               inner-page building blocks (PageShell, PageHero, Section,
-                        ContentBlocks, InfoCard, CardGrid, EnquiryForm, PillLink)
+    page/               PageShell (navbar + CTA + footer frame for inner pages)
+    inner/              inner-page building blocks: PageIntro (arch / poster / split /
+                        marquee heroes), SectionHeading, ScrollText, StickyStack,
+                        Counter, Accordion, Marquee, HoverRevealList, ParallaxImage,
+                        PostCard, ReadingProgress, FancyForm
   hooks/                useMenuDialog, useWordLines, useNavTone
   lib/                  cn, mediaSrc, earlyImages, videoPlayback, kitMotion
   data/
     site.js             contact details, navigation, ongoing projects
     home.js             home page section content
     content.json        generated from document/ (npm run content)
+    pages.js            structured content for the inner pages (from content.json)
   styles/
     kit.css             Era kit base (precompiled Tailwind)
     theme.css           Era theme tokens + Abinandana palette
-    abinandana.css      our custom section styles and overrides
+    abinandana.css      our custom home section styles and overrides
+    pages.css           inner page styles (ip-*)
 scripts/build-content.mjs
 document/               source content (markdown)
 ```

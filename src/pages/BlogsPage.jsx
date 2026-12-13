@@ -1,39 +1,39 @@
-import content from "../data/content.json";
+import { blogPosts } from "../data/pages";
 import PageShell from "../components/page/PageShell";
-import PageHero from "../components/page/PageHero";
-import Section from "../components/page/Section";
-import CardGrid from "../components/page/CardGrid";
-import InfoCard from "../components/page/InfoCard";
-
-/** Blog list, newest first, with the first paragraph as excerpt. */
-export const BLOG_LIST = Object.entries(content.posts)
-  .map(([slug, post]) => ({
-    slug,
-    title: post.title,
-    date: post.meta.date || "",
-    excerpt: (post.blocks.find(([type]) => type === "p") || ["", ""])[1],
-  }))
-  .sort((a, b) => new Date(b.date) - new Date(a.date));
-
-const clip = (text) => (text.length > 190 ? text.slice(0, 187) + "…" : text);
+import PageIntro from "../components/inner/PageIntro";
+import SectionHeading from "../components/inner/SectionHeading";
+import PostCard from "../components/inner/PostCard";
+import { photoFor } from "../components/inner/images";
 
 export default function BlogsPage() {
+  const [featured, ...rest] = blogPosts;
   return (
     <PageShell>
-      <PageHero label="Insights & updates" title="Blogs" />
-      <Section>
-        <CardGrid>
-          {BLOG_LIST.map((b) => (
-            <InfoCard
-              key={b.slug}
-              href={`/blogs/${b.slug}`}
-              tag={b.date}
-              title={b.title}
-              text={clip(b.excerpt)}
-            />
-          ))}
-        </CardGrid>
-      </Section>
+      <PageIntro
+        variant="marquee"
+        label="Insights & updates"
+        title="Blogs"
+        script="stories"
+        text="Real estate insights from Hyderabad: neighbourhoods, infrastructure and how to choose your next home."
+        chips={[`${blogPosts.length} articles`]}
+        marquee={blogPosts.map((p) => p.title)}
+      />
+      <section className="ip-section">
+        <div className="ip-wrap">
+          <SectionHeading label="Latest" title="Featured article" />
+          <PostCard post={featured} image={photoFor(0)} large />
+        </div>
+      </section>
+      <section className="ip-section ip-section-tint">
+        <div className="ip-wrap">
+          <SectionHeading label="All articles" title="Keep reading" />
+          <div className="ip-post-grid">
+            {rest.map((p, i) => (
+              <PostCard key={p.slug} post={p} image={photoFor(i + 1)} index={i} />
+            ))}
+          </div>
+        </div>
+      </section>
     </PageShell>
   );
 }

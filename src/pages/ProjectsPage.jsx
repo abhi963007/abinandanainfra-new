@@ -1,49 +1,88 @@
-import content from "../data/content.json";
+import { useMemo, useState } from "react";
+import { motion } from "motion/react";
+import { completedProjects } from "../data/pages";
+import { ONGOING } from "../data/home";
 import { ONGOING_PROJECTS } from "../data/site";
 import PageShell from "../components/page/PageShell";
-import PageHero from "../components/page/PageHero";
-import Section from "../components/page/Section";
-import CardGrid from "../components/page/CardGrid";
-import InfoCard from "../components/page/InfoCard";
-import { S } from "../components/page/pageStyles";
+import PageIntro from "../components/inner/PageIntro";
+import SectionHeading from "../components/inner/SectionHeading";
+import HoverRevealList from "../components/inner/HoverRevealList";
+import Reveal from "../components/inner/Reveal";
+import ProjectsHScroll from "../components/sections/ProjectsHScroll";
+import { photoFor } from "../components/inner/images";
+
+const FILTERS = [
+  { id: "all", label: "All", test: () => true },
+  { id: "3bhk", label: "3 BHK", test: (p) => /3 BHK/i.test(p.meta) },
+  { id: "2bhk", label: "2 BHK", test: (p) => /2\b.*BHK|2 & 3 BHK/i.test(p.meta) },
+  { id: "manikonda", label: "Manikonda", test: (p) => /Manikonda/i.test(p.meta) },
+];
+
+const splitMeta = (meta) => {
+  const parts = meta.split(",").map((s) => s.trim());
+  const config = parts.filter((s) => /BHK/i.test(s)).join(", ");
+  const place = parts.filter((s) => !/BHK/i.test(s)).join(", ");
+  return { place, config };
+};
 
 export default function ProjectsPage() {
+  const [filter, setFilter] = useState("all");
+  const list = useMemo(() => completedProjects.filter(FILTERS.find((f) => f.id === filter).test), [filter]);
+  const names = [...ONGOING_PROJECTS.map((p) => p.name), ...completedProjects.map((p) => p.name)];
   return (
     <PageShell>
-      <PageHero
+      <PageIntro
+        variant="marquee"
         label="Our projects"
         title="Projects"
+        script="built to last"
         text="Villas, apartments and commercial spaces across Manikonda, Puppalaguda, Velimela and Kollur."
+        chips={[`${ONGOING_PROJECTS.length} ongoing`, `${completedProjects.length} completed`, "Hyderabad"]}
+        marquee={names}
       />
-      <Section>
-        <h2 style={{ ...S.h2, marginBottom: "1.5rem" }}>Ongoing</h2>
-        <CardGrid>
-          {ONGOING_PROJECTS.map((p) => (
-            <InfoCard
-              key={p.slug}
-              href={`/projects/${p.slug}`}
-              title={p.name}
-              meta={p.meta}
-              text={p.desc}
-              tag="Ongoing"
-            />
-          ))}
-        </CardGrid>
-        <h2 style={{ ...S.h2, margin: "clamp(3rem,7vw,6rem) 0 1.5rem" }}>
-          Completed
-        </h2>
-        <CardGrid min="16rem">
-          {content.completed.map((p) => (
-            <InfoCard
-              key={p.name}
-              title={p.name}
-              meta={p.meta}
-              text={p.desc}
-              tag="Completed"
-            />
-          ))}
-        </CardGrid>
-      </Section>
+
+      <div id="ongoing" className="ip-projects-ongoing">
+        <ProjectsHScroll {...ONGOING} />
+      </div>
+
+      <section className="ip-section">
+        <div className="ip-wrap">
+          <div className="ip-head-row">
+            <SectionHeading label="Delivered" title="Completed landmarks" />
+            <Reveal className="ip-filters" delay={0.2}>
+              {FILTERS.map((f) => (
+                <button
+                  key={f.id}
+                  type="button"
+                  className={`ip-filter${filter === f.id ? " is-active" : ""}`}
+                  onClick={() => setFilter(f.id)}
+                  aria-pressed={filter === f.id}
+                >
+                  {filter === f.id && <motion.span layoutId="ip-filter-pill" className="ip-filter-pill" />}
+                  <span>{f.label}</span>
+                </button>
+              ))}
+            </Reveal>
+          </div>
+          <HoverRevealList
+            items={list}
+            getKey={(p) => p.name}
+            getImage={(p) => photoFor(completedProjects.indexOf(p))}
+            renderRow={(p) => {
+              const { place, config } = splitMeta(p.meta);
+              return (
+                <>
+                  <span className="ip-row-num">{String(completedProjects.indexOf(p) + 1).padStart(2, "0")}</span>
+                  <span className="ip-row-name">{p.name}</span>
+                  <span className="ip-row-meta">{place}</span>
+                  <span className="ip-row-meta ip-row-config">{config || "—"}</span>
+                  {p.desc ? <span className="ip-row-desc">{p.desc}</span> : null}
+                </>
+              );
+            }}
+          />
+        </div>
+      </section>
     </PageShell>
   );
 }

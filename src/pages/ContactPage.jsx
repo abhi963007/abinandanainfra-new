@@ -1,64 +1,93 @@
-import { EMAIL } from "../data/site";
+import { motion } from "motion/react";
+import { EMAIL, PHONE, PHONE_HREF, PHONE_2, PHONE_2_HREF, SOCIAL } from "../data/site";
 import PageShell from "../components/page/PageShell";
-import PageHero from "../components/page/PageHero";
-import EnquiryForm from "../components/page/EnquiryForm";
-import { S } from "../components/page/pageStyles";
+import PageIntro from "../components/inner/PageIntro";
+import SectionHeading from "../components/inner/SectionHeading";
+import FancyForm from "../components/inner/FancyForm";
+import Reveal from "../components/inner/Reveal";
+import { IMAGES } from "../components/inner/images";
+import { EASE_IN_OUT } from "../components/inner/motion";
 
-function ContactCard({ label, value, href }) {
-  const valueStyle = { ...S.h3, textTransform: "none" };
-  return (
-    <div style={{ ...S.card }}>
-      <p style={S.label}>{label}</p>
-      {href ? (
-        <a href={href} style={valueStyle}>
-          {value}
-        </a>
-      ) : (
-        <p style={valueStyle}>{value}</p>
-      )}
-    </div>
-  );
-}
+const MAP_SRC = "https://www.google.com/maps?q=Abinandana+Infra+Reality+LLP,+Puppalaguda,+Manikonda,+Hyderabad&ll=17.4008113,78.3624356&z=16&output=embed";
+const MAP_LINK = "https://www.google.com/maps/place/Abinandana+Infra+Reality+LLP+-+Construction+Company/@17.4008113,78.3624356,17z";
 
-const MESSAGE_FIELDS = [
-  ["Name"],
-  ["Email", "email"],
-  ["Number", "tel"],
-  ["Message", "textarea"],
+const FIELDS = [
+  { name: "name", label: "Name", required: true },
+  { name: "email", label: "Email", type: "email", required: true },
+  { name: "number", label: "Number", type: "tel", required: true, full: true },
+  { name: "message", label: "Message", type: "textarea" },
 ];
 
 export default function ContactPage() {
   return (
     <PageShell>
-      <PageHero label="Get in touch" title="Contact us" />
-      <section
-        style={{
-          ...S.wrap,
-          paddingBottom: "clamp(3rem,7vw,6rem)",
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit,minmax(20rem,1fr))",
-          gap: "clamp(1.5rem,4vw,4rem)",
-        }}
-      >
-        <div style={{ display: "grid", gap: "1.25rem", alignContent: "start" }}>
-          <ContactCard
-            label="Office address"
-            value="Abinandana Infra Reality LLP, Above Alanati Restaurant, 4th Floor, Sai Gowtham Colony, Puppalaguda, Manikonda, Hyderabad, Telangana 500089"
-          />
-          <ContactCard
-            label="Contact number"
-            value="+91 9154156848 / +91 9154156849"
-            href="tel:+919154156848"
-          />
-          <ContactCard
-            label="Email address"
-            value={EMAIL}
-            href={`mailto:${EMAIL}`}
-          />
+      <PageIntro
+        variant="split"
+        label="Get in touch"
+        title="Contact us"
+        script="let's talk"
+        text="Visit our office in Manikonda, call us, or send a message about any of our projects."
+        chips={["Manikonda, Hyderabad"]}
+        image={IMAGES.poolSteps}
+        imageAlt="Lounger by the pool steps"
+      />
+
+      <section className="ip-section">
+        <div className="ip-wrap ip-contact-grid">
+          <Reveal className="ip-contact-item">
+            <span className="ip-label">Call us</span>
+            <a className="ip-big-link" href={PHONE_HREF}>
+              {PHONE}
+            </a>
+            <a className="ip-big-link ip-big-link-sm" href={PHONE_2_HREF}>
+              {PHONE_2}
+            </a>
+          </Reveal>
+          <Reveal className="ip-contact-item" delay={0.1}>
+            <span className="ip-label">Write to us</span>
+            <a className="ip-big-link" href={`mailto:${EMAIL}`}>
+              {EMAIL}
+            </a>
+          </Reveal>
+          <Reveal className="ip-contact-item" delay={0.2}>
+            <span className="ip-label">Office address</span>
+            <p className="ip-body-lg">
+              Abinandana Infra Reality LLP, Above Alanati Restaurant, 4th Floor, Sai Gowtham Colony, Puppalaguda, Manikonda,
+              Hyderabad, Telangana 500089
+            </p>
+            <a className="ip-link-btn" href={MAP_LINK} target="_blank" rel="noopener">
+              Open in Google Maps ↗
+            </a>
+          </Reveal>
+          <Reveal className="ip-contact-item" delay={0.3}>
+            <span className="ip-label">Follow</span>
+            <div className="ip-contact-social">
+              <a href={SOCIAL.instagram} target="_blank" rel="noopener">
+                Instagram
+              </a>
+              <a href={SOCIAL.facebook} target="_blank" rel="noopener">
+                Facebook
+              </a>
+            </div>
+          </Reveal>
         </div>
-        <div>
-          <h2 style={S.h2}>Send a message</h2>
-          <EnquiryForm subject="Website enquiry" fields={MESSAGE_FIELDS} />
+      </section>
+
+      <section className="ip-section ip-section-tint">
+        <div className="ip-wrap ip-two-col ip-two-col-form">
+          <div>
+            <SectionHeading label="Send a message" title="Tell us what you are looking for" />
+            <motion.div
+              className="ip-map"
+              initial={{ clipPath: "inset(0% 0% 100% 0% round 1.75rem)" }}
+              whileInView={{ clipPath: "inset(0% 0% 0% 0% round 1.75rem)" }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 1.4, ease: EASE_IN_OUT }}
+            >
+              <iframe title="Abinandana Infra office location" src={MAP_SRC} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+            </motion.div>
+          </div>
+          <FancyForm id="contact-form" subject="Website enquiry" fields={FIELDS} button="Send message" />
         </div>
       </section>
     </PageShell>

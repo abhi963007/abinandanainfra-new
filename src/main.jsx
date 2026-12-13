@@ -5,6 +5,7 @@ import App from "./App";
 import "./styles/kit.css";
 import "./styles/theme.css";
 import "./styles/abinandana.css";
+import "./styles/pages.css";
 createRoot(document.getElementById("root")).render(
   <BrowserRouter>
     <App />
