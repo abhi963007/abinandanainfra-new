@@ -55,7 +55,7 @@ function p() {
               imageAlt: `Turquoise cove below pine woods and white houses`,
             },
             {
-              imageSrc: `/templates/seaside-hotel-app/images/closeup-shot-growing-trees-field-sunlight-1600.webp`,
+              imageSrc: `/templates/seaside-hotel-app/images/olive-trees-1600.webp`,
               imageAlt: `Old olive trunks in a grove of long grass`,
             },
           ],
