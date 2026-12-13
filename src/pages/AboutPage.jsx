@@ -40,7 +40,7 @@ const teamSlug = (name) =>
 function TeamCard({ person, index }) {
   const [open, setOpen] = useState(false);
   return (
-    <TiltCard delay={index * 0.12}>
+    <Reveal variant="rise" delay={index * 0.12} className="ip-team-wrap">
       <div className={`ip-team-card ip-team-full${open ? " is-open" : ""}`}>
         <img
           className="ip-team-bg"
@@ -78,7 +78,7 @@ function TeamCard({ person, index }) {
           )}
         </AnimatePresence>
       </div>
-    </TiltCard>
+    </Reveal>
   );
 }
 
