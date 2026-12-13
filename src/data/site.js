@@ -17,6 +17,8 @@ export const ADDRESS_LINES = [
 export const SOCIAL = {
   instagram: "https://www.instagram.com/abinandana_infra/",
   facebook: "https://www.facebook.com/AbinandanaInfraReality/",
+  youtube: "https://www.youtube.com/@AbhinandanaInfraReality/",
+  linkedin: "https://www.linkedin.com/company/abinandana-infra-official",
 };
 
 /** Main navigation (navbar menu). */

@@ -76,6 +76,12 @@ export default function ContactPage() {
                 <a href={SOCIAL.facebook} target="_blank" rel="noopener">
                   Facebook
                 </a>
+                <a href={SOCIAL.youtube} target="_blank" rel="noopener">
+                  YouTube
+                </a>
+                <a href={SOCIAL.linkedin} target="_blank" rel="noopener">
+                  LinkedIn
+                </a>
               </div>
             </div>
           </TiltCard>

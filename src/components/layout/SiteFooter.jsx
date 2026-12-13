@@ -36,6 +36,14 @@ const IG = [
   `M12 8.5a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7z`,
   `M17.5 6.5h.01`,
 ];
+const YT = [
+  `M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8z`,
+  `M10 9.5v5l4.5-2.5z`,
+];
+const LI = [
+  `M4 9h4v11H4zM6 3.5a2 2 0 1 1 0 4 2 2 0 0 1 0-4z`,
+  `M10 9h3.8v1.6c.6-1.1 2-1.9 3.7-1.9 3 0 3.5 2 3.5 4.6V20h-4v-5.8c0-1.4 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5V20h-4z`,
+];
 const FB = [
   `M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8a1 1 0 0 1 1-1z`,
 ];
@@ -133,6 +141,22 @@ function SiteFooter() {
                 aria-label="Facebook"
               >
                 <Icon d={FB} />
+              </a>
+              <a
+                href="https://www.youtube.com/@AbhinandanaInfraReality/"
+                target="_blank"
+                rel="noopener"
+                aria-label="YouTube"
+              >
+                <Icon d={YT} />
+              </a>
+              <a
+                href="https://www.linkedin.com/company/abinandana-infra-official"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn"
+              >
+                <Icon d={LI} />
               </a>
             </div>
           </div>
