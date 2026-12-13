@@ -811,7 +811,7 @@ Read more: https://nextjs.org/docs/messages/next-image-unconfigured-localpattern
           { value: "E871", enumerable: !1, configurable: !0 },
         );
       let l = (0, r.findClosestQuality)(s, e);
-      return `${e.path}?url=${encodeURIComponent(t)}&w=${i}&q=${l}${t.startsWith("/") && n ? `&dpl=${n}` : ""}`;
+      if (t.startsWith("https://storage.googleapis.com/webild/")) return "/images/webild/" + decodeURIComponent(t.slice(38).split("?")[0]); return `${e.path}?url=${encodeURIComponent(t)}&w=${i}&q=${l}${t.startsWith("/") && n ? `&dpl=${n}` : ""}`;
     }
     o.__next_img_default = !0;
     let s = o;
