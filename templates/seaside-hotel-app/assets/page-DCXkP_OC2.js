@@ -12,6 +12,7 @@ import u from "./StatementPlusConcept-RfjUUhhB.js";
 import d from "./TestimonialPhotoQuote-YFolyAFU.js";
 import MV from "./MissionVisionFlip.js";
 import SV from "./ServicesShowcase.js";
+import PH from "./ProjectsHScroll.js";
 /* empty css               */ var f = e();
 function p() {
   return (0, f.jsxs)(`main`, {
@@ -167,13 +168,17 @@ function p() {
       (0, f.jsx)(`div`, {
         id: `pricing`,
         "data-section": `pricing`,
-        children: (0, f.jsx)(c, {
-          title: `Our ongoing projects`,
+        children: (0, f.jsx)(PH, {
+          label: `Now building`,
+          title: `Ongoing`,
           script: `projects`,
           items: [
             {
               name: `Vrinda Villas`,
-              price: `4 BHK`,
+              href: `/templates/seaside-hotel/projects/vrinda-villas`,
+              location: `Velimela, Kollur`,
+              imageSrc: `/templates/seaside-hotel-app/images/luxury-villa-arches-pool-1600.webp`,
+              badge: `4 BHK`,
               period: `Velimela, Kollur`,
               description: `Luxury triplex villas across 16.5 acres, with a 50,000 sq. ft. clubhouse and direct access to the Outer Ring Road.`,
               specs: [
@@ -181,13 +186,14 @@ function p() {
                 { label: `Size`, value: `3200-5200 sq. ft.` },
                 { label: `Facing`, value: `E, W & N` },
               ],
-              imageSrc: `/templates/seaside-hotel-app/images/potted-plant-bed-1600.webp`,
-              imageAlt: `Linen bed by a bright window with a potted olive`,
               cta: { text: `Enquire now`, href: `#footer` },
             },
             {
               name: `Skylark-1`,
-              price: `3 BHK`,
+              href: `/templates/seaside-hotel/projects/skylark`,
+              location: `Velimela, Hyderabad`,
+              imageSrc: `/templates/seaside-hotel-app/images/trendy-modern-design-twolevel-apartment-with-1600.webp`,
+              badge: `3 BHK`,
               period: `Velimela, Hyderabad`,
               description: `A premium gated community of builder-floor apartments near Kollur, with east and west facings and a 28,600 sq. ft. clubhouse.`,
               specs: [
@@ -195,13 +201,14 @@ function p() {
                 { label: `Size`, value: `1420-2485 sq. ft.` },
                 { label: `Land`, value: `2.325 acres` },
               ],
-              imageSrc: `/templates/seaside-hotel-app/images/luxury-modern-spa-exterior-architecture-1600.webp`,
-              imageAlt: `White built-in sofa under a slatted pergola`,
               cta: { text: `Enquire now`, href: `#footer` },
             },
             {
               name: `Emerald Mall`,
-              price: `1.5 acres`,
+              href: `/templates/seaside-hotel/projects/emerald-mall`,
+              location: `Manikonda, Hyderabad`,
+              imageSrc: `/templates/seaside-hotel-app/images/luxury-modern-spa-exterior-architecture-1600.webp`,
+              badge: `1.5 acres`,
               period: `Manikonda, Hyderabad`,
               description: `The first mall in Manikonda, 3 km from the Outer Ring Road, with retail, dining and entertainment across eight floors.`,
               specs: [
@@ -209,8 +216,6 @@ function p() {
                 { label: `Built-up`, value: `3,20,000 sq. ft.` },
                 { label: `Road`, value: `80 ft facing` },
               ],
-              imageSrc: `/templates/seaside-hotel-app/images/outdoor-swimming-pool-with-umbrella-chair-1600.webp`,
-              imageAlt: `White daybed by a still pool against a stone wall`,
               cta: { text: `Enquire now`, href: `#footer` },
             },
           ],
