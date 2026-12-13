@@ -67,6 +67,3 @@ In production builds PostCSS/PurgeCSS removes every unused class from the kit CS
 
 It is a single-page app: the host must serve `index.html` for every route.
 `vercel.json` (Vercel) and `public/_redirects` (Netlify) already do this.
-
-The previous static build is still in `templates/` for comparison and will be removed
-once the React version is confirmed.
