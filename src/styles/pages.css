@@ -532,3 +532,13 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .ip-team-card:hover .ip-team-photo img { transform: scale(1.05); }
 .ip-team-photo .ip-team-idx { position: absolute; top: 0.9rem; right: 1rem; color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45); }
 .ip-team-id .ip-team-name { margin-bottom: 0.5rem; }
+
+/* team cards: tall, pillar-style portrait with overlaid name */
+.ip-team-card { padding: 0; gap: 0; overflow: hidden; }
+.ip-team-photo { aspect-ratio: auto; width: 100%; border-radius: 0; height: clamp(26rem, 68vh, 38rem); }
+.ip-team-photo img { object-position: center 20%; }
+.ip-team-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(16, 11, 7, 0) 52%, rgba(16, 11, 7, 0.45) 74%, rgba(16, 11, 7, 0.85) 100%); }
+.ip-team-photo .ip-team-id { position: absolute; left: 0; right: 0; bottom: 0; padding: clamp(1.25rem, 2.2vw, 1.75rem); color: #fff; }
+.ip-team-photo .ip-team-name { color: #fff; margin-bottom: 0.45rem; }
+.ip-team-photo .ip-label { color: rgba(255, 255, 255, 0.85); }
+.ip-team-info { display: flex; flex-direction: column; gap: 1.1rem; padding: clamp(1.25rem, 2.2vw, 1.75rem); }

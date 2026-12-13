@@ -44,24 +44,27 @@ function TeamCard({ person, index }) {
       <div className="ip-team-card">
         <div className="ip-team-photo">
           <img src={`/images/ab-team-${teamSlug(person.name)}-1600.webp`} alt={person.name} loading="lazy" />
+          <div className="ip-team-shade" aria-hidden="true" />
           <span className="ip-team-idx">0{index + 1}</span>
+          <div className="ip-team-id">
+            <h3 className="ip-team-name">{person.name}</h3>
+            <p className="ip-label">{person.role}</p>
+          </div>
         </div>
-        <div className="ip-team-id">
-          <h3 className="ip-team-name">{person.name}</h3>
-          <p className="ip-label">{person.role}</p>
+        <div className="ip-team-info">
+          <motion.div
+            className="ip-team-bio"
+            initial={false}
+            animate={{ height: open ? "auto" : "7.5em" }}
+            transition={{ duration: 0.7, ease: EASE }}
+          >
+            <p>{person.bio}</p>
+            <AnimatePresence>{!open && <motion.span className="ip-team-fade" exit={{ opacity: 0 }} />}</AnimatePresence>
+          </motion.div>
+          <button type="button" className="ip-link-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
+            {open ? "Read less" : "Read more"}
+          </button>
         </div>
-        <motion.div
-          className="ip-team-bio"
-          initial={false}
-          animate={{ height: open ? "auto" : "7.5em" }}
-          transition={{ duration: 0.7, ease: EASE }}
-        >
-          <p>{person.bio}</p>
-          <AnimatePresence>{!open && <motion.span className="ip-team-fade" exit={{ opacity: 0 }} />}</AnimatePresence>
-        </motion.div>
-        <button type="button" className="ip-link-btn" onClick={() => setOpen((o) => !o)} aria-expanded={open}>
-          {open ? "Read less" : "Read more"}
-        </button>
       </div>
     </TiltCard>
   );
@@ -144,7 +147,7 @@ export default function AboutPage() {
 
       <section className="ip-section ip-section-tint">
         <div className="ip-wrap">
-          <SectionHeading label="What drives us" title="Vision, mission & goal" />
+          <SectionHeading title="What drives us" />
           <StickyStack
             items={about.pillars}
             renderCard={(p, i) => (
