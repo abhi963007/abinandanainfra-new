@@ -35,7 +35,7 @@
           { value: "E783", enumerable: !1, configurable: !0 },
         );
       let { pathname: t } = new URL(e.src),
-        n = t.indexOf("/_next/");
+        n = t.indexOf("/js/");
       if (-1 === n)
         throw Object.defineProperty(
           new r.InvariantError(

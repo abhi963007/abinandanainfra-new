@@ -362,6 +362,10 @@
       return l;
     }
     function N(e) {
+      if (e.startsWith("static/chunks/")) {
+        let f = e.slice(14);
+        return (f.endsWith(".css") ? "css/" : "js/") + encodeURIComponent(f) + r;
+      }
       return `${t}${e
         .split("/")
         .map((e) => encodeURIComponent(e))
