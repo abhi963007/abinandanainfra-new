@@ -19,7 +19,9 @@ export const ABOUT = {
   label: `Residential and commercial developers in Hyderabad`,
   placeTitle: `Hyderabad`,
   description: `We operate with a belief that everyone deserves a better life. Our projects are built to provide exceptional life experiences, security and value.`,
+  descriptionHighlight: `a better life.`,
   note: `40+ projects delivered`,
+  noteScript: `since 2005`,
   videoSrc: `/images/about-build.mp4`,
   videoAlt: `Timelapse of four residential towers rising from an empty plot, morning to sunset`,
   items: [

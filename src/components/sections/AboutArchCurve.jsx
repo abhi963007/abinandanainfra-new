@@ -5,16 +5,105 @@ import {
   useReducedMotion,
   useInView,
   useScroll,
+  useTransform,
 } from "motion/react";
 import { cn } from "../../lib/cn";
 import { MotionMedia } from "../kit/Media";
 import { useEagerImagesNear, useImageReady } from "../../lib/kitMotion";
 import { DrawOnScroll } from "../kit/DrawOnScroll";
 import { ScrubVideo } from "../kit/ScrubVideo";
+import Counter from "../inner/Counter";
 import { EraTitle } from "../kit/EraTitle";
 const EASE = [0.25, 1, 0.5, 1];
 const pexels = (e) =>
   `https://images.pexels.com/photos/${e}/pexels-photo-${e}.jpeg?auto=compress&cs=tinysrgb&w=1200`;
+/* Large serif statement whose words light up one by one as it scrolls into view. */
+function StatementWord({ children, progress, range, em }) {
+  const opacity = useTransform(progress, range, [0.2, 1]);
+  return (
+    <>
+      <motion.span
+        style={{ opacity }}
+        className={em ? `about-statement-em` : undefined}
+      >
+        {children}
+      </motion.span>{" "}
+    </>
+  );
+}
+function AboutStatement({ text, highlight, reduceMotion }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: [`start 0.92`, `end 0.6`],
+  });
+  const words = text.split(/\s+/);
+  const hl = highlight ? highlight.split(/\s+/) : [];
+  let hlStart = -1;
+  if (hl.length) {
+    hlStart = words.findIndex((_, i) =>
+      hl.every((w, j) => words[i + j] === w),
+    );
+  }
+  const isEm = (i) => hlStart >= 0 && i >= hlStart && i < hlStart + hl.length;
+  if (reduceMotion) {
+    return (
+      <p className="about-statement">
+        {words.map((w, i) => (
+          <span key={i} className={isEm(i) ? `about-statement-em` : undefined}>
+            {w}{" "}
+          </span>
+        ))}
+      </p>
+    );
+  }
+  return (
+    <p ref={ref} className="about-statement">
+      {words.map((w, i) => (
+        <StatementWord
+          key={i}
+          progress={scrollYProgress}
+          range={[i / words.length, (i + 1) / words.length]}
+          em={isEm(i)}
+        >
+          {w}
+        </StatementWord>
+      ))}
+    </p>
+  );
+}
+
+/* "40+ projects delivered" as a big counting number between two drawn rules. */
+function AboutStat({ note, script, reduceMotion }) {
+  const m = String(note).match(/^(\S*\d\S*)\s+(.+)$/);
+  const value = m ? m[1] : null;
+  const label = m ? m[2] : note;
+  const line = (origin) => ({
+    initial: reduceMotion ? false : { scaleX: 0 },
+    whileInView: { scaleX: 1 },
+    viewport: { once: true, amount: 0.8 },
+    transition: { duration: 1.2, ease: [0.75, 0, 0.25, 1], delay: 0.15 },
+    style: { originX: origin },
+  });
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.6 }}
+      transition={{ duration: 0.9, ease: EASE }}
+      className="about-stat"
+    >
+      <motion.span aria-hidden="true" className="about-stat-line" {...line(1)} />
+      <div className="about-stat-core">
+        {value && <Counter value={value} className="about-stat-num" />}
+        <span className="about-stat-label">{label}</span>
+        {script && <span className="about-stat-script">{script}</span>}
+      </div>
+      <motion.span aria-hidden="true" className="about-stat-line" {...line(0)} />
+    </motion.div>
+  );
+}
+
 const AboutArchCurve = ({
   title = `Three reasons to stay`,
   label = `A place to return to, year after year`,
@@ -31,6 +120,10 @@ const AboutArchCurve = ({
       imageAlt: `White terraces above the sea`,
     },
   ],
+  // Optional phrase inside `description` shown in the accent colour.
+  descriptionHighlight,
+  // Optional handwritten accent under the note's number.
+  noteScript,
   // Optional scroll-scrubbed video shown instead of the photo slider.
   videoSrc,
   videoAlt = ``,
@@ -307,56 +400,14 @@ const AboutArchCurve = ({
           </div>
         )}
         {description && (
-          <motion.p
-            initial={
-              reduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 24,
-                  }
-            }
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.4,
-            }}
-            transition={{
-              duration: 0.8,
-              ease: EASE,
-            }}
-            className="mt-[clamp(2.5rem,5vw,4rem)] max-w-[34rem] text-balance text-center text-[length:var(--text-body)] leading-[1.55]"
-          >
-            {description}
-          </motion.p>
+          <AboutStatement
+            text={description}
+            highlight={descriptionHighlight}
+            reduceMotion={reduceMotion}
+          />
         )}
         {note && (
-          <motion.p
-            initial={
-              reduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                  }
-            }
-            whileInView={{
-              opacity: 1,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.6,
-            }}
-            transition={{
-              duration: 0.8,
-              delay: 0.2,
-            }}
-            className="mt-6 text-center text-[length:var(--text-label)] font-semibold uppercase tracking-[var(--label-tracking)]"
-          >
-            {note}
-          </motion.p>
+          <AboutStat note={note} script={noteScript} reduceMotion={reduceMotion} />
         )}
       </div>
     </section>

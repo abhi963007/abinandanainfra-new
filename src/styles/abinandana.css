@@ -1397,3 +1397,58 @@ html[data-nav-tone="footer"] .ab-nav {
 @media (min-width: 1024px) {
   .hero-content { padding-top: clamp(8.5rem, 17vh, 11rem) !important; }
 }
+
+/* Abinandana about: statement + "40+ projects delivered" under the build video */
+.about-statement {
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  max-width: min(100%, 42ch);
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 0.95rem + 2.1vw, 2.9rem);
+  line-height: 1.22;
+  letter-spacing: -0.005em;
+  text-align: center;
+  text-wrap: balance;
+}
+.about-statement-em {
+  color: #7d6236;
+  font-style: italic;
+}
+.about-stat {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 3vw, 2.5rem);
+  width: min(100%, 60rem);
+  margin-top: clamp(2.75rem, 5vw, 4.5rem);
+}
+.about-stat-line {
+  flex: 1;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.35;
+}
+.about-stat-core {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.about-stat-num {
+  font-family: var(--font-heading);
+  font-size: clamp(3.75rem, 2.5rem + 5vw, 7rem);
+  line-height: 0.9;
+  color: #7d6236;
+  font-variant-numeric: tabular-nums;
+}
+.about-stat-script {
+  margin-top: 0.55rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.5rem, 1.1rem + 1.2vw, 2.3rem);
+  line-height: 1;
+}
+.about-stat-label {
+  margin-top: 0.9rem;
+  font-size: clamp(0.72rem, 0.65rem + 0.25vw, 0.85rem);
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
