@@ -19,14 +19,6 @@ function FooterBottom() {
       jsxs(`div`, {
         className: `fb-grid`,
         children: [
-          jsxs(`div`, {
-            className: `fb-brand`,
-            children: [
-              jsx(`p`, { className: `fb-name`, children: `Abinandana Infra` }),
-              jsx(`p`, { className: `fb-tag`, children: `Sunshine your dreams` }),
-              jsx(`p`, { className: `fb-blurb`, children: `One of Hyderabad's well-established real estate developers, building world-class residential projects and commercial spaces since 2005.` }),
-            ],
-          }),
           jsxs(`div`, { className: `fb-cols`, children: [
           ...COLS.map((c, i) =>
             jsxs(`nav`, {
@@ -41,9 +33,7 @@ function FooterBottom() {
               jsx(`p`, { className: `fb-head`, children: `Connect with us` }),
               jsxs(`ul`, {
                 children: [
-                  jsx(`li`, { children: jsx(`a`, { href: `tel:+919154156848`, children: `+91 91541 56848` }) }),
                   jsx(`li`, { children: jsx(`a`, { href: `tel:+919154156849`, children: `+91 91541 56849` }) }),
-                  jsx(`li`, { children: jsx(`a`, { href: `mailto:info@abinandanainfra.com`, children: `info@abinandanainfra.com` }) }),
                 ],
               }),
               jsxs(`div`, {
@@ -68,4 +58,14 @@ function FooterBottom() {
     ],
   });
 }
-export { FooterBottom as default };
+function FooterBrand() {
+  return jsxs(`div`, {
+            className: `fb-brand`,
+            children: [
+              jsx(`p`, { className: `fb-name`, children: `Abinandana Infra` }),
+              jsx(`p`, { className: `fb-tag`, children: `Sunshine your dreams` }),
+              jsx(`p`, { className: `fb-blurb`, children: `One of Hyderabad's well-established real estate developers, building world-class residential projects and commercial spaces since 2005.` }),
+            ],
+          });
+}
+export { FooterBottom as default, FooterBrand };

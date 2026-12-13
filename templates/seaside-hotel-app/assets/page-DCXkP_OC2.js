@@ -13,7 +13,7 @@ import d from "./TestimonialPhotoQuote-YFolyAFU.js";
 import MV from "./MissionVisionFlip.js";
 import SV from "./ServicesShowcase.js";
 import PH from "./ProjectsHScroll.js";
-import FB from "./FooterBottom.js";
+import FB, { FooterBrand as FBR } from "./FooterBottom.js";
 /* empty css               */ var f = e();
 function p() {
   return (0, f.jsxs)(`main`, {
@@ -277,7 +277,7 @@ function p() {
       (0, f.jsx)(`div`, {
         id: `footer`,
         "data-section": `footer`,
-        children: [(0, f.jsx)(a, {
+        children: [(0, f.jsx)(`div`, { className: `fb-top`, children: (0, f.jsx)(FBR, {}) }), (0, f.jsx)(a, {
           brand: `Abinandana Infra`,
           phone: `+91 91541 56848`,
           email: `info@abinandanainfra.com`,

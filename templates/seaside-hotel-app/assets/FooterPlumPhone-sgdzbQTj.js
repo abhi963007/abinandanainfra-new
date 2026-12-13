@@ -55,7 +55,7 @@ var a = e(),
             (0, a.jsxs)(`svg`, {
               "aria-hidden": `true`,
               viewBox: `0 0 40 40`,
-              className: `h-10 w-10 text-current`,
+              className: `ft-star h-10 w-10 text-current`,
               children: [
                 (0, a.jsx)(`path`, {
                   d: `M20 4 V36 M4 20 H36 M8.7 8.7 L31.3 31.3 M31.3 8.7 L8.7 31.3`,
@@ -75,7 +75,7 @@ var a = e(),
               ],
             }),
             (0, a.jsx)(`p`, {
-              className: `mt-6 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70`,
+              className: `ft-label mt-6 text-[length:var(--text-label)] uppercase tracking-[var(--label-tracking)] opacity-70`,
               children: d,
             }),
             (0, a.jsx)(t.div, {

@@ -83184,3 +83184,13 @@
 .fb-col ul { justify-items: center; }
 .fb-social { justify-content: center; }
 .fb-bar { justify-content: center; flex-direction: column; align-items: center; gap: 0.6rem; border-top: 0; padding: 1rem 0 1.75rem; margin-top: clamp(2rem, 4vw, 3rem); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: none; opacity: 0.55; }
+
+/* Footer v3: brand on top (replaces star + small label), no repeated contact details, original label typeface for links */
+.ft-star, .ft-label { display: none !important; }
+.fb-top { position: relative; z-index: 10; background: var(--deep); color: var(--deep-foreground); padding-top: var(--section-space); text-align: center; }
+.fb-top + footer { padding-top: clamp(1.5rem, 3vw, 2.5rem) !important; }
+.fb-top .fb-brand { display: flex; flex-direction: column; align-items: center; width: var(--container); margin: 0 auto; }
+.fb-head, .fb-col a, .fb-bar { font-family: var(--font-label); }
+.fb-col a { font-size: var(--text-label); text-transform: uppercase; letter-spacing: var(--label-tracking); }
+.fb-grid { gap: 0; }
+.fb-wrap { padding-top: clamp(2rem, 4vw, 3rem); }
