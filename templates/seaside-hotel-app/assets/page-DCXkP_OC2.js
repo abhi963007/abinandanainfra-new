@@ -22,7 +22,15 @@ function p() {
       (0, f.jsx)(`div`, { className: `kit-pattern`, "aria-hidden": `true` }),
       (0, f.jsx)(n, {
         brand: `Abinandana Infra`,
-        cta: { text: `Enquire now`, href: `#footer` },
+        navItems: [
+          { name: `Home`, href: `/templates/seaside-hotel` },
+          { name: `About us`, href: `/templates/seaside-hotel/about-us` },
+          { name: `Projects`, href: `/templates/seaside-hotel/projects` },
+          { name: `Careers`, href: `/templates/seaside-hotel/careers` },
+          { name: `Blogs`, href: `/templates/seaside-hotel/blogs` },
+          { name: `Contact us`, href: `/templates/seaside-hotel/contact-us` },
+        ],
+        cta: { text: `Enquire now`, href: `/templates/seaside-hotel/contact-us` },
       }),
       (0, f.jsx)(`div`, {
         id: `hero`,
@@ -243,7 +251,7 @@ function p() {
             {
               title: `Explore`,
               links: [
-                { text: `Projects`, href: `#pricing` },
+                { text: `Projects`, href: `/templates/seaside-hotel/projects` },
                 { text: `Location`, href: `#process` },
                 { text: `Why Abinandana`, href: `#gallery` },
               ],
@@ -251,9 +259,11 @@ function p() {
             {
               title: `Company`,
               links: [
-                { text: `About us`, href: `#about` },
+                { text: `About us`, href: `/templates/seaside-hotel/about-us` },
                 { text: `Services`, href: `#statement` },
-                { text: `Contact`, href: `#footer` },
+                { text: `Contact`, href: `/templates/seaside-hotel/contact-us` },
+                { text: `Careers`, href: `/templates/seaside-hotel/careers` },
+                { text: `Blogs`, href: `/templates/seaside-hotel/blogs` },
               ],
             },
             {

@@ -19447,6 +19447,7 @@ Error generating stack: ` +
       ]),
     ),
   ),
+  Sp = (0, b.lazy)(() => i(() => import(`./abinandana-pages.js`), [])),
   Ic = (0, b.lazy)(() =>
     i(
       () => import(`./page-DCXkP_OC2.js`),
@@ -21957,6 +21958,10 @@ function zl() {
             (0, S.jsx)(o, {
               path: `/templates/seaside-hotel`,
               element: (0, S.jsx)(Ic, {}),
+            }),
+            (0, S.jsx)(o, {
+              path: `/templates/seaside-hotel/*`,
+              element: (0, S.jsx)(Sp, {}),
             }),
             (0, S.jsx)(o, {
               path: `/templates/management-consulting`,

@@ -36,7 +36,7 @@ var l = e(t(), 1),
           className: `pointer-events-none fixed inset-0 z-50 text-white mix-blend-difference`,
           children: [
             (0, u.jsxs)(`a`, {
-              href: `#`,
+              href: `/templates/seaside-hotel`,
               "aria-label": e,
               className: `pointer-events-auto absolute left-[var(--gutter)] top-[clamp(1rem,3vh,1.75rem)] block size-[4.5rem]`,
               children: [
@@ -96,7 +96,7 @@ var l = e(t(), 1),
                     "aria-expanded": g,
                     "aria-label": g ? p : f,
                     onClick: () => _((e) => !e),
-                    className: `flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current lg:hidden`,
+                    className: `flex size-[2.75rem] flex-col items-center justify-center gap-[0.3rem] rounded-full border border-current`,
                     children: [
                       (0, u.jsx)(`div`, {
                         "aria-hidden": `true`,
@@ -149,7 +149,7 @@ var l = e(t(), 1),
                   ? { opacity: 0 }
                   : { clipPath: `inset(0% 0% 100% 0% round 0 0 50vw 50vw)` },
                 transition: { duration: 0.8, ease: [0.75, 0, 0.25, 1] },
-                className: `fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground lg:hidden`,
+                className: `fixed inset-0 z-[70] flex flex-col bg-deep px-[var(--gutter)] pb-[var(--gutter)] pt-[clamp(1rem,3vh,1.75rem)] text-deep-foreground`,
                 children: [
                   (0, u.jsx)(`div`, {
                     className: `flex justify-end`,
