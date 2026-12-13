@@ -589,6 +589,11 @@ a.ip-feature:hover .ip-feature-arrow { transform: translateX(6px); }
 .ip-team-panel-bio { font-size: clamp(0.72rem, 0.62rem + 0.2vw, 0.82rem); line-height: 1.5; }
 .ip-team-panel .ip-team-close { padding: 0.5rem 0.95rem; }
 .ip-team-full.is-open .ip-team-bg { transform: scale(1.06); }
+#roles, #apply { scroll-margin-top: 5.5rem; }
+.cr-roles-head-center { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem; margin-bottom: clamp(2rem, 4vw, 3rem); }
+.cr-roles-head-center .cr-lead { max-width: 42rem; }
+.cr-apply-card { background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1.25rem; }
+.cr-form-card { background: var(--card); border: 1px solid var(--border); border-radius: 1.75rem; padding: clamp(1.5rem, 3vw, 2.5rem); }
 @media (max-width: 899px) { .ip-team-full { height: 32rem; } .ip-team-panel-in { overflow-y: auto; } }
 @media (min-width: 900px) and (max-width: 1199px) { .ip-team-full { height: max(44rem, 78vh); } }
 @media (min-width: 1200px) { .ip-team-full { height: max(38rem, min(78vh, 40rem)); } }

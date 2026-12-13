@@ -30,10 +30,10 @@ export default function CareersPage() {
     { name: "name", label: "Name", required: true },
     { name: "email", label: "Email", type: "email", required: true },
     { name: "mobile", label: "Mobile number", type: "tel", required: true },
-    { name: "role", label: "Job role", type: "select", options: roles },
+    { name: "location", label: "Current location" },
+    { name: "role", label: "Job role", type: "select", options: roles, required: true, full: true },
     { name: "qualifications", label: "Qualifications" },
-    { name: "location", label: "Location" },
-    { name: "experience", label: "Experience" },
+    { name: "experience", label: "Total experience" },
     { name: "related", label: "Experience in related field" },
     { name: "notice", label: "Notice period" },
     { name: "message", label: "Message", type: "textarea" },
@@ -70,8 +70,8 @@ export default function CareersPage() {
 
       <section className="ip-section cr-section ip-section-tint" id="roles">
         <div className="ip-wrap">
-          <div className="cr-roles-head">
-            <SectionHeading label="Open positions" title="Find your role" align="left" className="cr-heading" />
+          <div className="cr-roles-head cr-roles-head-center">
+            <SectionHeading label="Open positions" title="Find your role" className="cr-heading" />
             <Reveal as="p" variant="blurUp" className="cr-lead">
               {careers.lead}
             </Reveal>
@@ -130,12 +130,18 @@ export default function CareersPage() {
                     </div>
                   ))}
                 </div>
-                <button type="button" className="ip-submit ip-submit-sm" onClick={() => apply(job.title)}>
+                <motion.button
+                  type="button"
+                  className="ip-submit ip-submit-sm"
+                  onClick={() => apply(job.title)}
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.96 }}
+                >
                   <span>Apply for this role</span>
                   <span className="ip-submit-arrow" aria-hidden="true">
                     →
                   </span>
-                </button>
+                </motion.button>
               </motion.article>
             </AnimatePresence>
           </div>
@@ -143,29 +149,34 @@ export default function CareersPage() {
       </section>
 
       <section className="ip-section cr-section" id="apply">
-        <div className="ip-wrap ip-two-col ip-two-col-form">
-          <div className="cr-apply-text">
-            <SectionHeading label="Apply" title="Send your application" align="left" className="cr-heading" />
-            <ol className="cr-steps">
-              <li>
-                <span>01</span>Pick the role you want and share your details.
-              </li>
-              <li>
-                <span>02</span>
-                <em>
-                  Or send your resume to{" "}
-                  <a className="ip-inline-link" href={`mailto:${EMAIL}`}>
-                    {EMAIL}
-                  </a>
-                  .
-                </em>
-              </li>
-              <li>
-                <span>03</span>We will get back to you.
-              </li>
-            </ol>
+        <div className="ip-wrap">
+          <SectionHeading label="Apply" title="Send your application" />
+          <div className="ip-two-col ip-two-col-form">
+            <Reveal variant="blurUp" className="cr-apply-card">
+              <p className="ip-label">How it works</p>
+              <ol className="cr-steps">
+                <li>
+                  <span>01</span>Pick the role you want and share your details.
+                </li>
+                <li>
+                  <span>02</span>
+                  <em>
+                    Or send your resume to{" "}
+                    <a className="ip-inline-link" href={`mailto:${EMAIL}`}>
+                      {EMAIL}
+                    </a>
+                    .
+                  </em>
+                </li>
+                <li>
+                  <span>03</span>Our hiring team will review and get back to you.
+                </li>
+              </ol>
+            </Reveal>
+            <div className="cr-form-card">
+              <FancyForm id="apply-form" subject="Job application" fields={fields} values={{ role }} button="Submit application" />
+            </div>
           </div>
-          <FancyForm id="apply-form" subject="Job application" fields={fields} values={{ role }} button="Submit application" />
         </div>
       </section>
     </PageShell>
