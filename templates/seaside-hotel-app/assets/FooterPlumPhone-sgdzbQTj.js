@@ -116,7 +116,7 @@ var a = e(),
           ],
         }),
         (0, a.jsx)(`div`, {
-          className: `mx-auto mt-[var(--section-space)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]`,
+          className: `ft-orig-bottom mx-auto mt-[var(--section-space)] w-[var(--container)] border-t border-deep-foreground/20 pt-[clamp(1.5rem,3vw,2.5rem)]`,
           children: (0, a.jsxs)(`div`, {
             className: `flex flex-col gap-10 lg:flex-row lg:items-start lg:justify-between`,
             children: [
