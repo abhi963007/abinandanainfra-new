@@ -2342,15 +2342,13 @@
                 y.creditsAvailable,
               );
               (n.toast.error(e),
-                i.useModalStore
-                  .getState()
-                  .openModal("insufficient-credits", {
-                    action: "imageGeneration",
-                    actionName: (0, o.getActionName)("imageGeneration"),
-                    creditsNeeded: y.creditsNeeded,
-                    creditsAvailable: y.creditsAvailable,
-                    shortfall: y.shortfall,
-                  }));
+                i.useModalStore.getState().openModal("insufficient-credits", {
+                  action: "imageGeneration",
+                  actionName: (0, o.getActionName)("imageGeneration"),
+                  creditsNeeded: y.creditsNeeded,
+                  creditsAvailable: y.creditsAvailable,
+                  shortfall: y.shortfall,
+                }));
               return;
             }
             e({ isImageGenerationLoading: !0 });
@@ -3787,14 +3785,12 @@ ${e}
           (0, r.useEffect)(() => {
             n.canUseKeyless &&
               !i &&
-              e
-                .A(194773)
-                .then((e) =>
-                  e.syncKeylessConfigAction({
-                    ...a,
-                    returnUrl: window.location.href,
-                  }),
-                );
+              e.A(194773).then((e) =>
+                e.syncKeylessConfigAction({
+                  ...a,
+                  returnUrl: window.location.href,
+                }),
+              );
           }, [i]),
           a.children
         );

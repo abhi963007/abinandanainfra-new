@@ -1604,18 +1604,16 @@ Read more: https://nextjs.org/docs/messages/next-image-unconfigured-localpattern
       0,
       () => {
         let e = t.sessionStorageUtils.getLimits()?.free_credits_reset_at;
-        i.useModalStore
-          .getState()
-          .openModal(
-            "pricing",
-            e
-              ? {
-                  source: "credits_out",
-                  outOfCredits: !0,
-                  freeCreditsResetAt: e,
-                }
-              : { source: "credits", outOfCredits: !0 },
-          );
+        i.useModalStore.getState().openModal(
+          "pricing",
+          e
+            ? {
+                source: "credits_out",
+                outOfCredits: !0,
+                freeCreditsResetAt: e,
+              }
+            : { source: "credits", outOfCredits: !0 },
+        );
       },
       "openPricingIfUpgradeNeeded",
       0,

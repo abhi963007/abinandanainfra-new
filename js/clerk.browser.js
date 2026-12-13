@@ -9399,16 +9399,14 @@ ${e.trim()}
             mountSignIn = (e, t) => {
               this.assertComponentsReady(this.#L);
               let i = "SignIn";
-              this.#L
-                .ensureMounted({ preloadHint: i })
-                .then((n) =>
-                  n.mountComponent({
-                    name: i,
-                    appearanceKey: "signIn",
-                    node: e,
-                    props: t,
-                  }),
-                );
+              this.#L.ensureMounted({ preloadHint: i }).then((n) =>
+                n.mountComponent({
+                  name: i,
+                  appearanceKey: "signIn",
+                  node: e,
+                  props: t,
+                }),
+              );
               let n = { withSignUp: t?.withSignUp ?? this.#ei() };
               this.telemetry?.record((0, y.nx)(i, t, n));
             };
@@ -9421,16 +9419,14 @@ ${e.trim()}
             mountUserAvatar = (e, t) => {
               this.assertComponentsReady(this.#L);
               let i = "UserAvatar";
-              (this.#L
-                .ensureMounted({ preloadHint: i })
-                .then((n) =>
-                  n.mountComponent({
-                    name: i,
-                    appearanceKey: "userAvatar",
-                    node: e,
-                    props: t,
-                  }),
-                ),
+              (this.#L.ensureMounted({ preloadHint: i }).then((n) =>
+                n.mountComponent({
+                  name: i,
+                  appearanceKey: "userAvatar",
+                  node: e,
+                  props: t,
+                }),
+              ),
                 this.telemetry?.record((0, y.nx)(i, t)));
             };
             unmountUserAvatar = (e) => {
@@ -9442,16 +9438,14 @@ ${e.trim()}
             mountSignUp = (e, t) => {
               this.assertComponentsReady(this.#L);
               let i = "SignUp";
-              (this.#L
-                .ensureMounted({ preloadHint: i })
-                .then((n) =>
-                  n.mountComponent({
-                    name: i,
-                    appearanceKey: "signUp",
-                    node: e,
-                    props: t,
-                  }),
-                ),
+              (this.#L.ensureMounted({ preloadHint: i }).then((n) =>
+                n.mountComponent({
+                  name: i,
+                  appearanceKey: "signUp",
+                  node: e,
+                  props: t,
+                }),
+              ),
                 this.telemetry?.record((0, y.nx)(i, t)));
             };
             unmountSignUp = (e) => {
@@ -9470,16 +9464,14 @@ ${e.trim()}
                 return;
               }
               let i = "UserProfile";
-              this.#L
-                .ensureMounted({ preloadHint: i })
-                .then((n) =>
-                  n.mountComponent({
-                    name: i,
-                    appearanceKey: "userProfile",
-                    node: e,
-                    props: t,
-                  }),
-                );
+              this.#L.ensureMounted({ preloadHint: i }).then((n) =>
+                n.mountComponent({
+                  name: i,
+                  appearanceKey: "userProfile",
+                  node: e,
+                  props: t,
+                }),
+              );
               let n =
                 (t?.customPages?.length || 0) > 0
                   ? { customPages: !0 }
@@ -9687,16 +9679,14 @@ ${e.trim()}
             };
             mountWaitlist = (e, t) => {
               (this.assertComponentsReady(this.#L),
-                this.#L
-                  ?.ensureMounted({ preloadHint: "Waitlist" })
-                  .then((i) =>
-                    i.mountComponent({
-                      name: "Waitlist",
-                      appearanceKey: "waitlist",
-                      node: e,
-                      props: t,
-                    }),
-                  ),
+                this.#L?.ensureMounted({ preloadHint: "Waitlist" }).then((i) =>
+                  i.mountComponent({
+                    name: "Waitlist",
+                    appearanceKey: "waitlist",
+                    node: e,
+                    props: t,
+                  }),
+                ),
                 this.telemetry?.record((0, y.nx)("Waitlist", t)));
             };
             unmountWaitlist = (e) => {
@@ -9789,16 +9779,14 @@ ${e.trim()}
                   );
                 return;
               }
-              (this.#L
-                .ensureMounted({ preloadHint: "APIKeys" })
-                .then((i) =>
-                  i.mountComponent({
-                    name: "APIKeys",
-                    appearanceKey: "apiKeys",
-                    node: e,
-                    props: t,
-                  }),
-                ),
+              (this.#L.ensureMounted({ preloadHint: "APIKeys" }).then((i) =>
+                i.mountComponent({
+                  name: "APIKeys",
+                  appearanceKey: "apiKeys",
+                  node: e,
+                  props: t,
+                }),
+              ),
                 this.telemetry?.record((0, y.nx)("APIKeys", t)));
             };
             unmountAPIKeys = (e) => {
